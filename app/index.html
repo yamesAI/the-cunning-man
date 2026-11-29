@@ -24,10 +24,29 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "The Cunning Man",
-        "url": "https://cunning-man.vercel.app/",
-        "description": "A free public grimoire: live Renaissance astrological clock with Ascendant, synastry meter, launch elections, chaos sigil engine, Elder Futhark rune casts, and planetary-hour spell timing for love and money. No account, no fee."
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://cunning-man.vercel.app/#website",
+            "name": "The Cunning Man",
+            "url": "https://cunning-man.vercel.app/",
+            "description": "A free public grimoire: live Renaissance astrological clock with Ascendant, synastry meter, launch elections, chaos sigil engine, Elder Futhark rune casts, and planetary-hour spell timing for love and money. No account, no fee.",
+            "inLanguage": "en",
+            "sameAs": ["https://www.instagram.com/archaicyames"]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://cunning-man.vercel.app/#app",
+            "name": "The Cunning Man",
+            "url": "https://cunning-man.vercel.app/",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript",
+            "isPartOf": { "@id": "https://cunning-man.vercel.app/#website" },
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "description": "Free online Renaissance astrology tools computed live in the browser: astrological clock, session sky, natal chart with transits, synastry meter, electional launch scanner, chaos sigil engine, Elder Futhark rune casts, and planetary-hour spell timing."
+          }
+        ]
       }
     </script>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />

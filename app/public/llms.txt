@@ -58,8 +58,8 @@ For entertainment and study — not financial, medical, or legal advice.
 - /about — About: a free public site of Renaissance astrology, chaos magic and rune tools,
   run by CunningMan AstroTrading. For entertainment and study.
 - /contact — Contact: the site has no public contact channel yet; this page says so plainly.
-- /privacy — Privacy: what the site stores and sends. No account, no analytics, no cookies set
-  by the site. Natal and place details stay in the visitor's browser; city search goes to
+- /privacy — Privacy: what the site stores and sends. No account, no cookies set by the site;
+  anonymous page-view counts only, via Vercel Web Analytics. Natal and place details stay in the visitor's browser; city search goes to
   OpenStreetMap Nominatim.
 
 ## Technical notes for agents
