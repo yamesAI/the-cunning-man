@@ -12,6 +12,28 @@ export interface PressItem {
 
 export const PRESS: PressItem[] = [
   {
+    slug: "double-station-december",
+    title: "The Two Teachers Turn in One Weekend: Saturn Goes Direct as Jupiter Turns Retrograde, December 10\u201313",
+    date: "November 29, 2026",
+    dateline: "CANCUN",
+    excerpt:
+      "Twice a decade at most, the two great teachers of the old astrology change direction within days of each other. This December they do it in a single weekend \u2014 Saturn direct in Aries on the 10th, Jupiter retrograde in Leo on the 12th, Cancun time \u2014 and the classical books are plain about what such a weekend is for.",
+    body: [
+      "The Cunning Man today published its reading of the rarest sky of the season: a double station. Saturn, the greater malefic and the old taskmaster of the zodiac, ends his retrograde and turns direct at about 8\u00b0 of Aries late on December 10, Cancun time (December 11, UTC). Two evenings later, on December 12 (December 13, UTC), Jupiter, the greater benefic, stations retrograde at 27\u00b0 of Leo and begins four months of backward motion. The two slowest visible planets \u2014 the pair the tradition calls the teachers, one of limits and one of increase \u2014 change direction inside a single weekend.",
+      "Read by the classical rules, the weekend has an order to it. Saturn in Aries is Saturn in his fall, the sign of haste and the spark; a direct Saturn there does not promise ease, he promises that work reviewed, repaired, or patiently rebuilt during his retrograde can now be carried forward \u2014 slowly, and only if it is sound. Jupiter turning retrograde in Leo, the Sun's own sign of the stage and the spotlight, turns the question of visibility inward: the old books treat a retrograde benefic as a gift withdrawn to be re-examined, and ventures launched for show at his station tend to be re-priced by spring.",
+      "\u201cA station is the loudest moment in a planet's year, because for a few days he does not move at all \u2014 he just stands there, at full weight,\u201d said the site's keeper. \u201cWhen both teachers stand still in one weekend, you do not need a horoscope column to tell you what to do. Finish the Saturn work first. Let the Jupiter show wait until it knows what it is.\u201d",
+      "The practical counsel the site draws from the doctrine is plain: sign, file, and set in order what has already been decided in the days after Saturn's station; use the site's free Launch Elections scanner to choose the hour rather than the headline day; and treat mid-December launches built on display alone as elections to avoid. The season's warmth is saved for later in the month, when the Moon comes home to Cancer \u2014 her own sign \u2014 for a Christmas Eve full moon on December 23, Cancun time.",
+      "Every instrument named here is free and runs in the visitor's browser: the Launch Elections scanner, the live Shield Clock, and the site's Dignities pages, which give Lilly's own account of Saturn and Jupiter from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.",
+      "The full sky, live, is at cunning-man.vercel.app \u2014 no account, no fee.",
+    ],
+    links: [
+      { to: "/launches", label: "Launch Elections \u2014 elect the hour, not the headline day" },
+      { to: "/dignities/saturn", label: "Saturn, as Lilly describes him" },
+      { to: "/dignities/jupiter", label: "Jupiter, as Lilly describes him" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
+  },
+  {
     slug: "launch",
     title: "The Cunning Man Opens: A Free Online Grimoire of Renaissance Astrology, Chaos Magic and the Runes",
     date: "September 1, 2026",
