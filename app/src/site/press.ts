@@ -42,6 +42,11 @@ export const PRESS: PressItem[] = [
       "“Astrologers have always kept clocks,” the site's keeper said. “This is simply the oldest clock of all, drawn properly, with the hours marked where the old books say to stand aside.”",
       "The instrument is free and requires no account. It is offered for study and entertainment, and is not financial advice.",
       "The clock is live now at cunning-man.vercel.app/clock.",
+      "Note added November 29, 2026: the clock's own scanner looks three days ahead. The site's full Launch Elections scanner looks seven days ahead and is live at cunning-man.vercel.app/launches.",
+    ],
+    links: [
+      { to: "/launches", label: "Launch Elections — the full seven-day scanner" },
+      { to: "/clock", label: "The Shield Astrological Clock" },
     ],
   },
   {

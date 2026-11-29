@@ -20,7 +20,7 @@ export default function Home() {
   const [offsetMs, setOffsetMs] = useState(0);
   const [latText, setLatText] = useState(String(loc.lat));
   const [lngText, setLngText] = useState(String(loc.lng));
-  const [showOuters, setShowOuters] = useState(true);
+  const [showOuters, setShowOuters] = useState(false); // traditional chart first: seven classical planets; outers are opt-in
   const tiltRef = useTilt<HTMLDivElement>();
 
   // keep the manual-entry fields honest when a geo acquisition lands —

@@ -146,7 +146,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <span className="ml-auto italic">Tropical · Geocentric · Regiomontanus</span>
+          <span className="ml-auto flex flex-wrap gap-x-4">
+            <a href="https://archaic-yames.whop.site" className="inline-block py-1 underline hover:text-ink">Your own days, mapped — Archaic Yames</a>
+            <a href="https://www.instagram.com/archaicyames" className="inline-block py-1 underline hover:text-ink">Instagram</a>
+            <span className="italic">Tropical · Geocentric · Regiomontanus</span>
+          </span>
         </div>
       </footer>
     </div>

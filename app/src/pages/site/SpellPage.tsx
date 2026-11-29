@@ -6,6 +6,7 @@ import { tzForLocation } from "@/astro/engine";
 import { fmtTimeTz, tzOffsetLabel } from "@/astro/format";
 import { PLANET_GLYPH } from "@/astro/constants";
 import { Link } from "react-router";
+import { CITIES } from "@/data/cities";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
 
@@ -108,7 +109,25 @@ export default function SpellPage({ kind }: { kind: keyof typeof ART }) {
 
         <section aria-labelledby="hours-h" className="border-2 border-line bg-card p-4">
           <h2 id="hours-h" className="font-bold mb-2 font-smallcaps">Next fit hours — live</h2>
+          <p className="text-[12px] mb-3"><b>How to use this page:</b> <b>1.</b> Pick your city (no numbers needed). <b>2.</b> Take the first fit hour named below — ★ is the doubly fit one. <b>3.</b> Do the rite at that hour.</p>
           <div className="flex flex-wrap items-end gap-3 mb-3">
+            <label className="flex flex-col gap-1 text-[12px]">
+              <span className="font-bold font-smallcaps">Your city</span>
+              <select
+                aria-label="Set location by preset city"
+                defaultValue=""
+                onChange={(e) => {
+                  const city = CITIES.find((c) => c.name === e.target.value);
+                  if (city) { setLat(String(city.lat)); setLng(String(city.lng)); }
+                }}
+                className="border border-line bg-card px-2 py-1"
+              >
+                <option value="" disabled>Pick your city…</option>
+                {CITIES.map((c) => (
+                  <option key={c.name} value={c.name}>{c.name}</option>
+                ))}
+              </select>
+            </label>
             <label className="flex flex-col gap-1 text-[12px]">
               <span className="font-bold font-smallcaps">Latitude</span>
               <input value={lat} onChange={(e) => setLat(e.target.value)} className="w-24 border border-line bg-card px-2 py-1" />
@@ -143,6 +162,13 @@ export default function SpellPage({ kind }: { kind: keyof typeof ART }) {
           </p>
         </section>
       </div>
+
+      <nav aria-label="Next steps" className="border-t-2 border-line mt-8 pt-4 text-[13px]">
+        <b>Next:</b>{" "}
+        <Link to="/launches" className="underline">Find your strongest hour to begin</Link> ·{" "}
+        <Link to="/clock" className="underline">Watch today live on the Shield Clock</Link> ·{" "}
+        <a href="https://archaic-yames.whop.site" className="underline">Your own days, mapped — Archaic Yames</a>
+      </nav>
     </div>
   );
 }

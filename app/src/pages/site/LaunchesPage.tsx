@@ -5,6 +5,8 @@ import { scanElections, aspectName } from "@/astro/election";
 import { tzForLocation } from "@/astro/engine";
 import { fmtTimeTz, tzOffsetLabel } from "@/astro/format";
 import { PLANET_GLYPH, PLANET_LABEL } from "@/astro/constants";
+import { Link } from "react-router";
+import { CITIES } from "@/data/cities";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
 
@@ -45,7 +47,30 @@ export default function LaunchesPage() {
         the single strongest hour to launch, sign, publish, or open — plus the periods best avoided.
       </p>
 
+      <div className="border border-line bg-parchment-deep px-4 py-3 mb-4 text-[13px]">
+        <b>How to use this page:</b> <b>1.</b> Pick your city below (no numbers needed).{" "}
+        <b>2.</b> Begin at <b>the elected moment</b> — the first hour named.{" "}
+        <b>3.</b> Keep out of the hours marked ✖.
+      </div>
+
       <div className="border-2 border-line bg-card p-4 flex flex-wrap items-end gap-4 mb-6">
+        <label className="flex flex-col gap-1 text-[13px]">
+          <span className="font-bold font-smallcaps">Your city</span>
+          <select
+            aria-label="Set location by preset city"
+            defaultValue=""
+            onChange={(e) => {
+              const city = CITIES.find((c) => c.name === e.target.value);
+              if (city) { setLat(String(city.lat)); setLng(String(city.lng)); }
+            }}
+            className="border border-line bg-card px-2 py-1"
+          >
+            <option value="" disabled>Pick your city…</option>
+            {CITIES.map((c) => (
+              <option key={c.name} value={c.name}>{c.name}</option>
+            ))}
+          </select>
+        </label>
         <label className="flex flex-col gap-1 text-[13px]">
           <span className="font-bold font-smallcaps">Latitude</span>
           <input value={lat} onChange={(e) => setLat(e.target.value)} className="w-24 border border-line bg-card px-2 py-1" />
@@ -122,6 +147,14 @@ export default function LaunchesPage() {
           </section>
         </div>
       )}
+
+      <nav aria-label="Next steps" className="border-t-2 border-line mt-8 pt-4 text-[13px]">
+        <b>Next:</b>{" "}
+        <Link to="/clock" className="underline">Watch today live on the Shield Clock</Link> ·{" "}
+        <Link to="/spells/money" className="underline">Time a money move by Jupiter's hours</Link> ·{" "}
+        <Link to="/press" className="underline">From the Press Room</Link> ·{" "}
+        <a href="https://archaic-yames.whop.site" className="underline">Your own days, mapped — Archaic Yames</a>
+      </nav>
     </div>
   );
 }

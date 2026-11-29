@@ -76,6 +76,45 @@ export default function SiteHome() {
         <p className="mt-4 text-[13px] italic text-ink-soft">No coin asked. No account. No gate.</p>
       </section>
 
+      {/* start here — two doors, in plain words */}
+      <section aria-label="Start here" className="mb-10">
+        <h2 className="text-xl font-bold mb-3 font-smallcaps">Start Here</h2>
+        <div className="grid md:grid-cols-2 gap-4">
+          <article className="border-2 border-seal bg-card p-5">
+            <h3 className="text-lg font-bold font-smallcaps">You begin things for a living</h3>
+            <p className="text-[13px] leading-snug mt-1 text-ink-soft">
+              If your money rides on <i>when</i> you start — a launch, a post, a sale, a session,
+              a contract — timing is your trade. Three steps, all free:
+            </p>
+            <ol className="list-decimal ml-5 mt-3 space-y-1 text-[13px]">
+              <li><Link to="/launches" className="underline font-bold">Launch Elections</Link> — your strongest hour in the next seven days, and the hours to avoid.</li>
+              <li><Link to="/clock" className="underline font-bold">Shield Clock</Link> — the sky over your place, live, today.</li>
+              <li><Link to="/spells/money" className="underline font-bold">The Money Working</Link> — the fit Jupiter hours for money moves.</li>
+            </ol>
+            <p className="text-[13px] mt-4">
+              Want your <i>own</i> days mapped, not just the general sky?{" "}
+              <a href="https://archaic-yames.whop.site" className="underline font-bold">Archaic Yames — your chart, your days, mapped →</a>
+            </p>
+          </article>
+          <article className="border-2 border-seal bg-card p-5">
+            <h3 className="text-lg font-bold font-smallcaps">You want your days mapped</h3>
+            <p className="text-[13px] leading-snug mt-1 text-ink-soft">
+              Start with your own chart, cast once and read the old way — then watch
+              the living sky move across it. Three steps, all free:
+            </p>
+            <ol className="list-decimal ml-5 mt-3 space-y-1 text-[13px]">
+              <li><Link to="/natal" className="underline font-bold">Natal &amp; Transits</Link> — cast your chart and see what today is doing to it.</li>
+              <li><Link to="/synastry" className="underline font-bold">Synastry Meter</Link> — two charts weighed together, for love or for business.</li>
+              <li><Link to="/charts" className="underline font-bold">Charts</Link> — famous charts read by the old rules, so you can learn the method.</li>
+            </ol>
+            <p className="text-[13px] mt-4">
+              Daily timing in plain words:{" "}
+              <a href="https://www.instagram.com/archaicyames" className="underline font-bold">@archaicyames on Instagram →</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
       {/* tools grid */}
       <section aria-label="Free tools">
         <h2 className="text-xl font-bold mb-3 font-smallcaps">The Free Arts</h2>
