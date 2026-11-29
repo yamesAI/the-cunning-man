@@ -6,6 +6,7 @@ import { useSky } from "@/sky/sky-context";
 import { CITIES } from "@/data/cities";
 import { inIframe } from "@/lib/env";
 import { PageArt } from "@/components/PageArt";
+import JoinPopup from "@/components/JoinPopup";
 import { tzForLocation } from "@/astro/engine";
 import { wallParts, tzOffsetLabel, pad } from "@/astro/format";
 
@@ -153,6 +154,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </span>
         </div>
       </footer>
+      <JoinPopup />
     </div>
   );
 }
