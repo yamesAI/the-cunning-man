@@ -10,7 +10,7 @@
   <url><loc>https://cunning-man.vercel.app/runes</loc><priority>0.8</priority></url>
   <url><loc>https://cunning-man.vercel.app/spells/love</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://cunning-man.vercel.app/spells/money</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cunning-man.vercel.app/press</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cunning-man.vercel.app/press</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://cunning-man.vercel.app/library</loc><priority>0.6</priority></url>
   <url><loc>https://cunning-man.vercel.app/library/christian-astrology</loc><priority>0.5</priority></url>
   <url><loc>https://cunning-man.vercel.app/library/tetrabiblos</loc><priority>0.5</priority></url>
@@ -33,6 +33,7 @@
   <url><loc>https://cunning-man.vercel.app/press/launch</loc><priority>0.5</priority></url>
   <url><loc>https://cunning-man.vercel.app/press/trading-clock</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning-man.vercel.app/press/double-station-december</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://cunning-man.vercel.app/press/solstice-full-moon-cancer</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
   <url><loc>https://cunning-man.vercel.app/press/synastry-meter</loc><priority>0.5</priority></url>
   <url><loc>https://cunning-man.vercel.app/press/sigil-engine</loc><priority>0.5</priority></url>
   <url><loc>https://cunning-man.vercel.app/press/rune-cast</loc><priority>0.5</priority></url>

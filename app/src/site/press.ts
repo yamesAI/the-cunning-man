@@ -12,6 +12,28 @@ export interface PressItem {
 
 export const PRESS: PressItem[] = [
   {
+    slug: "solstice-full-moon-cancer",
+    title: "The Longest Night, Then the Moon Comes Home: Sun Enters Capricorn December 21, Full Moon in Cancer December 23",
+    date: "November 30, 2026",
+    dateline: "CANCUN",
+    excerpt:
+      "The year's turning comes in two acts this December. On the afternoon of December 21, Cancun time, the Sun enters Capricorn \u2014 Saturn's sign, the winter solstice, the longest night. Two evenings later the Moon, full in Cancer, her own domicile, rises at her strongest of the year. The old books read the pair as one story: build in the dark, then light the house.",
+    body: [
+      "The Cunning Man today published its reading of the season's second great sky: the solstice pair. At about 3:52 p.m. on Monday, December 21, Cancun time (9:52 p.m. UTC), the Sun leaves Sagittarius and enters Capricorn \u2014 the winter solstice in the northern hemisphere, the shortest day and the longest night of the year, and the moment from which the light, however slowly, begins to return. Capricorn is Saturn's domicile, his earthy, nocturnal house: the sign of the wall, the ledger, and the work that outlasts the winter.",
+      "Two evenings later the second act arrives. The Moon enters Cancer on the afternoon of Wednesday, December 23, and stands full at about 8:20 p.m. Cancun time (December 24, 1:20 a.m. UTC), at about 2\u00b0 of Cancer, opposite the young Capricorn Sun. Cancer is the Moon's own domicile \u2014 the one sign where she rules outright, in her own house, at full light. By the classical dignities she is as strong that night as she can be anywhere in the zodiac, and she makes her fullness in a watery trine, by sign, to Venus in Scorpio.",
+      "\u201cThe solstice tells you what the season is for, and this full Moon tells you where its warmth is kept,\u201d said the site's keeper. \u201cThe Sun goes into Saturn's house to do Saturn's work \u2014 plain, patient, built to last. Then the Moon comes home to her own house and lights it from inside. Do the building first. The gathering, the table, the people who are actually yours \u2014 that is the 23rd, and it is not a lesser thing. It is what the building is for.\u201d",
+      "The practical counsel the site draws from the doctrine is plain: use the days around the solstice for decisions that must endure \u2014 structures, schedules, commitments made quietly and kept \u2014 and use the site's free Launch Elections scanner to choose the hour rather than the headline day, keeping clear of the Moon's void periods. Save beginnings that need welcome, goodwill, and a full house for the Moon's own evening of December 23, when she is full in her domicile.",
+      "Every instrument named here is free and runs in the visitor's browser: the Launch Elections scanner, the live Shield Clock, and the site's Dignities pages, which give Lilly's own account of the Moon and Saturn from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.",
+      "The full sky, live, is at cunning-man.vercel.app \u2014 no account, no fee.",
+    ],
+    links: [
+      { to: "/launches", label: "Launch Elections \u2014 elect the hour, not the headline day" },
+      { to: "/dignities/moon", label: "The Moon, as Lilly describes her" },
+      { to: "/dignities/saturn", label: "Saturn, as Lilly describes him" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
+  },
+  {
     slug: "double-station-december",
     title: "The Two Teachers Turn in One Weekend: Saturn Goes Direct as Jupiter Turns Retrograde, December 10\u201313",
     date: "November 29, 2026",
