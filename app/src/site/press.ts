@@ -12,6 +12,29 @@ export interface PressItem {
 
 export const PRESS: PressItem[] = [
   {
+    slug: "christmas-eve-full-moon",
+    title: "The Moon Comes Home for Christmas: Full Moon in Cancer, Her Own Sign, on Christmas Eve",
+    date: "December 7, 2026",
+    dateline: "CANCUN",
+    excerpt:
+      "On the evening of Wednesday, December 23, Cancun time \u2014 Christmas Eve across Europe \u2014 the Moon stands full at 2\u00b0 of Cancer, the one sign she rules outright, at her strongest of the year. The old astrologers could not have drawn a better emblem for the feast: the planet of home, of mothers and of the table, come home herself on the night the world tries to get home.",
+    body: [
+      "The Cunning Man today published its Christmas reading, the second half of the season\u2019s solstice pair. The full Moon perfects at 8:28 p.m. on Wednesday, December 23, Cancun time (1:28 a.m. UTC on December 24), with the Moon at 2\u00b0 of Cancer opposite the Sun at 2\u00b0 of Capricorn, two days after the winter solstice. In the Americas she perfects on the evening before Christmas Eve and rides full, in her own sign, through Christmas Eve and into Christmas Day; in Europe she stands full over Christmas Eve itself. It completes the pair the site read at the start of the month: the solstice built the frame \u2014 this Moon lights the house.",
+      "Cancer is the Moon\u2019s domicile, the one sign of the twelve where she rules outright and answers to no one, and by the classical table it is also the exaltation of Jupiter. In the old books the Moon signifies the home and the household, the mother, the table and its keeping \u2014 the whole traffic of who is fed, who is sheltered, and who is waited for at the door. A full Moon in her own house, in a night chart where she is the light of the sect, beholding Venus by the watery trine of signs, is as strong and as kindly placed as she can be in the whole year.",
+      "\u201cEvery other full moon of the year she is a guest in somebody else\u2019s house,\u201d said the site\u2019s keeper. \u201cThis one she spends at home \u2014 in her own sign, at full light, in the very days when everyone alive is trying to get home, or wishing they could. The old books would tell you to take the hint. Whatever your home is, and whoever your people are, be there. Be fed. Feed somebody. That is the whole of the law for this Moon.\u201d",
+      "Her road after the fullness is plain reading for the holiday. In the small hours of December 24 she squares Saturn (5:39 a.m. Cancun time) and sextiles Mars an hour later \u2014 the morning of lists, roads and laden hands, work to be done and done early. Then, at 7:09 p.m. Cancun time on Christmas Eve, she perfects her trine to Venus, her last aspect in her own sign; after it she runs void of course in the old sense, making no further aspect before she leaves Cancer for Leo on Christmas Day afternoon. The counsel the site draws is the doctrine itself: finish the errands on the morning of the 24th, keep Christmas Eve evening for the table, and in the void stretch begin nothing new and sign nothing \u2014 those hours are for keeping, not for beginning. The site\u2019s free Session Sky draws the whole road, hour by hour, for any place on Earth.",
+      "Every instrument named here is free and runs in the visitor\u2019s browser: the Session Sky, the live Shield Clock, and the site\u2019s Dignities pages, which give Lilly\u2019s own account of the Moon and of Venus from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.",
+      "The full sky, live, is at cunning-man.vercel.app \u2014 no account, no fee.",
+    ],
+    links: [
+      { to: "/sky", label: "Session Sky \u2014 the Moon\u2019s road over Christmas, hour by hour" },
+      { to: "/dignities/moon", label: "The Moon, as Lilly describes her" },
+      { to: "/dignities/venus", label: "Venus, as Lilly describes her" },
+      { to: "/press/solstice-full-moon-cancer", label: "The solstice reading \u2014 the frame this Moon completes" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
+  },
+  {
     slug: "solstice-full-moon-cancer",
     title: "The Longest Night, Then the Moon Comes Home: Sun Enters Capricorn December 21, Full Moon in Cancer December 23",
     date: "November 30, 2026",
