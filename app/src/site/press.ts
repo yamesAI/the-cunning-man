@@ -12,6 +12,30 @@ export interface PressItem {
 
 export const PRESS: PressItem[] = [
   {
+    slug: "mars-retrograde-2027",
+    title: "The Red Planet Stands Still: Mars Turns Retrograde in Virgo on January 10, the Only Mars Retrograde of 2027",
+    date: "December 7, 2026",
+    dateline: "CANCUN",
+    excerpt:
+      "On the morning of Sunday, January 10, 2027, Mars \u2014 the lesser malefic of the old astrology, planet of iron, fire and haste \u2014 stops in the sky at 10\u00b0 of Virgo and turns backward for eighty-one days. It is the only Mars retrograde of 2027, and it falls in Mercury\u2019s earthy sign of work, craft and accounts: the old books read it as a season for doing the work twice, and doing it properly.",
+    body: [
+      "The Cunning Man today published its reading of the first great sky of 2027: the retrograde of Mars. At 7:59 a.m. on Sunday, January 10, Cancun time (12:59 p.m. UTC), Mars stands still at 10\u00b0 Virgo and begins eighty-one days of backward motion, the only Mars retrograde of the year. He walks back through Virgo, crosses into Leo on February 21, and does not turn direct again until the morning of April 1, at 21\u00b0 Leo. A Mars retrograde comes only once every two years or so; this one is spent first in the workshop, then on the stage.",
+      "In the classical books Mars is the lesser malefic: hot and dry, the planet of iron and the edge, of soldiers, surgeons, smiths and every work done by cutting, burning or force. Virgo is Mercury\u2019s earthy domicile and exaltation \u2014 the sign of the harvest, the ledger, the tool kept sharp and the account kept straight. Mars there is a forceful guest in a careful house, and a retrograde Mars turns his force backward and inward: work begun in haste is reopened, repairs outrank beginnings, old quarrels and old faults in the machinery come back to be dealt with. Read plainly, the season asks for the second pass \u2014 the re-cut, the re-count, the rehearsal \u2014 and punishes the charge.",
+      "\u201cA station is the loudest moment in a planet\u2019s year, because for a few days he does not move at all \u2014 he just stands there, at full weight,\u201d said the site\u2019s keeper. \u201cMars standing still in Virgo is the smith laying down the hammer and looking at the work. Whatever you have been forcing since the autumn, he is going to make you look at it too. The wise ones use these weeks the way he does: nothing new forced, everything unfinished finished.\u201d",
+      "The week itself opens kindly. Before dawn on Thursday, January 7, Venus leaves Scorpio \u2014 the sign of her detriment, opposite her own house \u2014 for Sagittarius, Jupiter\u2019s sign, and that afternoon the Moon is new in Capricorn, Saturn\u2019s earthy house of building. The site\u2019s counsel is to take the hint in order: settle the plan and the accounts in the Capricorn days, begin what must be begun before the station or hold it for spring, and let the retrograde itself carry the repairs, the training and the quiet re-making. The free Launch Elections scanner names the strongest hours either side of the station, and the hours to avoid.",
+      "The station day has a public face. That Sunday evening, as the Golden Globe awards are handed out in California, the Moon \u2014 in Aquarius, beholding the station by no aspect, a bystander like the rest of us \u2014 perfects her opposition to Jupiter at 9:19 p.m. Cancun time and then runs void of course in the old sense, making no further aspect before she leaves the sign. The old books could not have drawn the evening better: splendour on the stage, and underneath it the sky\u2019s own instruction to begin nothing new. Enjoy the show. Sign nothing.",
+      "Every instrument named here is free and runs in the visitor\u2019s browser: the Launch Elections scanner, the Session Sky, and the site\u2019s Dignities pages, which give Lilly\u2019s own account of Mars and of Mercury from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.",
+      "The full sky, live, is at cunning-man.vercel.app \u2014 no account, no fee.",
+    ],
+    links: [
+      { to: "/launches", label: "Launch Elections \u2014 elect the hour, either side of the station" },
+      { to: "/dignities/mars", label: "Mars, as Lilly describes him" },
+      { to: "/dignities/mercury", label: "Mercury, lord of Virgo, as Lilly describes him" },
+      { to: "/sky", label: "Session Sky \u2014 the station weekend, hour by hour" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
+  },
+  {
     slug: "christmas-eve-full-moon",
     title: "The Moon Comes Home for Christmas: Full Moon in Cancer, Her Own Sign, on Christmas Eve",
     date: "December 7, 2026",
