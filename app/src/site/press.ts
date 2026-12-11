@@ -117,6 +117,13 @@ export const PRESS: PressItem[] = [
       "Every tool runs in the browser with its own astronomical engine — tropical, geocentric, Regiomontanus houses — and keeps its honest disclaimer: these arts are offered for study and entertainment, not as financial, medical, or legal advice.",
       "The full collection is open now at cunning-man.vercel.app — no account, no fee, no catch.",
     ],
+    links: [
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+      { to: "/synastry", label: "Synastry Meter — weigh two charts for sympathy" },
+      { to: "/launches", label: "Launch Elections — elect the hour to begin" },
+      { to: "/sigil", label: "Sigil Engine — turn an intention into a sigil" },
+      { to: "/runes", label: "Rune Cast — a lot from the Elder Futhark" },
+    ],
   },
   {
     slug: "trading-clock",
@@ -153,6 +160,11 @@ export const PRESS: PressItem[] = [
       "“Lovers have asked the stars about each other since there were stars and lovers,” said the keeper. “We only insist the arithmetic be visible.”",
       "The meter is free, instant, and requires no sign-up: cunning-man.vercel.app/synastry.",
     ],
+    links: [
+      { to: "/synastry", label: "Synastry Meter — cast the two charts" },
+      { to: "/natal", label: "Natal Chart & Live Transits — each chart on its own" },
+      { to: "/charts", label: "Charts — public figures read by the same rules" },
+    ],
   },
   {
     slug: "sigil-engine",
@@ -167,6 +179,12 @@ export const PRESS: PressItem[] = [
       "Traditional charging instructions accompany each sigil: copy it by hand, gaze at it at the height of gnosis, then destroy or bury the drawing and put the matter out of mind.",
       "The engine is free at cunning-man.vercel.app/sigil, and pairs with the site's planetary-hour spell timing for love and money workings.",
     ],
+    links: [
+      { to: "/sigil", label: "Sigil Engine — make your own sigil" },
+      { to: "/spells/love", label: "Love Spell Timing — the hour of Venus" },
+      { to: "/spells/money", label: "Money Spell Timing — the hour of Jupiter" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
   },
   {
     slug: "rune-cast",
@@ -180,6 +198,12 @@ export const PRESS: PressItem[] = [
       "Visitors may draw a single rune for a swift answer or the three-Norn spread — what has been, what is, and what may come. Each stave is read plainly: its core meaning first, then its counsel in love and in money, in the manner of the old cunning-folk readers.",
       "“The runes were always a poor man's oracle — carved on sticks, cast on cloth,” said the keeper. “They cost nothing then. They cost nothing now.”",
       "The cast is free and instant at cunning-man.vercel.app/runes.",
+    ],
+    links: [
+      { to: "/runes", label: "Rune Cast — draw your own lot" },
+      { to: "/spells/love", label: "Love Spell Timing — runes in the hour of Venus" },
+      { to: "/spells/money", label: "Money Spell Timing — runes in the hour of Jupiter" },
+      { to: "/sigil", label: "Sigil Engine — bind the answer into a mark" },
     ],
   },
   // R-CHARTS-001 §9 (owner t695u): chart releases, appended so PRESS[0] stays "launch".

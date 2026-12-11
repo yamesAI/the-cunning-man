@@ -4,13 +4,15 @@
 // crawlers see the page they asked for. Also writes dist/404.html (noindex, no
 // canonical, no route JSON-LD) for Vercel to serve with HTTP 404 on unknown
 // paths; the app boots in it and shows the matching page or "Page not found".
-// The body stays the empty #root: React renders it on load as before.
+// The body carries static crawlable content inside #root (staticContent.ts):
+// React replaces #root's contents on load, so the app renders as before.
 // Run: vite-node scripts/prerender.ts   (BUNDLE_DIR=<outDir>, default dist)
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { SITE_ORIGIN, ogImage, routeHead } from "../src/site/structuredData";
 import { NOT_FOUND_META, pageMeta, type PageMeta } from "../src/site/pageMeta";
+import { staticBodyHtml } from "../src/site/staticContent";
 
 const dist = process.env.BUNDLE_DIR ?? new URL("../dist", import.meta.url).pathname;
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -22,7 +24,7 @@ function setTag(html: string, re: RegExp, value: string, what: string): string {
   return html.replace(re, (_m, pre: string, post: string) => `${pre}${esc(value)}${post}`);
 }
 
-function page(meta: PageMeta, image: string, canonical: string | null, jsonLd: Record<string, unknown> | null): string {
+function page(meta: PageMeta, image: string, canonical: string | null, jsonLd: Record<string, unknown> | null, body = ""): string {
   let h = template;
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   h = setTag(h, /(<meta name="description" content=")[^"]*(" \/>)/, meta.description, "description");
@@ -39,7 +41,15 @@ function page(meta: PageMeta, image: string, canonical: string | null, jsonLd: R
         ...(jsonLd ? [`<script type="application/ld+json" id="ld-route">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`] : []),
       ]
     : [`<meta name="robots" content="noindex" />`];
-  return h.replace(/\n\s*<\/head>/, `\n    ${extra.join("\n    ")}\n  </head>`);
+  h = h.replace(/\n\s*<\/head>/, `\n    ${extra.join("\n    ")}\n  </head>`);
+  // Static body inside #root (SEO fix Dec 11 2026): crawlable text + internal
+  // links per route. React's createRoot replaces #root's contents on boot, so
+  // the app renders exactly as before for JS visitors.
+  if (body) {
+    if (!h.includes('<div id="root"></div>')) throw new Error("prerender: template has no empty #root");
+    h = h.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  }
+  return h;
 }
 
 const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
@@ -55,7 +65,7 @@ for (const path of paths) {
   if (!head.jsonLd || !head.canonical) throw new Error(`prerender: ${path} is in the sitemap but has no route JSON-LD or canonical`);
   const out = path === "/" ? join(dist, "index.html") : join(dist, path.slice(1), "index.html");
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, page(pageMeta(path), ogImage(path), head.canonical, head.jsonLd));
+  writeFileSync(out, page(pageMeta(path), ogImage(path), head.canonical, head.jsonLd, staticBodyHtml(path)));
   n++;
 }
 writeFileSync(join(dist, "404.html"), page(NOT_FOUND_META, ogImage("/404"), null, null));
