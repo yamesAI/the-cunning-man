@@ -1,6 +1,6 @@
 # The Cunning Man — all search engines and AI agents are welcome.
-# Guide for AI agents: https://cunning-man.vercel.app/llms.txt
-# Full text of every page, for AI agents: https://cunning-man.vercel.app/llms-full.txt
+# Guide for AI agents: https://cunning.archaic-yames.uk/llms.txt
+# Full text of every page, for AI agents: https://cunning.archaic-yames.uk/llms-full.txt
 
 User-agent: *
 Allow: /
@@ -38,4 +38,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://cunning-man.vercel.app/sitemap.xml
+Sitemap: https://cunning.archaic-yames.uk/sitemap.xml

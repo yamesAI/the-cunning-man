@@ -32,7 +32,7 @@ import {
   PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_TITLE,
 } from "./info";
 
-export const SITE_ORIGIN = "https://cunning-man.vercel.app";
+export const SITE_ORIGIN = "https://cunning.archaic-yames.uk";
 export const SITE_NAME = "The Cunning Man";
 
 type Json = Record<string, unknown>;
