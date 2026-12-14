@@ -70,3 +70,5 @@ For entertainment and study — not financial, medical, or legal advice.
   degrees) and classical planets only (Sun through Saturn).
 - Quotes in the testimony corpus are verbatim from public-domain sources; each entry in the
   site's data file cites its verification URL.
+
+Full text of every page on this site, in one file: https://cunning-man.vercel.app/llms-full.txt

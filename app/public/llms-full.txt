@@ -1,0 +1,665 @@
+# The Cunning Man
+
+A free public grimoire of Renaissance astrology, chaos magic, and the Elder Futhark runes.
+Everything is computed live in the browser; no accounts, no fees, no tracking of chart data.
+For entertainment and study — not financial, medical, or legal advice.
+
+## Instruments
+
+- /clock — Live shield-style astrological clock: Ascendant, Regiomontanus houses, essential
+  dignities (Egyptian terms), planetary hours, Moon phase and mansions, live aspectarian, and
+  active transits with exact times. Recomputed every second for a chosen or geolocated place.
+- /sky — Session Sky: the traditional sky across a time window you choose (up to 48 hours), for a
+  chosen or geolocated place, shown in any timezone: essential dignities of the seven planets at
+  the window start with any sign changes, every planetary hour and planetary day in the window,
+  and the Moon's sign, phase, mansion and aspects, with its changes and quarters inside the window.
+- /natal — Natal & transits: cast a natal figure (stored only in the visitor's browser) and watch
+  live transits aspect it, with applying/separating state, true exact-hit dates, and verbatim
+  testimony from Lilly (1647), Ptolemy, Bonatti and Ramesey.
+- /synastry — Synastry meter: two birth moments weighed into one sympathy score by the classical
+  doctrine of sympathy and antipathy.
+- /launches — Electional scanner: the strongest hours in the next seven days to begin a venture,
+  and the hours best avoided, scored by traditional rules (void of course, combustion, via
+  combusta, hard applications to Saturn or Mars).
+- /sigil — Chaos sigil engine: the Austin Osman Spare letter-reduction method, drawn as a
+  monogram of intent.
+- /runes — Elder Futhark rune cast: one lot for counsel or the three-Norn spread.
+- /spells/love and /spells/money — Traditional candle workings timed by planetary day and hour,
+  with the next fit hours computed live.
+- /press — Press room.
+- /library — Library: a study collection, not a lending library. Four historical astrology books
+  the site already cites (Lilly 1647, Ptolemy trans. Ashmand 1822, Ramesey 1653, Bonatti trans.
+  Coley 1676), listed by title, author and year with links to public-domain sources; no full text
+  is hosted. Facets: esoteric, exoteric, market-study.
+- /library/christian-astrology — Christian Astrology (Lilly, 1647): a study page in the library, linking to a public-domain source. No full text is hosted.
+- /library/tetrabiblos — Tetrabiblos (Ptolemy, trans. Ashmand, 1822): a study page in the library, linking to a public-domain source. No full text is hosted.
+- /library/astrologia-restaurata — Astrologia Restaurata (Ramesey, 1653): a study page in the library, linking to a public-domain source. No full text is hosted.
+- /library/liber-astronomiae — Liber Astronomiae (146 Considerations) (Bonatti, trans. Coley, 1676): a study page in the library, linking to a public-domain source. No full text is hosted.
+- /dignities — Dignities and Correspondences: a study reference, not a live chart and not advice.
+  The essential dignities of the seven traditional planets (house, exaltation, triplicity, terms,
+  faces, detriment, fall), and William Lilly's complete Book 1 signification lists for Saturn,
+  Jupiter, Mars, the Sun, Venus, Mercury and the Moon (Christian Astrology, 1647), transcribed from
+  the public-domain scan with page references. Sickness notes are historical study text only.
+- /dignities/saturn — Saturn: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/jupiter — Jupiter: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/mars — Mars: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/sun — Sun: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/venus — Venus: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/mercury — Mercury: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /dignities/moon — Moon: a study page from Lilly, Christian Astrology, 1647, Book 1.
+- /charts — Charts: study pages reading public figures' natal charts by Lilly's essential
+  dignities, birth data from Astro-Databank with Rodden rating; for study and entertainment.
+- /charts/charles-iii — King Charles III: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating A.
+- /charts/liza-minnelli — Liza Minnelli: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating AA.
+- /charts/billy-idol — Billy Idol: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating A.
+- /charts/queen-latifah — Queen Latifah: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating AA.
+- /articles — Articles: the editorial programme in four beats (astro celebrity at /charts,
+  businesses, magic and occult), for study and entertainment.
+- /about — About: a free public site of Renaissance astrology, chaos magic and rune tools,
+  run by CunningMan AstroTrading. For entertainment and study.
+- /contact — Contact: the site has no public contact channel yet; this page says so plainly.
+- /privacy — Privacy: what the site stores and sends. No account, no cookies set by the site;
+  anonymous page-view counts only, via Vercel Web Analytics. Natal and place details stay in the visitor's browser; city search goes to
+  OpenStreetMap Nominatim.
+
+## Technical notes for agents
+
+- All positions are real-time geocentric ecliptic longitudes (tropical zodiac), computed in the
+  browser with the circular-natal-horoscope-js ephemeris. House system: Regiomontanus.
+- Transits use the traditional orbs (conjunction 8, sextile 5, square 6, trine 7, opposition 8
+  degrees) and classical planets only (Sun through Saturn).
+- Quotes in the testimony corpus are verbatim from public-domain sources; each entry in the
+  site's data file cites its verification URL.
+
+
+---
+
+# Full text of every page
+
+
+
+---
+
+## /
+Source: https://cunning-man.vercel.app/
+The Cunning Man — Free Renaissance Astrology, Chaos Magic & Rune Tools
+The Cunning Man — Free Renaissance Astrology, Chaos Magic & Rune Tools
+Free cunning-man arts online: a live Renaissance astrological clock, synastry meter, launch elections, chaos sigil engine, rune casting, and traditional spells for love and money.
+
+---
+
+## /clock
+Source: https://cunning-man.vercel.app/clock
+Shield Astrological Clock — The Cunning Man
+A living Renaissance shield chart: Ascendant, houses, essential dignities, planetary hours, Moon, and the live aspectarian, recomputed every second for your horizon.
+Planetary Hours Today: How to Read an Astrological Clock
+An astrological clock is the oldest kind of clock there is. Before hours were equal, they were planetary: the day was divided by the Sun's rising and setting, each stretch given to one of the seven classical planets in turn, and the work of the hour took its colour from its ruler. The Shield Clock above keeps that reckoning live. It draws the Ascendant, the seven planets in their signs and houses, their essential dignities, the Moon's condition and road, the applying and separating aspects, and the planetary hour — all recomputed every second for your own horizon. This guide teaches you to read it the way the old books teach: planet by planet, testimony by testimony.
+The planetary hours
+A planetary hour is not sixty minutes. Take the time from sunrise to sunset and divide it by twelve: those are the twelve hours of the day, long in summer and short in winter. Divide the night, sunset to sunrise, by twelve the same way. Each hour is ruled by one planet, following the Chaldean order — Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon — the order of the planets from slowest to swiftest, outermost sphere to innermost. The first hour of the day belongs to the planet that names the day: the Sun on Sunday, the Moon on Monday, Mars on Tuesday, Mercury on Wednesday, Jupiter on Thursday, Venus on Friday, Saturn on Saturday. Count forward in the Chaldean order from there and every hour of the week falls into place; the clock does the counting for you and names the current ruler at a glance.
+The doctrine is practical. Work is begun, where it can be, in an hour whose ruler befriends it: Venus's hour for love, art, music and pleasure; Jupiter's for money, law, favour and petitioning the great; Mercury's for study, writing, trade and messages; the Moon's for travel, change and all common business. Mars's hour serves cutting, iron and contest, and Saturn's serves digging, building, endings and dealings with the old — the malefics are not useless, they are specialised. An hour does not compel; it leans. The clock shows you which way the lean runs, hour by hour, all day.
+Reading the shield: Ascendant, signs and planets
+The outer ring is the zodiac in order, Aries through Pisces, each sign ruled by its traditional lord: Mars rules Aries, Venus Taurus, Mercury Gemini, the Moon Cancer, the Sun Leo, Mercury Virgo, Venus Libra, Mars Scorpio, Saturn Capricorn and Aquarius, Jupiter Pisces. The marker in the east is the Ascendant — the sign rising on your horizon at this moment — and it changes roughly every two hours, which is why the clock never sits still. The planets are plotted by their true ecliptic degree inside their signs, and the houses are counted from the Ascendant. The planet ruling the Ascendant sign is the ruler of the moment: find it first, and note where it stands and how it is dignified, because its condition colours everything else on the shield.
+Dignity: a strong planet and a weak one
+The tradition weighs every planet by essential dignity. A planet in its own domicile — the sign it rules — is a man in his own house, able to act. A planet in exaltation is an honoured guest, lifted up: the Sun in Aries, the Moon in Taurus, Mercury in Virgo, Venus in Pisces, Mars in Capricorn, Jupiter in Cancer, Saturn in Libra. Triplicity, term and face add smaller dignities, point by point, in Lilly's table. Against these stand detriment, the sign opposite a planet's domicile, and fall, opposite its exaltation, where it is weakened and out of its element; a planet with no dignity at all is peregrine, a wanderer with no standing in that sign. When the clock marks a planet dignified, its significations run clean and strong; when it marks one debilitated, expect that planet's business — love for Venus, money for Jupiter, messages for Mercury — to run crooked for as long as it lasts. The site's Dignities pages give Lilly's own table and each planet's full account.
+The Moon and the aspectarian
+The Moon is the swiftest body in the sky and the great translator of the art: she gathers the light and influence of each planet she aspects and carries it to the next. The clock's aspectarian lists her aspects and the planets' aspects to one another, applying — still coming together, the event still forming — or separating, already spent. Only the five Ptolemaic aspects are counted: conjunction, sextile, square, trine and opposition. Squares and oppositions testify to friction and force; trines and sextiles to ease and flow; the conjunction takes the nature of the planet joined. Watch also for the Moon void of course in the Hellenistic sense used here: making no Ptolemaic aspect before she leaves her sign. In those stretches the old books counsel beginning nothing new — she runs empty, and work begun under her tends to come to nothing.
+Putting the clock to work
+Read any moment in four passes. First the hour ruler: what kind of work does this hour befriend? Second the Ascendant and its ruler: who governs the moment, and are they dignified or debilitated? Third the Moon: her sign, her dignity, whether she applies to a friend or an enemy of your purpose, and whether she is void. Fourth the planet that signifies your matter — Venus for love, Jupiter for money and favour, Mercury for study and trade — and its condition. Four passes, seven planets, no modern additions: that is the whole method, and the clock lays every piece of it in front of you at once. For choosing a future moment rather than reading the present one, use the Launch Elections scanner; for one chosen window drawn in full, use the Session Sky.
+Press: the clock's three-day electional scanner
+Launch Elections — find the strongest hour in the next 7 days
+Session Sky — one chosen window, drawn in full
+Dignities and Correspondences — Lilly's table, planet by planet
+Synastry Meter — weigh two charts for sympathy
+
+---
+
+## /sky
+Source: https://cunning-man.vercel.app/sky
+Traditional sky for a time window you choose: essential dignities, planetary hours and the Moon, computed in your browser. For entertainment and study.
+
+---
+
+## /natal
+Source: https://cunning-man.vercel.app/natal
+Natal Chart & Live Transits — The Cunning Man
+Cast your natal chart by the old art and watch the living sky aspect it: exact transits, applying and separating, with testimony from Lilly, Ptolemy, Bonatti and the tradition.
+
+---
+
+## /synastry
+Source: https://cunning-man.vercel.app/synastry
+Cast two birth charts and read their sympathy the old way: Sun, Moon, Venus, Mars and the Ascendant weighed into one synastry score, free.
+Free Synastry: How to Compare Two Charts the Traditional Way
+Long before compatibility scores, astrologers compared two nativities by the doctrine of sympathy: do the two charts behold one another kindly, planet to planet, or do they stand in aversion and friction? The Synastry Meter above casts both charts and weighs the testimony the old way — Sun, Moon, Venus, Mars, the Ascendants and their rulers, with Saturn and Jupiter given their full weight — and shows every testimony before it settles on a score. This guide explains what it is weighing, so the number at the end means something.
+First, cast both charts honestly
+Synastry is only as good as its birth data. The date and place fix the planets in their signs; the birth time fixes the Ascendant, the houses, and the Moon's degree, which moves about a degree every two hours. Cast both charts on the natal page first and look at each on its own terms: which planets are dignified, which debilitated, who rules each Ascendant. A chart with a strong Venus will love differently from one where Venus is in fall, whatever the other chart holds. The tradition reads a relationship as two whole nativities in conversation, not as two Sun signs — Sun-sign compatibility is a newspaper invention and plays no part here.
+The lights: Sun and Moon between the charts
+The first testimony is between the two lights. One partner's Sun aspecting the other's Moon — above all by conjunction, trine or sextile — is the classic signature of a pair who recognise each other: the Sun's purpose and the Moon's habits pull in the same direction. Moon to Moon matters as much for daily life: Moons in signs of the same triplicity, or beholding one another by a Ptolemaic aspect, tend to want the same food, the same hours, the same kind of home. Squares and oppositions between the lights do not forbid a bond — they mark where it will be argued about. An applying aspect, still perfecting, describes a testimony still growing into itself; a separating one, something established earlier that is passing.
+Ascendants, rulers, and signs that behold
+Compare the Ascendants next. Signs in sextile, square, trine or opposition behold one another — they are in aspect by sign and can, in the old image, see each other across the chart. Signs side by side or five apart stand in aversion: they cannot see each other, and pairs whose Ascendants are in aversion often report talking past one another on first meeting, whatever the rest of the comparison says. Then follow the rulers: if one partner's Ascendant ruler sits in the other's first house, or aspects the other's Ascendant or its ruler with reception — being received into a sign where the other planet has domicile or exaltation — the bond has a host and a welcome. Reception is the tradition's great softener: a hard aspect with reception is a difficult guest well received, and it reads very differently from the same aspect without it.
+Venus, Mars, Mercury: desire, affection and talk
+Venus and Mars between the charts describe the weather of attraction. Venus in one chart aspecting Mars in the other, especially by conjunction or trine, is the old signature of desire meeting affection; Venus to Venus shows whether the two take pleasure in the same things, and Mars to Mars whether their tempers and drives run at the same speed or clash. Mercury is the underrated witness: most of a long relationship is conversation, and Mercury contacts — to the other chart's Moon, Ascendant or Mercury — show whether the talking is easy, whether messages land as they were meant. A pair can survive difficult Mars testimony more easily than a Mercury that never beholds anything in the other chart at all.
+Saturn and Jupiter: what binds and what blesses
+Saturn's testimony is heavy and double-edged, and the meter weighs it as such. Saturn aspecting the other chart's Moon, Venus or Ascendant can feel cold at first — reserve, delay, a slow thaw — yet Saturn is also the planet of vows, and his contacts are over-represented in charts of couples who stay: he binds what he touches. The question is whether the rest of the comparison supplies enough warmth to make the binding a shelter rather than a weight. Jupiter works the other way: his aspects to the other's lights and Venus bring generosity, forgiveness and room to grow, and a well-placed Jupiter contact can redeem a surprising amount of friction elsewhere. The old books never read one testimony alone, and neither does the meter: it counts the whole court.
+How the score is weighed
+Each cross-chart testimony is scored by the aspect's nature, the planets involved, the closeness of the orb, and whether the aspect is applying or separating; contacts involving the Ascendant and its ruler count for more, because they touch the person directly. Hard aspects are not simply subtracted — a square between two Marses is information about how a couple fights, not a verdict that they should not. Read your result the way the tradition reads a chart: the strongest three testimonies first, in either direction, and let them tell you where the ease and the work are. Then cast the charts again in a year and see what the transits are saying. For the full method behind any single planet's condition, the Dignities pages give Lilly's account; to see the method worked on known lives, the Charts section reads public figures the same way.
+Press: the Synastry Meter and the doctrine of sympathy
+Natal Chart & Live Transits — cast each chart on its own first
+Charts — public figures read by the same rules
+Venus, as Lilly describes her
+Mars, as Lilly describes him
+The Shield Astrological Clock, live
+
+---
+
+## /launches
+Source: https://cunning-man.vercel.app/launches
+Electional astrology scanner: find the strongest moment in the next 7 days to launch a business, sign a contract, publish, or open a venture — free.
+Electional Astrology: How to Pick a Launch Time
+Electional astrology is the art of choosing the moment to begin: you cannot pick the sky, but you can pick which sky your venture is born under, and the chart of that first moment — the launch, the signing, the opening, the sending — is read like a nativity for the venture itself. The scanner above works the next seven days for the strongest beginnings by the classical rules. This guide states those rules plainly, in the order the old authors — Bonatti and Lilly among them — applied them, so you can see why one hour is marked golden and the next is marked leave-it-alone.
+The Moon first, always
+Every election begins with the Moon, because she is the fastest planet, the significator of the common course of events, and the body that applies every other testimony to earth. For a venture meant to grow, choose her increasing in light, swift in motion, and in a sign where she has dignity — best of all her domicile Cancer or her exaltation Taurus, and at least a sign whose lord befriends the enterprise. She must not be void of course in the Hellenistic sense: making no Ptolemaic aspect before she leaves her sign, for a void Moon signifies that nothing will come of the matter. She must not be combust, burnt up in the Sun's beams, nor applying to a malefic without reception. Her next applying aspect is the election's plot in miniature: if she perfects first with Jupiter or Venus, the venture's road runs through favour and increase; if with Saturn or Mars, through delay, cost or conflict — unless the venture is itself Saturn's or Mars's work, a building, a discipline, a contest, where a strong malefic testimony is the right tool for the job.
+The Ascendant and its ruler
+The Ascendant of the elected moment is the venture's body and face; its ruler is the venture itself, wherever it stands. Choose a rising sign that fits the purpose — fixed signs for things meant to last, cardinal signs for things meant to move fast and first, mutable signs for things meant to adapt and trade — and a sign whose lord is strong. The ruler should be dignified by domicile or exaltation, angular or succedent rather than cadent, direct in motion, and free of affliction from the malefics. A beautiful Moon cannot rescue an election whose Ascendant ruler is peregrine, combust and cadent: the venture would have luck it cannot hold. Conversely, a strong ruler with a decent Moon is the backbone of most good elections, and the scanner weights it accordingly.
+The house of the matter
+Next, place the significator of the thing itself. Money and trade look to the second house and its lord; contracts, partners and open dealings to the seventh; reputation, career and public ventures to the tenth; creative works and pleasures to the fifth; study and publishing carry Mercury and the third and ninth. The lord of the relevant house should be dignified, well placed, and ideally in aspect with the Ascendant ruler or the Moon, with reception where you can get it — reception being the tradition's word for a planet welcomed into a sign where another has dignity, the difference between a door opened and a door knocked on. If the venture's own lord applies to a benefic, the matter applies to help. If it applies to a malefic without reception, expect the matter's road to run through that malefic's territory: delay for Saturn, heat and haste for Mars.
+Benefics up, malefics placed, and the sect of the chart
+The finishing rules are placement and sect. Venus and Jupiter do their best work angular — on the Ascendant or Midheaven — or in aspect to the Moon and the Ascendant ruler; a benefic on the Ascendant is the old image of a venture born with friends at the door. Saturn and Mars are best cadent, succedent at most, and out of aspect with the lights and the ruler, unless the venture belongs to them. Mind the sect as well: in a day chart the Sun's party — Sun, Jupiter, Saturn — carries the day more easily, and in a night chart the Moon's party — Moon, Venus, Mars. And mind the hour: begin in the planetary hour of the planet whose work it is, Jupiter for money and law, Venus for art and love, Mercury for study, messages and trade, when the rest of the figure allows. No single rule makes an election; the art is the pile of testimonies leaning the same way.
+How the scanner works, and what an election can and cannot do
+The scanner tests the coming seven days hour by hour against this doctrine: the Moon's sign, dignity, light and next aspect; her void stretches, marked plainly as hours to begin nothing new; the Ascendant and its ruler through the day; the angularity of the benefics; and the condition of the lord of ventures. Windows are scored, not blessed — the highest score is the hour where the most testimony leans your way, and the scanner shows its reasons so you can overrule it like a practitioner, not obey it like an oracle. A last honesty, which the old books themselves insist on: an election improves a beginning, it does not guarantee an ending. It is the difference between planting in season and planting in frost — the work still has to be done, the seed still has to be good. Choose the hour, then do the work as if the hour had never been chosen. For the sky of one specific window drawn in full, use the Session Sky; for the doctrine behind any planet's strength, the Dignities pages give Lilly's own account.
+Press: The Cunning Man opens — the free grimoire
+Press: the two teachers turn in one weekend, December 10–13
+Press: Mars turns retrograde, January 10, 2027
+The Shield Astrological Clock, live
+Session Sky — one chosen window, drawn in full
+Dignities and Correspondences — Lilly's table
+
+---
+
+## /sigil
+Source: https://cunning-man.vercel.app/sigil
+The Austin Spare method, automated: write your intention, strike the vowels, keep each letter once, and the engine draws your sigil. Free chaos magic tool.
+How to Make a Chaos Magic Sigil, Step by Step
+A sigil is an intention compressed into a single mark, charged at a moment of single-pointed intensity, and then deliberately forgotten so it can work below the level of fretting. The method taught here is Austin Osman Spare's letter reduction, the foundation stone of modern chaos magic: write the desire as a sentence, strike the vowels, keep each surviving letter once, and bind those letters into one glyph. The engine above automates the reduction and draws the glyph on the letter wheel, showing every step; this guide walks the same road slowly, by hand, the way you would do it with paper and pencil — because a sigil you understand is a sigil you can make anywhere, engine or no engine.
+Step 1 — Write the statement of intent
+Begin with one desire, stated once, plainly. Spare's form is a statement of will in the present tense, as though the thing were already true: “It is my will to find steady work,” “It is my will to be calm in the interview.” Present tense matters: a sigil phrased as a future hope (“I will someday…”) pictures the desire as permanently out of reach, and the unconscious obliges. Keep it positive — aim at what you want, not at what you want to escape — and keep it to one thing. Two desires in one sigil pull the glyph in two directions and it goes nowhere with twice the conviction. If you have three desires, make three sigils, on three occasions.
+Step 2 — Strike the vowels
+Write the statement out in capital letters and strike every vowel — A, E, I, O, U. What survives of “IT IS MY WILL TO BE CALM” is a skeleton of consonants: T S M Y W L L T B C L M. The vowels are the breath and music of the sentence, the part you could chant; the consonants are its bones. Removing them is the first act of forgetting: the sentence stops reading as language and starts behaving as raw material. The engine shows this stage openly, letter by letter, so you can check its work against your own.
+Step 3 — Keep each letter once
+Now strike every repeated letter, keeping only its first appearance. The skeleton above reduces to T, S, M, Y, W, L, B, C — eight letters, each present once. This is the whole alphabet of your sigil. The reduction usually lands between five and ten letters: enough to build a distinctive mark, few enough to draw without thinking. If your statement reduces to almost nothing, it was too short or too vowel-heavy; lengthen it with honest detail (“…in the interview on Thursday”) rather than padding.
+Step 4 — Bind the letters into one glyph
+Draw the surviving letters on top of one another, sharing strokes wherever they can: the crossbar of the T becomes the spine of the S, the arms of the Y fold into the W, and so on, until the set collapses into a single figure. Then simplify — remove doubled lines, straighten what wobbles, turn the result until it looks like a thing in itself, a seal or a knot, rather than a pile of letters. The engine does this on the wheel of the alphabet, joining the letters in order around the circle and marking where the path begins and ends; the hand method does it by overlay. Either way, the test of a finished sigil is that you can no longer read it. The moment it stops saying words, it starts being a sigil.
+Step 5 — Charge it, and let it go
+Charging is the deliberate loading of the glyph at a moment when the conscious mind is too occupied to interfere — Spare's gnosis. Traditions differ on the road: intense focus on the mark until nothing else exists, physical exhaustion, ecstatic dance, laughter, or the held breath at the point of stillness. At the peak, gaze at the sigil and let it be the only thing in the world. Then the older instruction, and the one beginners skip: destroy or bury the drawing, and put the matter out of mind. Do not hang it over your desk. Do not check daily whether it has “worked.” Lust of result — Spare's own warning — is the anchor that holds a sigil in port. Charge, forget, and get on with the ordinary work that gives the sigil something to work with.
+Timing and companions
+Chaos magic is pragmatic about timing: if a planetary hour befriends your purpose, use it. Work for love in the hour of Venus, for money and favour in the hour of Jupiter, for messages and study in the hour of Mercury — the live clock names the current hour and the site's spell-timing pages compute the next fit hours of Venus and Jupiter for your place, with a full candle, rune and sigil working for each. A drawn rune can stand beside the sigil as a second witness — Fehu for wealth, Gebo for a fair exchange, Ansuz for a message that must land. None of this replaces the mundane half of any working: the sigil for steady work still expects you to send the applications. The craft, old and new alike, is offered here for study and entertainment — but those who practise it have always insisted it works best on people who also do.
+Press: the Sigil Engine and the Austin Spare method
+Love Spell Timing — a full working in the hour of Venus
+Money Spell Timing — a full working in the hour of Jupiter
+The Shield Astrological Clock — the current planetary hour, live
+Rune Cast — a second witness for the working
+
+---
+
+## /runes
+Source: https://cunning-man.vercel.app/runes
+Cast the Elder Futhark runes free: a single lot for a quick answer, or the three-Norn spread of what has been, what is, and what may come.
+Elder Futhark Rune Meanings for a Cast
+The Elder Futhark is the oldest rune row: twenty-four staves, in three families of eight, carved on sticks, weapons, stones and jewellery across the Germanic world. Cunning folk read them as lots — a handful drawn from a bag and cast on cloth, each stave drawn once, none repeated, which is exactly how the cast above draws. This guide gives each stave's core meaning, then explains the two casts the site offers: the single lot for a swift answer, and the three-Norn spread of what has been, what is, and what may come. Read the meaning in the position first; the stave says what, the place in the spread says when and how.
+The twenty-four staves
+Fehu — cattle, movable wealth. Money in motion, income, what you can earn and spend; a warning to keep it moving wisely.
+Uruz — the wild ox. Raw strength, health, endurance; a force that can be shaped but not tamed by asking nicely.
+Thurisaz — the thorn, the giant. Defence and sharp reaction; a prickly situation, a boundary that bites back.
+Ansuz — the god's stave, Odin's breath. Messages, speech, wisdom, a sign or word that carries further than it looks.
+Raidho — the wheel, the ride. Journeys, rhythm, right order; things moving in their proper turn and season.
+Kenaz — the torch. Knowledge lit up, skill, insight; something hidden becomes visible, for better or worse.
+Gebo — the gift. Exchange, partnership, generosity; a gift given creates a bond, and bonds ask balance.
+Hagalaz — hail. Disruption from the sky, forces no one scheduled; damage that also waters the field it flattens.
+Nauthiz — need, the need-fire. Constraint, friction, want; the lesson learned the hard way, and the spark struck by rubbing.
+Isa — ice. Stillness, delay, a freeze; nothing moves, so nothing is lost either — wait, and do not force the thaw.
+Jera — the year, the harvest. Cycles completed and paid for; what was sown in season comes back in season.
+Eihwaz — the yew tree. Death and life in one wood, flexibility under pressure; bend, endure, aim between worlds.
+Perthro — the dice cup. Chance, games, the unknown in play; a gamble is on the table whether you roll or not.
+Algiz — the elk, the raised hands. Protection, higher watchfulness; a warning heard in time, a boundary held from above.
+Sowilo — the sun. Victory, clarity, wholeness; the light that shows the road and burns off the fog on it.
+Tiwaz — Tyr's stave. Justice, honour, sacrifice for a fair cause; winning by standing straight and paying the price.
+Berkana — the birch. New growth, beginnings, family and fertility; a fresh shoot after a hard winter.
+Ehwaz — the horse. Trust, partnership, movement together; progress made by two who pull in the same direction.
+Mannaz — mankind. The self among others, community, mutual aid; the answer involves people, not just you.
+Laguz — water, the lake. Flow, dreams, the unconscious; go around the obstacle like water, and mind the depths.
+Ingwaz — Ing, the seed. Gestation, potential stored in the dark; not yet — the thing is forming, keep it warm.
+Dagaz — daybreak. Awakening, breakthrough, a clear new day; the dark was a phase, not the verdict.
+Othala — inheritance, the ancestral estate. What is handed down, home and patrimony; keep what the family built.
+The single lot
+For one question and a swift answer, draw one stave. The method is older than any spread: hold the question plainly in mind, draw without looking, and read the stave as the shape of the matter — not a yes or a no, but a what. Fehu on a question about a debt says the matter is money in motion and will be settled by earning and paying, not by waiting; Isa on a question about a journey says the road is frozen and the delay itself is the answer. If the stave seems to miss the question entirely, the old readers would say the lot is answering the question underneath it — sit with it before you draw again. Drawing repeatedly until you like the answer is not casting; it is arguing.
+The three-Norn spread
+The fuller cast lays three staves for the three Norns who sit at the well of fate: Urd, what has been; Verdandi, what is becoming; Skuld, what may come — literally, what is owed. Read left to right as a sentence. The first stave names the root: the past condition that still governs the matter, often the one the querent has stopped noticing. The second names the present stance, the force actually in play now. The third names the direction of travel if nothing changes — Skuld is a debt coming due, not a sentence passed, and the tradition is plain that a cast shows the road, not the prison. A hard third stave read early is a gift: it is the one part of the spread you still have time to change, by changing the second.
+Reading in love and in money
+Each stave on this site is read three ways: its core meaning first, then its counsel in love, then in money, in the manner of the old cunning-folk readers who were consulted on exactly those two subjects more than all others combined. The order matters. Start with the core — Gebo is exchange, everywhere and always — then let the matter colour it: in love, a gift that asks an equal heart back; in money, a partnership or contract whose terms must balance or sour. A stave means one thing; a life gives it somewhere to stand. And a cast, like every instrument here, is offered for study and entertainment: it will show you the shape of a question clearly, which is most of what any oracle has ever honestly done.
+Press: the Rune Cast and the three-Norn spread
+Love Spell Timing — runes, sigil and the hour of Venus
+Money Spell Timing — runes, sigil and the hour of Jupiter
+Sigil Engine — bind the answer into a mark
+The Shield Astrological Clock, live
+
+---
+
+## /spells/love
+Source: https://cunning-man.vercel.app/spells/love
+A traditional love working timed by the hour of Venus: candle, rune, and chaos sigil method, with the next fit Venus hours computed live for your place.
+
+---
+
+## /spells/money
+Source: https://cunning-man.vercel.app/spells/money
+A traditional prosperity working timed by the hour of Jupiter: candle, rune, and chaos sigil method, with the next fit Jupiter hours computed live for your place.
+
+---
+
+## /press
+Source: https://cunning-man.vercel.app/press
+Press Releases — The Cunning Man
+Press releases from The Cunning Man: free Renaissance astrology, chaos magic, and rune tools — launch news, the astrological clock, synastry meter, sigil engine, and rune cast.
+All press releases
+December 14, 2026 — On the evening of Tuesday, December 29, Cancun time, the Sun — standing in Capricorn, Saturn’s own house — perfects his square to Saturn in Aries, the last great aspect of 2026. The old books read it as an examination held before the new year is allowed to begin: what was built soundly is passed, and what was only promised is weighed.
+December 7, 2026 — On the morning of Sunday, January 10, 2027, Mars — the lesser malefic of the old astrology, planet of iron, fire and haste — stops in the sky at 10° of Virgo and turns backward for eighty-one days. It is the only Mars retrograde of 2027, and it falls in Mercury’s earthy sign of work, craft and accounts: the old books read it as a season for doing the work twice, and doing it properly.
+December 7, 2026 — On the evening of Wednesday, December 23, Cancun time — Christmas Eve across Europe — the Moon stands full at 2° of Cancer, the one sign she rules outright, at her strongest of the year. The old astrologers could not have drawn a better emblem for the feast: the planet of home, of mothers and of the table, come home herself on the night the world tries to get home.
+November 30, 2026 — The year's turning comes in two acts this December. On the afternoon of December 21, Cancun time, the Sun enters Capricorn — Saturn's sign, the winter solstice, the longest night. Two evenings later the Moon, full in Cancer, her own domicile, rises at her strongest of the year. The old books read the pair as one story: build in the dark, then light the house.
+November 29, 2026 — Twice a decade at most, the two great teachers of the old astrology change direction within days of each other. This December they do it in a single weekend — Saturn direct in Aries on the 10th, Jupiter retrograde in Leo on the 12th, Cancun time — and the classical books are plain about what such a weekend is for.
+September 1, 2026 — A new public collection of free working tools — a live astrological clock, a synastry meter, launch elections, a chaos sigil engine, and Elder Futhark rune casts — opens to all comers, free of charge.
+September 1, 2026 — A free Renaissance-style astrological clock now looks three days ahead for the strongest electional moment by the classical rules, and marks the hours when the old books say to begin nothing new.
+September 1, 2026 — Two birth moments in, one sympathy score out — a free synastry instrument scores relationships the Renaissance way, with every testimony shown.
+September 1, 2026 — Write an intention, strike the vowels, keep each letter once — a free engine draws the resulting sigil on the letter wheel and shows every step of the reduction.
+September 1, 2026 — A free rune instrument casts single lots and the three-Norn spread from the full Elder Futhark, each stave read for love and for money.
+November 15, 2026 — A new free section reads the natal charts of public figures by William Lilly's 1647 essential dignities, using Astro-Databank birth data with its Rodden rating, for study and entertainment.
+November 15, 2026 — A study page reads the King's natal chart, a night chart with Venus and Jupiter in their own houses, from Astro-Databank data rated A.
+November 15, 2026 — A study page reads her day chart, with the Moon in her own house of Cancer, from Astro-Databank data rated AA.
+November 15, 2026 — A study page reads his chart, with Mars in his own house of Scorpio and a sect that turns on the minutes around sunset, from Astro-Databank data rated A.
+November 15, 2026 — A study page reads her day chart, with the Sun late in Pisces, from Astro-Databank data rated AA.
+
+---
+
+## /library
+Source: https://cunning-man.vercel.app/library
+A study collection of the historical astrology books cited on The Cunning Man, listed by title, author and year with links to public-domain sources. For entertainment and study.
+
+---
+
+## /library/christian-astrology
+Source: https://cunning-man.vercel.app/library/christian-astrology
+Christian Astrology by William Lilly, 1647. A study page in The Cunning Man library, linking to a public-domain source. No full text is hosted here.
+
+---
+
+## /library/tetrabiblos
+Source: https://cunning-man.vercel.app/library/tetrabiblos
+Tetrabiblos by Claudius Ptolemy, trans. J. M. Ashmand, 1822 (Ashmand translation). A study page in The Cunning Man library, linking to a public-domain source. No full text is hosted here.
+
+---
+
+## /library/astrologia-restaurata
+Source: https://cunning-man.vercel.app/library/astrologia-restaurata
+Astrologia Restaurata by William Ramesey, 1653. A study page in The Cunning Man library, linking to a public-domain source. No full text is hosted here.
+
+---
+
+## /library/liber-astronomiae
+Source: https://cunning-man.vercel.app/library/liber-astronomiae
+Liber Astronomiae (146 Considerations) by Guido Bonatti, trans. Henry Coley, 1676 (Coley translation). A study page in The Cunning Man library, linking to a public-domain source. No full text is hosted here.
+
+---
+
+## /dignities
+Source: https://cunning-man.vercel.app/dignities
+Essential dignities of the seven traditional planets and William Lilly's complete Book 1 signification lists (Christian Astrology, 1647), with page references to the public-domain scan. A study reference for entertainment and study.
+
+---
+
+## /dignities/saturn
+Source: https://cunning-man.vercel.app/dignities/saturn
+Saturn as Lilly describes it in Christian Astrology (1647), Book 1, Chap. VIII. Of the Planet Saturne, and his signification, pp. 57–61.
+
+---
+
+## /dignities/jupiter
+Source: https://cunning-man.vercel.app/dignities/jupiter
+Jupiter as Lilly describes it in Christian Astrology (1647), Book 1, Chap. IX. Of the Planet Jupiter, and his signification, pp. 61–65.
+
+---
+
+## /dignities/mars
+Source: https://cunning-man.vercel.app/dignities/mars
+Mars as Lilly describes it in Christian Astrology (1647), Book 1, Chap. X. Of the Planet Mars, and his severall significations, pp. 65–68.
+
+---
+
+## /dignities/sun
+Source: https://cunning-man.vercel.app/dignities/sun
+Sun as Lilly describes it in Christian Astrology (1647), Book 1, Chap. XI. Of the Sun, and his generall and particular significations, pp. 69–72.
+
+---
+
+## /dignities/venus
+Source: https://cunning-man.vercel.app/dignities/venus
+Venus as Lilly describes it in Christian Astrology (1647), Book 1, Chap. XII. Of the Planet Venus and her severall significations and nature, pp. 72–76.
+
+---
+
+## /dignities/mercury
+Source: https://cunning-man.vercel.app/dignities/mercury
+Mercury as Lilly describes it in Christian Astrology (1647), Book 1, Chap. XIII. Of Mercury, and his signification, nature and property, pp. 76–80.
+
+---
+
+## /dignities/moon
+Source: https://cunning-man.vercel.app/dignities/moon
+Moon as Lilly describes it in Christian Astrology (1647), Book 1, Chap. XIIII. Of the Moon her properties and significations, pp. 80–83.
+
+---
+
+## /charts
+Source: https://cunning-man.vercel.app/charts
+Study pages reading public figures' natal charts by Lilly's essential dignities, with Astro-Databank birth data and its Rodden rating. For entertainment and study.
+
+---
+
+## /charts/charles-iii
+Source: https://cunning-man.vercel.app/charts/charles-iii
+A study page reading King Charles III's natal chart by Lilly's essential dignities, from Astro-Databank birth data rated A. For entertainment and study.
+
+---
+
+## /charts/liza-minnelli
+Source: https://cunning-man.vercel.app/charts/liza-minnelli
+A study page reading Liza Minnelli's natal chart by Lilly's essential dignities, from Astro-Databank birth data rated AA. For entertainment and study.
+
+---
+
+## /charts/billy-idol
+Source: https://cunning-man.vercel.app/charts/billy-idol
+A study page reading Billy Idol's natal chart by Lilly's essential dignities, from Astro-Databank birth data rated A. For entertainment and study.
+
+---
+
+## /charts/queen-latifah
+Source: https://cunning-man.vercel.app/charts/queen-latifah
+A study page reading Queen Latifah's natal chart by Lilly's essential dignities, from Astro-Databank birth data rated AA. For entertainment and study.
+
+---
+
+## /articles
+Source: https://cunning-man.vercel.app/articles
+Articles from The Cunning Man in four beats: astro celebrity charts, business founding charts, magic and occult history. For entertainment and study.
+
+---
+
+## /press/launch
+Source: https://cunning-man.vercel.app/press/launch
+The Cunning Man Opens: A Free Online Grimoire of Renaissance Astrology, Chaos Magic and the Runes — The Cunning Man
+A new public collection of free working tools — a live astrological clock, a synastry meter, launch elections, a chaos sigil engine, and Elder Futhark rune casts — opens to all comers, free of charge.
+LONDON, September 1, 2026 — A new public collection of free working tools — a live astrological clock, a synastry meter, launch elections, a chaos sigil engine, and Elder Futhark rune casts — opens to all comers, free of charge.
+The Cunning Man, a new online grimoire of practical folk magic, opened its doors today. The site gathers the working instruments of the old cunning craft — Renaissance astrology, chaos magic, and the Elder Futhark runes — and puts them in the hands of any visitor, free of charge and without sign-up.
+The heart of the collection is a live astrological clock in the shield style of the Renaissance masters: the Ascendant and the seven classical planets drawn against the signs in real time, with planetary hours, lunar condition, and the half-grid of aspects, recomputed every second for any place on Earth.
+Around it stand the working tools: a synastry meter that weighs two birth charts for sympathy, an electional engine that names the strongest hour in the coming week to launch a venture, a chaos sigil engine after the method of Austin Osman Spare, and rune casts in the manner of the Norns.
+“The cunning man of the village never charged for the sight of the sky,” said the site's keeper. “He charged for the work of interpretation. The sky is free, so these instruments are free.”
+Every tool runs in the browser with its own astronomical engine — tropical, geocentric, Regiomontanus houses — and keeps its honest disclaimer: these arts are offered for study and entertainment, not as financial, medical, or legal advice.
+The full collection is open now at cunning-man.vercel.app — no account, no fee, no catch.
+The Shield Astrological Clock, live
+Synastry Meter — weigh two charts for sympathy
+Launch Elections — elect the hour to begin
+Sigil Engine — turn an intention into a sigil
+Rune Cast — a lot from the Elder Futhark
+
+---
+
+## /press/trading-clock
+Source: https://cunning-man.vercel.app/press/trading-clock
+Free Renaissance Astrological Clock Adds a Three-Day Electional Scanner for Study — The Cunning Man
+A free Renaissance-style astrological clock now looks three days ahead for the strongest electional moment by the classical rules, and marks the hours when the old books say to begin nothing new.
+NEW YORK, September 1, 2026 — A free Renaissance-style astrological clock now looks three days ahead for the strongest electional moment by the classical rules, and marks the hours when the old books say to begin nothing new.
+The Cunning Man today announced its Astro Clock, a free browser instrument for students of traditional astrology. The clock draws the Ascendant and planets in real time and looks three days ahead for the single strongest electional moment.
+The scanner follows the classical doctrine of elections: the condition of the Moon, her next perfecting aspect, the angularity of Jupiter, Venus and Mercury, and the dignity of the Ascendant ruler. Periods when the Moon is void of course, combust, or in the via combusta are shown plainly as hours in which the old books say to begin nothing new.
+“Astrologers have always kept clocks,” the site's keeper said. “This is simply the oldest clock of all, drawn properly, with the hours marked where the old books say to stand aside.”
+The instrument is free and requires no account. It is offered for study and entertainment, and is not financial advice.
+The clock is live now at cunning-man.vercel.app/clock.
+Note added November 29, 2026: the clock's own scanner looks three days ahead. The site's full Launch Elections scanner looks seven days ahead and is live at cunning-man.vercel.app/launches.
+Launch Elections — the full seven-day scanner
+The Shield Astrological Clock
+
+---
+
+## /press/sun-square-saturn-december
+Source: https://cunning-man.vercel.app/press/sun-square-saturn-december
+The Old Year Stands Examination: The Sun Squares Saturn on December 29, Two Days Before the Year Turns — The Cunning Man
+On the evening of Tuesday, December 29, Cancun time, the Sun — standing in Capricorn, Saturn’s own house — perfects his square to Saturn in Aries, the last great aspect of 2026. The old books read it as an examination held before the new year is allowed to begin: what was built soundly is passed, and what was only promised is weighed.
+CANCUN, December 14, 2026 — On the evening of Tuesday, December 29, Cancun time, the Sun — standing in Capricorn, Saturn’s own house — perfects his square to Saturn in Aries, the last great aspect of 2026. The old books read it as an examination held before the new year is allowed to begin: what was built soundly is passed, and what was only promised is weighed.
+The Cunning Man today published its reading of the last great sky of 2026: the square of the Sun and Saturn. At 6:30 p.m. on Tuesday, December 29, Cancun time (11:30 p.m. UTC), the Sun at 8° of Capricorn perfects his square to Saturn at 8° of Aries. The aspect has been building since the solstice, as the young Capricorn Sun climbed toward the exact quarter, and by the old doctrine its force is spent at the moment of perfection — which is why the site publishes the reading a full fortnight early. The days to use are the days before the 29th, while the examination is still being prepared and its questions can still be answered.
+Read by the classical rules, the figure is plain. The Sun is a guest in Saturn’s earthy domicile, with no dignity of his own in Capricorn: in that house he works on Saturn’s terms, by Saturn’s rules, at Saturn’s pace. Saturn himself, the greater malefic and the old lord of time, limits and ledgers, stands in Aries — the sign of his fall, where the taskmaster must work in the house of haste and the spark, and his lessons arrive as friction. A square, in Ptolemy’s doctrine, is an aspect of contention: the two planets behold each other, but hardly, and neither yields. The old books could not have drawn the year’s end better. Before the calendar is allowed to turn, the year’s work is called into Saturn’s room and asked what it is made of.
+Mercury is called in first. On Christmas Day afternoon, December 25, the planet of words, lists and accounts leaves Sagittarius for Capricorn and enters the examination room early; on the evening of Wednesday, December 30, at 6:55 p.m. Cancun time, he perfects his own square to Saturn, under a last-quarter Moon in Libra, the sign of the scales. The order is the counsel. First the deeds are weighed, on the 29th; then the words, on the 30th. Resolutions, vows and promises spoken in those two days are spoken in front of Saturn — the old astrologers would say that is exactly where a promise should be made, if it is meant to be kept, and exactly where an empty one should not.
+“Everyone makes their promises on the first of January, in the noise, when the sky has already moved on,” said the site’s keeper. “The old books keep a better order. Saturn holds his examination on the 29th. Sit it honestly — what was built, what was only talked about, what the year actually cost and what it actually paid — and the first of January stops being a wishing day. It becomes a writing day. There is a difference, and Saturn is the difference.”
+The sky then relents, in its own order. On New Year’s Eve morning, December 31, at 7:05 a.m. Cancun time, the Sun perfects his trine to Mars in Virgo — earth beholding earth, the kindly aspect, work resumed with goodwill and a tool in the hand. And at midday on New Year’s Day, Mercury stands in the very heart of the Sun in Capricorn, the condition the old books call cazimi: the clearest hour of the season for the planet of the written word. The site’s counsel is to take the week in the order the sky gives it — reckon on the 29th, weigh the words on the 30th, and write the year’s plan once, plainly, in the cazimi hour of the 1st. The free Launch Elections scanner names the strongest hours of that week for any beginning that must be begun, and the hours to avoid.
+One warning is posted for the year’s first weekend. On Sunday, January 3, Venus — in Scorpio, the sign of her detriment — squares Jupiter, retrograde in Leo: the classical recipe for promising the table more than the house can hold. Enjoy the weekend. Count it first. The week after belongs to the Capricorn new Moon of January 7 and to Mars standing still in Virgo on January 10, both of which the site has already read in its earlier releases.
+Every instrument named here is free and runs in the visitor’s browser: the Launch Elections scanner, the live Shield Clock, and the site’s Dignities pages, which give Lilly’s own account of Saturn, the Sun and Mercury from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.
+The full sky, live, is at cunning-man.vercel.app — no account, no fee.
+Launch Elections — elect the hour in the year’s last week
+Saturn, as Lilly describes him
+The Sun, as Lilly describes him
+Next: Mars stands still, January 10, 2027
+The Shield Astrological Clock, live
+
+---
+
+## /press/double-station-december
+Source: https://cunning-man.vercel.app/press/double-station-december
+The Two Teachers Turn in One Weekend: Saturn Goes Direct as Jupiter Turns Retrograde, December 10–13 — The Cunning Man
+Twice a decade at most, the two great teachers of the old astrology change direction within days of each other. This December they do it in a single weekend — Saturn direct in Aries on the 10th, Jupiter retrograde in Leo on the 12th, Cancun time — and the classical books are plain about what such a weekend is for.
+CANCUN, November 29, 2026 — Twice a decade at most, the two great teachers of the old astrology change direction within days of each other. This December they do it in a single weekend — Saturn direct in Aries on the 10th, Jupiter retrograde in Leo on the 12th, Cancun time — and the classical books are plain about what such a weekend is for.
+The Cunning Man today published its reading of the rarest sky of the season: a double station. Saturn, the greater malefic and the old taskmaster of the zodiac, ends his retrograde and turns direct at about 8° of Aries late on December 10, Cancun time (December 11, UTC). Two evenings later, on December 12 (December 13, UTC), Jupiter, the greater benefic, stations retrograde at 27° of Leo and begins four months of backward motion. The two slowest visible planets — the pair the tradition calls the teachers, one of limits and one of increase — change direction inside a single weekend.
+Read by the classical rules, the weekend has an order to it. Saturn in Aries is Saturn in his fall, the sign of haste and the spark; a direct Saturn there does not promise ease, he promises that work reviewed, repaired, or patiently rebuilt during his retrograde can now be carried forward — slowly, and only if it is sound. Jupiter turning retrograde in Leo, the Sun's own sign of the stage and the spotlight, turns the question of visibility inward: the old books treat a retrograde benefic as a gift withdrawn to be re-examined, and ventures launched for show at his station tend to be re-priced by spring.
+“A station is the loudest moment in a planet's year, because for a few days he does not move at all — he just stands there, at full weight,” said the site's keeper. “When both teachers stand still in one weekend, you do not need a horoscope column to tell you what to do. Finish the Saturn work first. Let the Jupiter show wait until it knows what it is.”
+The practical counsel the site draws from the doctrine is plain: sign, file, and set in order what has already been decided in the days after Saturn's station; use the site's free Launch Elections scanner to choose the hour rather than the headline day; and treat mid-December launches built on display alone as elections to avoid. The season's warmth is saved for later in the month, when the Moon comes home to Cancer — her own sign — for a Christmas Eve full moon on December 23, Cancun time.
+Every instrument named here is free and runs in the visitor's browser: the Launch Elections scanner, the live Shield Clock, and the site's Dignities pages, which give Lilly's own account of Saturn and Jupiter from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.
+The full sky, live, is at cunning-man.vercel.app — no account, no fee.
+Launch Elections — elect the hour, not the headline day
+Saturn, as Lilly describes him
+Jupiter, as Lilly describes him
+The Shield Astrological Clock, live
+
+---
+
+## /press/christmas-eve-full-moon
+Source: https://cunning-man.vercel.app/press/christmas-eve-full-moon
+The Moon Comes Home for Christmas: Full Moon in Cancer, Her Own Sign, on Christmas Eve — The Cunning Man
+On the evening of Wednesday, December 23, Cancun time — Christmas Eve across Europe — the Moon stands full at 2° of Cancer, the one sign she rules outright, at her strongest of the year. The old astrologers could not have drawn a better emblem for the feast: the planet of home, of mothers and of the table, come home herself on the night the world tries to get home.
+CANCUN, December 7, 2026 — On the evening of Wednesday, December 23, Cancun time — Christmas Eve across Europe — the Moon stands full at 2° of Cancer, the one sign she rules outright, at her strongest of the year. The old astrologers could not have drawn a better emblem for the feast: the planet of home, of mothers and of the table, come home herself on the night the world tries to get home.
+The Cunning Man today published its Christmas reading, the second half of the season’s solstice pair. The full Moon perfects at 8:28 p.m. on Wednesday, December 23, Cancun time (1:28 a.m. UTC on December 24), with the Moon at 2° of Cancer opposite the Sun at 2° of Capricorn, two days after the winter solstice. In the Americas she perfects on the evening before Christmas Eve and rides full, in her own sign, through Christmas Eve and into Christmas Day; in Europe she stands full over Christmas Eve itself. It completes the pair the site read at the start of the month: the solstice built the frame — this Moon lights the house.
+Cancer is the Moon’s domicile, the one sign of the twelve where she rules outright and answers to no one, and by the classical table it is also the exaltation of Jupiter. In the old books the Moon signifies the home and the household, the mother, the table and its keeping — the whole traffic of who is fed, who is sheltered, and who is waited for at the door. A full Moon in her own house, in a night chart where she is the light of the sect, beholding Venus by the watery trine of signs, is as strong and as kindly placed as she can be in the whole year.
+“Every other full moon of the year she is a guest in somebody else’s house,” said the site’s keeper. “This one she spends at home — in her own sign, at full light, in the very days when everyone alive is trying to get home, or wishing they could. The old books would tell you to take the hint. Whatever your home is, and whoever your people are, be there. Be fed. Feed somebody. That is the whole of the law for this Moon.”
+Her road after the fullness is plain reading for the holiday. In the small hours of December 24 she squares Saturn (5:39 a.m. Cancun time) and sextiles Mars an hour later — the morning of lists, roads and laden hands, work to be done and done early. Then, at 7:09 p.m. Cancun time on Christmas Eve, she perfects her trine to Venus, her last aspect in her own sign; after it she runs void of course in the old sense, making no further aspect before she leaves Cancer for Leo on Christmas Day afternoon. The counsel the site draws is the doctrine itself: finish the errands on the morning of the 24th, keep Christmas Eve evening for the table, and in the void stretch begin nothing new and sign nothing — those hours are for keeping, not for beginning. The site’s free Session Sky draws the whole road, hour by hour, for any place on Earth.
+Every instrument named here is free and runs in the visitor’s browser: the Session Sky, the live Shield Clock, and the site’s Dignities pages, which give Lilly’s own account of the Moon and of Venus from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.
+The full sky, live, is at cunning-man.vercel.app — no account, no fee.
+Session Sky — the Moon’s road over Christmas, hour by hour
+The Moon, as Lilly describes her
+Venus, as Lilly describes her
+The solstice reading — the frame this Moon completes
+The Shield Astrological Clock, live
+
+---
+
+## /press/mars-retrograde-2027
+Source: https://cunning-man.vercel.app/press/mars-retrograde-2027
+The Red Planet Stands Still: Mars Turns Retrograde in Virgo on January 10, the Only Mars Retrograde of 2027 — The Cunning Man
+On the morning of Sunday, January 10, 2027, Mars — the lesser malefic of the old astrology, planet of iron, fire and haste — stops in the sky at 10° of Virgo and turns backward for eighty-one days. It is the only Mars retrograde of 2027, and it falls in Mercury’s earthy sign of work, craft and accounts: the old books read it as a season for doing the work twice, and doing it properly.
+CANCUN, December 7, 2026 — On the morning of Sunday, January 10, 2027, Mars — the lesser malefic of the old astrology, planet of iron, fire and haste — stops in the sky at 10° of Virgo and turns backward for eighty-one days. It is the only Mars retrograde of 2027, and it falls in Mercury’s earthy sign of work, craft and accounts: the old books read it as a season for doing the work twice, and doing it properly.
+The Cunning Man today published its reading of the first great sky of 2027: the retrograde of Mars. At 7:59 a.m. on Sunday, January 10, Cancun time (12:59 p.m. UTC), Mars stands still at 10° Virgo and begins eighty-one days of backward motion, the only Mars retrograde of the year. He walks back through Virgo, crosses into Leo on February 21, and does not turn direct again until the morning of April 1, at 21° Leo. A Mars retrograde comes only once every two years or so; this one is spent first in the workshop, then on the stage.
+In the classical books Mars is the lesser malefic: hot and dry, the planet of iron and the edge, of soldiers, surgeons, smiths and every work done by cutting, burning or force. Virgo is Mercury’s earthy domicile and exaltation — the sign of the harvest, the ledger, the tool kept sharp and the account kept straight. Mars there is a forceful guest in a careful house, and a retrograde Mars turns his force backward and inward: work begun in haste is reopened, repairs outrank beginnings, old quarrels and old faults in the machinery come back to be dealt with. Read plainly, the season asks for the second pass — the re-cut, the re-count, the rehearsal — and punishes the charge.
+“A station is the loudest moment in a planet’s year, because for a few days he does not move at all — he just stands there, at full weight,” said the site’s keeper. “Mars standing still in Virgo is the smith laying down the hammer and looking at the work. Whatever you have been forcing since the autumn, he is going to make you look at it too. The wise ones use these weeks the way he does: nothing new forced, everything unfinished finished.”
+The week itself opens kindly. Before dawn on Thursday, January 7, Venus leaves Scorpio — the sign of her detriment, opposite her own house — for Sagittarius, Jupiter’s sign, and that afternoon the Moon is new in Capricorn, Saturn’s earthy house of building. The site’s counsel is to take the hint in order: settle the plan and the accounts in the Capricorn days, begin what must be begun before the station or hold it for spring, and let the retrograde itself carry the repairs, the training and the quiet re-making. The free Launch Elections scanner names the strongest hours either side of the station, and the hours to avoid.
+The station day has a public face. That Sunday evening, as the Golden Globe awards are handed out in California, the Moon — in Aquarius, beholding the station by no aspect, a bystander like the rest of us — perfects her opposition to Jupiter at 9:19 p.m. Cancun time and then runs void of course in the old sense, making no further aspect before she leaves the sign. The old books could not have drawn the evening better: splendour on the stage, and underneath it the sky’s own instruction to begin nothing new. Enjoy the show. Sign nothing.
+Every instrument named here is free and runs in the visitor’s browser: the Launch Elections scanner, the Session Sky, and the site’s Dignities pages, which give Lilly’s own account of Mars and of Mercury from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.
+The full sky, live, is at cunning-man.vercel.app — no account, no fee.
+Launch Elections — elect the hour, either side of the station
+Mars, as Lilly describes him
+Mercury, lord of Virgo, as Lilly describes him
+Session Sky — the station weekend, hour by hour
+The Shield Astrological Clock, live
+
+---
+
+## /press/solstice-full-moon-cancer
+Source: https://cunning-man.vercel.app/press/solstice-full-moon-cancer
+The Longest Night, Then the Moon Comes Home: Sun Enters Capricorn December 21, Full Moon in Cancer December 23 — The Cunning Man
+The year's turning comes in two acts this December. On the afternoon of December 21, Cancun time, the Sun enters Capricorn — Saturn's sign, the winter solstice, the longest night. Two evenings later the Moon, full in Cancer, her own domicile, rises at her strongest of the year. The old books read the pair as one story: build in the dark, then light the house.
+CANCUN, November 30, 2026 — The year's turning comes in two acts this December. On the afternoon of December 21, Cancun time, the Sun enters Capricorn — Saturn's sign, the winter solstice, the longest night. Two evenings later the Moon, full in Cancer, her own domicile, rises at her strongest of the year. The old books read the pair as one story: build in the dark, then light the house.
+The Cunning Man today published its reading of the season's second great sky: the solstice pair. At about 3:52 p.m. on Monday, December 21, Cancun time (9:52 p.m. UTC), the Sun leaves Sagittarius and enters Capricorn — the winter solstice in the northern hemisphere, the shortest day and the longest night of the year, and the moment from which the light, however slowly, begins to return. Capricorn is Saturn's domicile, his earthy, nocturnal house: the sign of the wall, the ledger, and the work that outlasts the winter.
+Two evenings later the second act arrives. The Moon enters Cancer on the afternoon of Wednesday, December 23, and stands full at about 8:20 p.m. Cancun time (December 24, 1:20 a.m. UTC), at about 2° of Cancer, opposite the young Capricorn Sun. Cancer is the Moon's own domicile — the one sign where she rules outright, in her own house, at full light. By the classical dignities she is as strong that night as she can be anywhere in the zodiac, and she makes her fullness in a watery trine, by sign, to Venus in Scorpio.
+“The solstice tells you what the season is for, and this full Moon tells you where its warmth is kept,” said the site's keeper. “The Sun goes into Saturn's house to do Saturn's work — plain, patient, built to last. Then the Moon comes home to her own house and lights it from inside. Do the building first. The gathering, the table, the people who are actually yours — that is the 23rd, and it is not a lesser thing. It is what the building is for.”
+The practical counsel the site draws from the doctrine is plain: use the days around the solstice for decisions that must endure — structures, schedules, commitments made quietly and kept — and use the site's free Launch Elections scanner to choose the hour rather than the headline day, keeping clear of the Moon's void periods. Save beginnings that need welcome, goodwill, and a full house for the Moon's own evening of December 23, when she is full in her domicile.
+Every instrument named here is free and runs in the visitor's browser: the Launch Elections scanner, the live Shield Clock, and the site's Dignities pages, which give Lilly's own account of the Moon and Saturn from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.
+The full sky, live, is at cunning-man.vercel.app — no account, no fee.
+Launch Elections — elect the hour, not the headline day
+The Moon, as Lilly describes her
+Saturn, as Lilly describes him
+The Shield Astrological Clock, live
+
+---
+
+## /press/synastry-meter
+Source: https://cunning-man.vercel.app/press/synastry-meter
+Free Synastry Meter Weighs Two Birth Charts by the Old Doctrine of Sympathy — The Cunning Man
+Two birth moments in, one sympathy score out — a free synastry instrument scores relationships the Renaissance way, with every testimony shown.
+LONDON, September 1, 2026 — Two birth moments in, one sympathy score out — a free synastry instrument scores relationships the Renaissance way, with every testimony shown.
+The Cunning Man has released its Synastry Meter, a free tool that casts two natal charts and weighs one against the other by the classical doctrine of sympathy and antipathy.
+Where most compatibility gadgets report a silent number, the Synastry Meter shows its work: each testimony — Sun to Moon, Venus to Mars, Ascendant to the lights, and the heaviness of Saturn — is listed with its aspect, its orb, and its weight, before the needle settles on a score from 0 to 100.
+“Lovers have asked the stars about each other since there were stars and lovers,” said the keeper. “We only insist the arithmetic be visible.”
+The meter is free, instant, and requires no sign-up: cunning-man.vercel.app/synastry.
+Synastry Meter — cast the two charts
+Natal Chart & Live Transits — each chart on its own
+Charts — public figures read by the same rules
+
+---
+
+## /press/sigil-engine
+Source: https://cunning-man.vercel.app/press/sigil-engine
+Chaos Sigil Engine Automates the Austin Spare Method, Free in the Browser — The Cunning Man
+Write an intention, strike the vowels, keep each letter once — a free engine draws the resulting sigil on the letter wheel and shows every step of the reduction.
+LONDON, September 1, 2026 — Write an intention, strike the vowels, keep each letter once — a free engine draws the resulting sigil on the letter wheel and shows every step of the reduction.
+The Cunning Man today added a Sigil Engine to its free collection, automating the letter-reduction method of Austin Osman Spare, the foundation of modern chaos magic.
+A visitor writes a statement of intent in the present tense; the engine strikes the vowels, removes repeated letters, and binds the survivors into a single glyph drawn across the wheel of the alphabet, with a marked beginning and end. The full reduction is displayed so the method can be learned, not merely consumed.
+Traditional charging instructions accompany each sigil: copy it by hand, gaze at it at the height of gnosis, then destroy or bury the drawing and put the matter out of mind.
+The engine is free at cunning-man.vercel.app/sigil, and pairs with the site's planetary-hour spell timing for love and money workings.
+Sigil Engine — make your own sigil
+Love Spell Timing — the hour of Venus
+Money Spell Timing — the hour of Jupiter
+The Shield Astrological Clock, live
+
+---
+
+## /press/rune-cast
+Source: https://cunning-man.vercel.app/press/rune-cast
+Free Rune Cast Brings the Elder Futhark to the Browser, Norns Spread Included — The Cunning Man
+A free rune instrument casts single lots and the three-Norn spread from the full Elder Futhark, each stave read for love and for money.
+REYKJAVIK, September 1, 2026 — A free rune instrument casts single lots and the three-Norn spread from the full Elder Futhark, each stave read for love and for money.
+The Cunning Man has opened its Rune Cast, a free instrument drawing lots from the full twenty-four staves of the Elder Futhark without replacement — as a handful of runes drawn from a bag, not a shuffled deck.
+Visitors may draw a single rune for a swift answer or the three-Norn spread — what has been, what is, and what may come. Each stave is read plainly: its core meaning first, then its counsel in love and in money, in the manner of the old cunning-folk readers.
+“The runes were always a poor man's oracle — carved on sticks, cast on cloth,” said the keeper. “They cost nothing then. They cost nothing now.”
+The cast is free and instant at cunning-man.vercel.app/runes.
+Rune Cast — draw your own lot
+Love Spell Timing — runes in the hour of Venus
+Money Spell Timing — runes in the hour of Jupiter
+Sigil Engine — bind the answer into a mark
+
+---
+
+## /press/charts
+Source: https://cunning-man.vercel.app/press/charts
+The Cunning Man Opens Charts: Study Pages Reading Public Figures by Lilly's Dignities — The Cunning Man
+A new free section reads the natal charts of public figures by William Lilly's 1647 essential dignities, using Astro-Databank birth data with its Rodden rating, for study and entertainment.
+LONDON, November 15, 2026 — A new free section reads the natal charts of public figures by William Lilly's 1647 essential dignities, using Astro-Databank birth data with its Rodden rating, for study and entertainment.
+The Cunning Man today opened Charts, a free section of study pages that read the natal charts of public figures by the essential dignities William Lilly set out in Christian Astrology (1647).
+Every page takes its birth date, time and place from the figure's Astro-Databank record and shows the Rodden rating beside it; only records rated AA, A or B are used. The positions are computed in the browser by the same engine as the site's natal page, and each planet is described in Lilly's terms: house, exaltation, triplicity, term and face, or detriment, fall and peregrine.
+The first four pages read the charts of King Charles III, Liza Minnelli, Billy Idol and Queen Latifah. The pages describe the chart only. They say nothing about anyone's private life and make no predictions.
+Visitors can cast their own chart on the natal page and compare it with Lilly's tables on the Dignities page.
+Charts
+Cast your own chart
+Dignities and Correspondences
+
+---
+
+## /press/chart-charles-iii
+Source: https://cunning-man.vercel.app/press/chart-charles-iii
+A Study of King Charles III's Chart by Lilly's Rules — The Cunning Man
+A study page reads the King's natal chart, a night chart with Venus and Jupiter in their own houses, from Astro-Databank data rated A.
+LONDON, November 15, 2026 — A study page reads the King's natal chart, a night chart with Venus and Jupiter in their own houses, from Astro-Databank data rated A.
+The Cunning Man has published a study page reading the natal chart of King Charles III by William Lilly's essential dignities.
+The page uses the Astro-Databank record (rated A, from a news report): 14 November 1948, 21:14 GMT, London. By Lilly's rules it is a night chart. Venus stands in her own house of Libra and Jupiter in his own house of Sagittarius, in its last minutes before Capricorn; the Moon is in her exaltation in Taurus.
+The page reads the chart only and links each planet to its page in the site's Dignities section.
+Study page: King Charles III
+Cast your own chart
+Venus
+Jupiter
+Moon
+
+---
+
+## /press/chart-liza-minnelli
+Source: https://cunning-man.vercel.app/press/chart-liza-minnelli
+Liza Minnelli's Chart, Read by the Old Rules, as Her Life Story Heads to the Screen — The Cunning Man
+A study page reads her day chart, with the Moon in her own house of Cancer, from Astro-Databank data rated AA.
+LONDON, November 15, 2026 — A study page reads her day chart, with the Moon in her own house of Cancer, from Astro-Databank data rated AA.
+Liza Minnelli has announced that her autobiography will be adapted for the screen. The Cunning Man has published a study page reading her natal chart by William Lilly's essential dignities.
+The page uses the Astro-Databank record (rated AA, quoted birth certificate or record): 12 March 1946, 07:58 PST, Los Angeles. By Lilly's rules it is a day chart, and the Moon stands in her own house of Cancer. The record also notes a 07:28 variant; the page uses the rated time.
+The page reads the chart only and links each planet to its page in the site's Dignities section.
+Study page: Liza Minnelli
+Cast your own chart
+Moon
+
+---
+
+## /press/chart-billy-idol
+Source: https://cunning-man.vercel.app/press/chart-billy-idol
+Hall of Fame Night: A Study of Billy Idol's Natal Chart by Lilly's Dignities — The Cunning Man
+A study page reads his chart, with Mars in his own house of Scorpio and a sect that turns on the minutes around sunset, from Astro-Databank data rated A.
+LOS ANGELES, November 15, 2026 — A study page reads his chart, with Mars in his own house of Scorpio and a sect that turns on the minutes around sunset, from Astro-Databank data rated A.
+Billy Idol is among the new Rock & Roll Hall of Fame inductees honoured at the 14 November 2026 ceremony in Los Angeles. The Cunning Man has published a study page reading his natal chart by William Lilly's essential dignities.
+The page uses the Astro-Databank record (rated A, from memory): 30 November 1955, 16:00 GMT, Stanmore, England. Mars stands in his own house of Scorpio. At that time the Sun is just below the western horizon, so the engine reads a night chart, and the page says plainly that the sect turns on a few minutes of a remembered time.
+The page reads the chart only and links each planet to its page in the site's Dignities section.
+Study page: Billy Idol
+Cast your own chart
+Mars
+Sun
+
+---
+
+## /press/chart-queen-latifah
+Source: https://cunning-man.vercel.app/press/chart-queen-latifah
+Hall of Fame Night: A Study of Queen Latifah's Natal Chart by Lilly's Dignities — The Cunning Man
+A study page reads her day chart, with the Sun late in Pisces, from Astro-Databank data rated AA.
+LOS ANGELES, November 15, 2026 — A study page reads her day chart, with the Sun late in Pisces, from Astro-Databank data rated AA.
+Queen Latifah is among the new Rock & Roll Hall of Fame inductees honoured at the 14 November 2026 ceremony in Los Angeles. The Cunning Man has published a study page reading her natal chart by William Lilly's essential dignities.
+The page uses the Astro-Databank record (rated AA, quoted birth certificate or record): 18 March 1970, 08:02 EST, Newark, New Jersey. By Lilly's rules it is a day chart, with the Sun late in Pisces.
+The page reads the chart only and links each planet to its page in the site's Dignities section.
+Study page: Queen Latifah
+Cast your own chart
+Sun
+
+---
+
+## /about
+Source: https://cunning-man.vercel.app/about
+About — The Cunning Man
+About The Cunning Man: a free public site of Renaissance astrology, chaos magic and rune tools, run by CunningMan AstroTrading. For entertainment and study.
+
+---
+
+## /contact
+Source: https://cunning-man.vercel.app/contact
+Contact — The Cunning Man
+How to reach The Cunning Man. The site has no public contact channel yet; this page says so plainly.
+
+---
+
+## /privacy
+Source: https://cunning-man.vercel.app/privacy
+Privacy — The Cunning Man
+What The Cunning Man stores and sends: no account, no analytics, no cookies set by the site. Natal and place details stay in your browser; city search goes to OpenStreetMap Nominatim.
