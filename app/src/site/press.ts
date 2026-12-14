@@ -12,6 +12,31 @@ export interface PressItem {
 
 export const PRESS: PressItem[] = [
   {
+    slug: "sun-square-saturn-december",
+    title: "The Old Year Stands Examination: The Sun Squares Saturn on December 29, Two Days Before the Year Turns",
+    date: "December 14, 2026",
+    dateline: "CANCUN",
+    excerpt:
+      "On the evening of Tuesday, December 29, Cancun time, the Sun \u2014 standing in Capricorn, Saturn\u2019s own house \u2014 perfects his square to Saturn in Aries, the last great aspect of 2026. The old books read it as an examination held before the new year is allowed to begin: what was built soundly is passed, and what was only promised is weighed.",
+    body: [
+      "The Cunning Man today published its reading of the last great sky of 2026: the square of the Sun and Saturn. At 6:30 p.m. on Tuesday, December 29, Cancun time (11:30 p.m. UTC), the Sun at 8\u00b0 of Capricorn perfects his square to Saturn at 8\u00b0 of Aries. The aspect has been building since the solstice, as the young Capricorn Sun climbed toward the exact quarter, and by the old doctrine its force is spent at the moment of perfection \u2014 which is why the site publishes the reading a full fortnight early. The days to use are the days before the 29th, while the examination is still being prepared and its questions can still be answered.",
+      "Read by the classical rules, the figure is plain. The Sun is a guest in Saturn\u2019s earthy domicile, with no dignity of his own in Capricorn: in that house he works on Saturn\u2019s terms, by Saturn\u2019s rules, at Saturn\u2019s pace. Saturn himself, the greater malefic and the old lord of time, limits and ledgers, stands in Aries \u2014 the sign of his fall, where the taskmaster must work in the house of haste and the spark, and his lessons arrive as friction. A square, in Ptolemy\u2019s doctrine, is an aspect of contention: the two planets behold each other, but hardly, and neither yields. The old books could not have drawn the year\u2019s end better. Before the calendar is allowed to turn, the year\u2019s work is called into Saturn\u2019s room and asked what it is made of.",
+      "Mercury is called in first. On Christmas Day afternoon, December 25, the planet of words, lists and accounts leaves Sagittarius for Capricorn and enters the examination room early; on the evening of Wednesday, December 30, at 6:55 p.m. Cancun time, he perfects his own square to Saturn, under a last-quarter Moon in Libra, the sign of the scales. The order is the counsel. First the deeds are weighed, on the 29th; then the words, on the 30th. Resolutions, vows and promises spoken in those two days are spoken in front of Saturn \u2014 the old astrologers would say that is exactly where a promise should be made, if it is meant to be kept, and exactly where an empty one should not.",
+      "\u201cEveryone makes their promises on the first of January, in the noise, when the sky has already moved on,\u201d said the site\u2019s keeper. \u201cThe old books keep a better order. Saturn holds his examination on the 29th. Sit it honestly \u2014 what was built, what was only talked about, what the year actually cost and what it actually paid \u2014 and the first of January stops being a wishing day. It becomes a writing day. There is a difference, and Saturn is the difference.\u201d",
+      "The sky then relents, in its own order. On New Year\u2019s Eve morning, December 31, at 7:05 a.m. Cancun time, the Sun perfects his trine to Mars in Virgo \u2014 earth beholding earth, the kindly aspect, work resumed with goodwill and a tool in the hand. And at midday on New Year\u2019s Day, Mercury stands in the very heart of the Sun in Capricorn, the condition the old books call cazimi: the clearest hour of the season for the planet of the written word. The site\u2019s counsel is to take the week in the order the sky gives it \u2014 reckon on the 29th, weigh the words on the 30th, and write the year\u2019s plan once, plainly, in the cazimi hour of the 1st. The free Launch Elections scanner names the strongest hours of that week for any beginning that must be begun, and the hours to avoid.",
+      "One warning is posted for the year\u2019s first weekend. On Sunday, January 3, Venus \u2014 in Scorpio, the sign of her detriment \u2014 squares Jupiter, retrograde in Leo: the classical recipe for promising the table more than the house can hold. Enjoy the weekend. Count it first. The week after belongs to the Capricorn new Moon of January 7 and to Mars standing still in Virgo on January 10, both of which the site has already read in its earlier releases.",
+      "Every instrument named here is free and runs in the visitor\u2019s browser: the Launch Elections scanner, the live Shield Clock, and the site\u2019s Dignities pages, which give Lilly\u2019s own account of Saturn, the Sun and Mercury from Christian Astrology (1647). The reading is offered for study and entertainment, in the traditional manner, and is not financial advice.",
+      "The full sky, live, is at cunning-man.vercel.app \u2014 no account, no fee.",
+    ],
+    links: [
+      { to: "/launches", label: "Launch Elections \u2014 elect the hour in the year\u2019s last week" },
+      { to: "/dignities/saturn", label: "Saturn, as Lilly describes him" },
+      { to: "/dignities/sun", label: "The Sun, as Lilly describes him" },
+      { to: "/press/mars-retrograde-2027", label: "Next: Mars stands still, January 10, 2027" },
+      { to: "/clock", label: "The Shield Astrological Clock, live" },
+    ],
+  },
+  {
     slug: "mars-retrograde-2027",
     title: "The Red Planet Stands Still: Mars Turns Retrograde in Virgo on January 10, the Only Mars Retrograde of 2027",
     date: "December 7, 2026",
