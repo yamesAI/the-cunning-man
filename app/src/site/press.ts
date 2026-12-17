@@ -6,6 +6,8 @@ export interface PressItem {
   date: string;      // display date
   dateline: string;
   excerpt: string;
+  metaTitle?: string;       // shorter search <title> when the headline runs long
+  metaDescription?: string; // shorter meta description when the excerpt runs long
   body: string[];    // paragraphs
   links?: { to: string; label: string }[]; // visible hub links under the body (R-CHARTS-001 §9)
 }
@@ -14,6 +16,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "sun-square-saturn-december",
     title: "The Old Year Stands Examination: The Sun Squares Saturn on December 29, Two Days Before the Year Turns",
+    metaTitle: "The Sun Squares Saturn on December 29",
+    metaDescription: "On Tuesday, December 29, the Sun in Capricorn perfects his square to Saturn in Aries — the last great aspect of 2026, read as an examination.",
     date: "December 14, 2026",
     dateline: "CANCUN",
     excerpt:
@@ -39,6 +43,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "mars-retrograde-2027",
     title: "The Red Planet Stands Still: Mars Turns Retrograde in Virgo on January 10, the Only Mars Retrograde of 2027",
+    metaTitle: "Mars Turns Retrograde in Virgo, January 10, 2027",
+    metaDescription: "On Sunday, January 10, 2027, Mars stops at 10° of Virgo and turns retrograde for eighty-one days — the only Mars retrograde of 2027.",
     date: "December 7, 2026",
     dateline: "CANCUN",
     excerpt:
@@ -63,6 +69,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "christmas-eve-full-moon",
     title: "The Moon Comes Home for Christmas: Full Moon in Cancer, Her Own Sign, on Christmas Eve",
+    metaTitle: "The Moon Comes Home for Christmas — Full Moon in Cancer",
+    metaDescription: "On Wednesday, December 23, the Moon stands full at 2° of Cancer, the one sign she rules outright — come home herself on Christmas Eve.",
     date: "December 7, 2026",
     dateline: "CANCUN",
     excerpt:
@@ -86,6 +94,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "solstice-full-moon-cancer",
     title: "The Longest Night, Then the Moon Comes Home: Sun Enters Capricorn December 21, Full Moon in Cancer December 23",
+    metaTitle: "Solstice, Then a Full Moon in Cancer, December 23",
+    metaDescription: "The Sun enters Capricorn on December 21, the longest night; two evenings later the Moon stands full in Cancer, her own domicile, at her strongest.",
     date: "November 30, 2026",
     dateline: "CANCUN",
     excerpt:
@@ -108,6 +118,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "double-station-december",
     title: "The Two Teachers Turn in One Weekend: Saturn Goes Direct as Jupiter Turns Retrograde, December 10\u201313",
+    metaTitle: "Saturn Direct, Jupiter Retrograde: December 10–13",
+    metaDescription: "Saturn goes direct in Aries on December 10 and Jupiter turns retrograde in Leo on the 12th: the two great teachers turn in a single weekend.",
     date: "November 29, 2026",
     dateline: "CANCUN",
     excerpt:
@@ -130,6 +142,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "launch",
     title: "The Cunning Man Opens: A Free Online Grimoire of Renaissance Astrology, Chaos Magic and the Runes",
+    metaTitle: "The Cunning Man Opens: A Free Online Grimoire",
+    metaDescription: "A new public collection of free working tools — a live astrological clock, synastry meter, launch elections, a chaos sigil engine and rune casts.",
     date: "September 1, 2026",
     dateline: "LONDON",
     excerpt:
@@ -148,6 +162,8 @@ export const PRESS: PressItem[] = [
       { to: "/launches", label: "Launch Elections — elect the hour to begin" },
       { to: "/sigil", label: "Sigil Engine — turn an intention into a sigil" },
       { to: "/runes", label: "Rune Cast — a lot from the Elder Futhark" },
+      { to: "/natal", label: "Natal Chart & Live Transits — cast your birth chart" },
+      { to: "/spells/love", label: "Love Spell Timing — a working in the hour of Venus" },
     ],
   },
   {
@@ -155,6 +171,8 @@ export const PRESS: PressItem[] = [
     // M-1 (owner 2026-11-13 06:56, t633s2696): study-only wording. Slug and
     // Article type kept. The owner reads this wording before any deploy.
     title: "Free Renaissance Astrological Clock Adds a Three-Day Electional Scanner for Study",
+    metaTitle: "Astrological Clock Adds a Three-Day Electional Scanner",
+    metaDescription: "A free Renaissance-style astrological clock now looks three days ahead for the strongest electional moment by the classical rules.",
     date: "September 1, 2026",
     dateline: "NEW YORK",
     excerpt:
@@ -175,6 +193,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "synastry-meter",
     title: "Free Synastry Meter Weighs Two Birth Charts by the Old Doctrine of Sympathy",
+    metaTitle: "Free Synastry Meter: Two Charts by the Old Doctrine",
     date: "September 1, 2026",
     dateline: "LONDON",
     excerpt:
@@ -189,11 +208,14 @@ export const PRESS: PressItem[] = [
       { to: "/synastry", label: "Synastry Meter — cast the two charts" },
       { to: "/natal", label: "Natal Chart & Live Transits — each chart on its own" },
       { to: "/charts", label: "Charts — public figures read by the same rules" },
+      { to: "/spells/love", label: "Love Spell Timing — a working in the hour of Venus" },
     ],
   },
   {
     slug: "sigil-engine",
     title: "Chaos Sigil Engine Automates the Austin Spare Method, Free in the Browser",
+    metaTitle: "Chaos Sigil Engine: The Austin Spare Method, Free",
+    metaDescription: "Write an intention, strike the vowels, keep each letter once — a free engine draws the resulting sigil on the letter wheel, step by step.",
     date: "September 1, 2026",
     dateline: "LONDON",
     excerpt:
@@ -214,6 +236,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "rune-cast",
     title: "Free Rune Cast Brings the Elder Futhark to the Browser, Norns Spread Included",
+    metaTitle: "Free Rune Cast: The Elder Futhark in the Browser",
     date: "September 1, 2026",
     dateline: "REYKJAVIK",
     excerpt:
@@ -236,6 +259,8 @@ export const PRESS: PressItem[] = [
   {
     slug: "charts",
     title: "The Cunning Man Opens Charts: Study Pages Reading Public Figures by Lilly's Dignities",
+    metaTitle: "Charts: Public Figures Read by Lilly's Dignities",
+    metaDescription: "A new free section reads public figures' natal charts by Lilly's 1647 essential dignities, using Astro-Databank birth data with its Rodden rating.",
     date: "November 15, 2026",
     dateline: "LONDON",
     excerpt:
@@ -255,6 +280,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "chart-charles-iii",
     title: "A Study of King Charles III's Chart by Lilly's Rules",
+    metaTitle: "King Charles III's Chart by Lilly's Rules",
     date: "November 15, 2026",
     dateline: "LONDON",
     excerpt:
@@ -275,6 +301,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "chart-liza-minnelli",
     title: "Liza Minnelli's Chart, Read by the Old Rules, as Her Life Story Heads to the Screen",
+    metaTitle: "Liza Minnelli's Chart, Read by the Old Rules",
     date: "November 15, 2026",
     dateline: "LONDON",
     excerpt:
@@ -293,6 +320,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "chart-billy-idol",
     title: "Hall of Fame Night: A Study of Billy Idol's Natal Chart by Lilly's Dignities",
+    metaTitle: "Billy Idol's Natal Chart by Lilly's Dignities",
     date: "November 15, 2026",
     dateline: "LOS ANGELES",
     excerpt:
@@ -312,6 +340,7 @@ export const PRESS: PressItem[] = [
   {
     slug: "chart-queen-latifah",
     title: "Hall of Fame Night: A Study of Queen Latifah's Natal Chart by Lilly's Dignities",
+    metaTitle: "Queen Latifah's Natal Chart by Lilly's Dignities",
     date: "November 15, 2026",
     dateline: "LOS ANGELES",
     excerpt:

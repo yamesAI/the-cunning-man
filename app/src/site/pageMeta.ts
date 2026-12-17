@@ -18,12 +18,12 @@ export interface PageMeta {
 
 export const STATIC_META = {
   "/": {
-    title: "The Cunning Man — Free Renaissance Astrology, Chaos Magic & Rune Tools",
-    description: "Free cunning-man arts online: a live Renaissance astrological clock, synastry meter, launch elections, chaos sigil engine, rune casting, and traditional spells for love and money.",
+    title: "The Cunning Man — Free Astrology, Magic & Rune Tools",
+    description: "Free cunning-man arts online: a live Renaissance astrological clock, synastry meter, launch elections, chaos sigils and rune casts.",
   },
   "/clock": {
-    title: "Shield Astrological Clock — The Cunning Man",
-    description: "A living Renaissance shield chart: Ascendant, houses, essential dignities, planetary hours, Moon, and the live aspectarian, recomputed every second for your horizon.",
+    title: "Planetary Hours Calculator — Live Astrological Clock",
+    description: "Free planetary hours calculator: today's planetary day, hour ruler and a live Renaissance astrological clock for your location.",
   },
   "/sky": {
     title: "The Cunning Man — Session Sky",
@@ -31,23 +31,23 @@ export const STATIC_META = {
   },
   "/natal": {
     title: "Natal Chart & Live Transits — The Cunning Man",
-    description: "Cast your natal chart by the old art and watch the living sky aspect it: exact transits, applying and separating, with testimony from Lilly, Ptolemy, Bonatti and the tradition.",
+    description: "Cast your natal chart by the old art and watch the living sky aspect it: exact transits, applying and separating, read by the tradition's rules.",
   },
   "/synastry": {
-    title: "Free Synastry Meter — Relationship Compatibility by Renaissance Astrology",
-    description: "Cast two birth charts and read their sympathy the old way: Sun, Moon, Venus, Mars and the Ascendant weighed into one synastry score, free.",
+    title: "Synastry Chart Calculator — Free Compatibility Reading",
+    description: "Free synastry chart calculator: compare two birth charts by the old rules — aspects, dignities and a straight compatibility verdict.",
   },
   "/launches": {
-    title: "Free Launch Elections — Elect the Hour to Begin a Venture",
-    description: "Electional astrology scanner: find the strongest moment in the next 7 days to launch a business, sign a contract, publish, or open a venture — free.",
+    title: "Electional Astrology Calculator — Find Your Best Time",
+    description: "Free electional astrology calculator: scan ahead for the best day and hour to launch, sign or begin, judged by traditional rules.",
   },
   "/sigil": {
-    title: "Free Chaos Sigil Engine — Turn an Intention into a Sigil",
-    description: "The Austin Spare method, automated: write your intention, strike the vowels, keep each letter once, and the engine draws your sigil. Free chaos magic tool.",
+    title: "Sigil Generator — Free Chaos Magic Sigil Engine",
+    description: "Free online sigil generator: turn an intention into a chaos magic sigil, then charge it in the right planetary hour.",
   },
   "/runes": {
-    title: "Free Rune Cast — Elder Futhark Rune Reading Online",
-    description: "Cast the Elder Futhark runes free: a single lot for a quick answer, or the three-Norn spread of what has been, what is, and what may come.",
+    title: "Rune Casting Online — Free Elder Futhark Cast",
+    description: "Cast the Elder Futhark runes online, free: one, three and nine-rune casts with the old meanings. No account needed.",
   },
   "/spells/love": {
     title: "Free Love Spell Timing — Venus Hours, Runes & Sigils",
@@ -55,11 +55,11 @@ export const STATIC_META = {
   },
   "/spells/money": {
     title: "Free Money Spell Timing — Jupiter Hours, Runes & Sigils",
-    description: "A traditional prosperity working timed by the hour of Jupiter: candle, rune, and chaos sigil method, with the next fit Jupiter hours computed live for your place.",
+    description: "A traditional prosperity working timed by the hour of Jupiter: candle, rune, and chaos sigil method, with the next fit Jupiter hours for your place.",
   },
   "/press": {
     title: "Press Releases — The Cunning Man",
-    description: "Press releases from The Cunning Man: free Renaissance astrology, chaos magic, and rune tools — launch news, the astrological clock, synastry meter, sigil engine, and rune cast.",
+    description: "Press releases from The Cunning Man: free Renaissance astrology, chaos magic and rune tools — launch news, new instruments and readings of the sky.",
   },
   [LIBRARY_PATH]: { title: LIBRARY_TITLE, description: LIBRARY_DESCRIPTION },
   [DIGNITIES_PATH]: { title: DIGNITIES_TITLE, description: DIGNITIES_DESCRIPTION },
@@ -84,7 +84,7 @@ export function pageMeta(pathname: string): PageMeta {
   const press = /^\/press\/([^/]+)$/.exec(p);
   if (press) {
     const item = PRESS.find((x) => x.slug === press[1]);
-    return item ? { title: `${item.title} — The Cunning Man`, description: item.excerpt } : NOT_FOUND_META;
+    return item ? { title: item.metaTitle ?? `${item.title} — The Cunning Man`, description: item.metaDescription ?? item.excerpt } : NOT_FOUND_META;
   }
   if (/^\/charts\//i.test(p)) {
     const f = figureFromPath(p);
