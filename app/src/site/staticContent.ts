@@ -211,7 +211,8 @@ export const GUIDES: Record<string, Guide> = {
       { to: "/charts", label: "Charts — public figures read by the same rules" },
       { to: "/dignities/venus", label: "Venus, as Lilly describes her" },
       { to: "/dignities/mars", label: "Mars, as Lilly describes him" },
-      { to: "/clock", label: "The Shield Astrological Clock, live" },
+      { to: "/spells/love", label: "Love Spell Timing — a working in the hour of Venus" },
+      { to: "/clock", label: "Planetary Hours Calculator — the live astrological clock" },
     ],
   },
 };
@@ -263,7 +264,7 @@ GUIDES["/sigil"] = {
     { to: "/press/sigil-engine", label: "Press: the Sigil Engine and the Austin Spare method" },
     { to: "/spells/love", label: "Love Spell Timing — a full working in the hour of Venus" },
     { to: "/spells/money", label: "Money Spell Timing — a full working in the hour of Jupiter" },
-    { to: "/clock", label: "The Shield Astrological Clock — the current planetary hour, live" },
+    { to: "/clock", label: "Planetary Hours Calculator — charge your sigil in the right hour" },
     { to: "/runes", label: "Rune Cast — a second witness for the working" },
   ],
 };
@@ -371,9 +372,34 @@ GUIDES["/launches"] = {
     { to: "/press/launch", label: "Press: The Cunning Man opens — the free grimoire" },
     { to: "/press/double-station-december", label: "Press: the two teachers turn in one weekend, December 10–13" },
     { to: "/press/mars-retrograde-2027", label: "Press: Mars turns retrograde, January 10, 2027" },
-    { to: "/clock", label: "The Shield Astrological Clock, live" },
+    { to: "/clock", label: "Planetary Hours Calculator — the live astrological clock" },
     { to: "/sky", label: "Session Sky — one chosen window, drawn in full" },
+    { to: "/natal", label: "Natal Chart & Live Transits — cast the nativity behind the moment" },
     { to: "/dignities", label: "Dignities and Correspondences — Lilly's table" },
+  ],
+};
+
+// Extra in-content links for routes with no guide body (SEO push, Dec 17 2026):
+// the four pages Google has not crawled yet — /clock, /runes, /natal,
+// /spells/love — get keyword-anchored links from indexed pages.
+const EXTRA_RELATED: Record<string, StaticLink[]> = {
+  "/": [
+    { to: "/clock", label: "Planetary hours calculator — the live astrological clock" },
+    { to: "/runes", label: "Rune casting online — cast the Elder Futhark free" },
+    { to: "/natal", label: "Natal chart & live transits — cast your birth chart" },
+    { to: "/spells/love", label: "Love spell timing — candle, rune and sigil in the hour of Venus" },
+    { to: "/sigil", label: "Sigil generator — turn an intention into a chaos sigil" },
+    { to: "/launches", label: "Electional astrology calculator — find the best time to begin" },
+  ],
+  "/sky": [
+    { to: "/clock", label: "Planetary Hours Calculator — the live astrological clock" },
+    { to: "/natal", label: "Natal Chart & Live Transits — cast the chart this sky passes over" },
+    { to: "/runes", label: "Rune Cast — cast the Elder Futhark free" },
+  ],
+  "/spells/money": [
+    { to: "/spells/love", label: "Love Spell Timing — a working in the hour of Venus" },
+    { to: "/clock", label: "Planetary Hours Calculator — find the next fit hour" },
+    { to: "/runes", label: "Rune Cast — a second witness for the working" },
   ],
 };
 
@@ -460,6 +486,7 @@ export function staticBodyHtml(rawPath: string): string {
     `<h1>${esc(title)}</h1>`,
     `<p class="cm-lede">${esc(meta.description)}</p>`,
     GUIDES[path] ? guideHtml(GUIDES[path]) : "",
+    EXTRA_RELATED[path] ? relatedBlock(EXTRA_RELATED[path]) : "",
     pressHtml(path),
     `</main>`,
   ].join("\n");
