@@ -16,7 +16,7 @@ export const DIGNITIES_TITLE = "The Cunning Man — Dignities and Correspondence
 export const DIGNITIES_SUBTITLE =
   "A study reference, not a live chart and not advice: the essential dignities of the seven traditional planets, and the complete planet-signification lists from William Lilly's Christian Astrology (1647), Book 1.";
 export const DIGNITIES_DESCRIPTION =
-  "Essential dignities of the seven traditional planets and William Lilly's complete Book 1 signification lists (Christian Astrology, 1647), with page references to the public-domain scan. A study reference for entertainment and study.";
+  "Essential dignities of the seven traditional planets and Lilly's Book 1 signification lists (Christian Astrology, 1647), with scan page references.";
 export const DISCLAIMER = "For entertainment & study. Not financial, medical, or legal advice.";
 
 const lilly = LIBRARY_BOOKS.find((b) => b.id === "christian-astrology")!;
