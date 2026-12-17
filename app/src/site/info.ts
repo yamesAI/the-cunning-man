@@ -20,7 +20,7 @@ export const CONTACT_DESCRIPTION =
 export const PRIVACY_PATH = "/privacy";
 export const PRIVACY_TITLE = "Privacy — The Cunning Man";
 export const PRIVACY_DESCRIPTION =
-  "What The Cunning Man stores and sends: no account, no analytics, no cookies set by the site. Natal and place details stay in your browser; city search goes to OpenStreetMap Nominatim.";
+  "What The Cunning Man stores and sends: no account, no analytics, no cookies set by the site. Birth and place details stay in your browser.";
 
 export const NOT_FOUND_TITLE = "Page not found — The Cunning Man";
 export const NOT_FOUND_DESCRIPTION = "This page was not found on The Cunning Man.";

@@ -14,7 +14,7 @@ export const CHARTS_TITLE = "The Cunning Man — Charts";
 export const CHARTS_SUBTITLE =
   "Study pages that read public figures' natal charts by William Lilly's essential dignities (Christian Astrology, 1647), from Astro-Databank birth data with its Rodden rating. For study and entertainment.";
 export const CHARTS_DESCRIPTION =
-  "Study pages reading public figures' natal charts by Lilly's essential dignities, with Astro-Databank birth data and its Rodden rating. For entertainment and study.";
+  "Study pages reading public figures' natal charts by Lilly's essential dignities, with Astro-Databank birth data. For entertainment and study.";
 export const CHARTS_PRESS_SLUG = "charts";
 /** SIM-WALK-001: one plain line for cold landings on /charts and its pages. */
 export const SITE_INTRO =
