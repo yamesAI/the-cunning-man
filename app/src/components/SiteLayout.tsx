@@ -31,6 +31,7 @@ const INFO_LINKS = [
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
   { to: "/privacy", label: "Privacy" },
+  { to: "/pricing", label: "Pricing" },
 ];
 
 // (inIframe lives in src/lib/env.ts so this file only exports components.)

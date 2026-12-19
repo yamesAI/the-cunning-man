@@ -92,7 +92,7 @@ export const SITE_INDEX: { heading: string; paths: string[] }[] = [
   { heading: "The library", paths: LIBRARY_PATHS },
   { heading: "Dignities and correspondences", paths: DIGNITY_PATHS },
   { heading: "Charts of public figures", paths: CHART_PATHS },
-  { heading: "More", paths: ["/articles", "/about", "/contact", "/privacy"] },
+  { heading: "More", paths: ["/articles", "/about", "/contact", "/pricing", "/privacy"] },
 ];
 
 /** Compact top navigation — the main sections, on every page. */
@@ -215,6 +215,39 @@ export const GUIDES: Record<string, Guide> = {
       { to: "/clock", label: "Planetary Hours Calculator — the live astrological clock" },
     ],
   },
+};
+
+GUIDES["/pricing"] = {
+  heading: "What The Cunning Man Costs: Nothing",
+  intro: [
+    "Every instrument on The Cunning Man is free of charge. The live astrological clock, the Session Sky, the natal chart with its transits, the synastry meter, the electional launch scanner, the chaos sigil engine, the Elder Futhark rune cast and the spell timings for love and money are computed live in your own browser and charged for at no point. There is no account to open, no paywall, no premium tier and nothing to unlock.",
+  ],
+  sections: [
+    {
+      heading: "Why the site is free",
+      paragraphs: [
+        "The Cunning Man is a free public grimoire of Renaissance astrology, chaos magic and the Elder Futhark runes, published openly by CunningMan AstroTrading in the manner of the almanacs that once hung by every cottage door. What the site knows, it shows; the showing is the whole of the business here. The site's own pages say it on every instrument: no coin asked, no account, no gate.",
+      ],
+    },
+    {
+      heading: "Paid readings live elsewhere",
+      paragraphs: [
+        "This site sells nothing, and no reading is charged for here. Personal readings and timed work — your own days mapped in full — are offered separately under the Archaic Yames name, through its shop at archaic-yames.whop.site. What is charged there is stated there, and nothing bought there is needed to use anything here: every tool on this site works in full without it.",
+      ],
+    },
+    {
+      heading: "What is never charged for",
+      paragraphs: [
+        "Your data. There is no account, no sign-up and no fee, and no chart is sent to the site: birth details and places stay in your own browser, as the privacy page sets out in full. The instruments are offered for entertainment and study, and nothing on this site is financial, medical or legal advice.",
+      ],
+    },
+  ],
+  related: [
+    { to: "/clock", label: "Planetary Hours Calculator — the live astrological clock" },
+    { to: "/launches", label: "Electional Astrology Calculator — find your best time" },
+    { to: "/about", label: "About The Cunning Man" },
+    { to: "/privacy", label: "Privacy — what stays in your browser" },
+  ],
 };
 
 GUIDES["/sigil"] = {

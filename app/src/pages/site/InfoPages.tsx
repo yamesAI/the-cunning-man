@@ -16,6 +16,7 @@ function InfoLinks({ here }: { here: string }) {
     { to: "/about", label: "About" },
     { to: "/contact", label: "Contact" },
     { to: "/privacy", label: "Privacy" },
+    { to: "/pricing", label: "Pricing" },
   ].filter((l) => l.to !== here);
   return (
     <p className="text-[13px] flex flex-wrap gap-x-4 mt-6">
@@ -139,6 +140,54 @@ export function PrivacyPage() {
       </Block>
       <p className="text-[12px] italic text-ink-soft max-w-3xl">Checked against the site's code on 16 November 2026.</p>
       <InfoLinks here="/privacy" />
+    </div>
+  );
+}
+
+export function PricingPage() {
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-1 font-smallcaps">Pricing</h1>
+      <p className="text-[14px] text-ink-soft max-w-3xl mb-2">
+        What The Cunning Man costs, stated plainly: nothing. Every instrument on this site is free —
+        no account, no fee, no paywall, no premium tier.
+      </p>
+      <Disclaimer />
+      <Block title="The tools are free">
+        <p>
+          The clock, the Session Sky, the natal figure, the synastry meter, the launch elections, the
+          sigil engine, the rune cast and the spell timings are computed live in your own browser and
+          charged for at no point. There is nothing to unlock, and no reading is sold on this site.
+        </p>
+        <ul className="flex flex-wrap gap-x-4">
+          {TOOLS.map((t) => (
+            <li key={t.to}><Link to={t.to} className="inline-block py-1 underline hover:text-seal">{t.label}</Link></li>
+          ))}
+        </ul>
+      </Block>
+      <Block title="Why free">
+        <p>
+          The Cunning Man is a public grimoire, published openly by {OPERATOR_NAME} in the manner of
+          the almanacs that once hung by every cottage door: what the site knows, it shows, and the
+          showing is the whole of the business here.
+        </p>
+      </Block>
+      <Block title="Paid readings">
+        <p>
+          This site sells nothing. Personal readings and timed work — your own days mapped in full —
+          are offered separately under the Archaic Yames name, through its shop:{" "}
+          <a href="https://archaic-yames.whop.site" className="underline hover:text-seal">archaic-yames.whop.site</a>.
+          What is charged there is stated there. Nothing bought there is needed to use anything here.
+        </p>
+      </Block>
+      <Block title="What is never charged for">
+        <p>
+          Your data. There is no account to open and no chart is sent to the site — the{" "}
+          <Link to="/privacy" className="underline">privacy page</Link> states exactly what stays in
+          your browser.
+        </p>
+      </Block>
+      <InfoLinks here="/pricing" />
     </div>
   );
 }

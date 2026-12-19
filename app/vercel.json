@@ -1,5 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "cunning-man.vercel.app" }],
+      "destination": "https://cunning.archaic-yames.uk/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "cunning-man.vercel.app" }],
+      "destination": "https://cunning.archaic-yames.uk/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/:a", "destination": "/:a/index.html" },
     { "source": "/:a/:b", "destination": "/:a/:b/index.html" }

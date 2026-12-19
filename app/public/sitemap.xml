@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cunning.archaic-yames.uk/</loc><lastmod>2026-12-17</lastmod><priority>1.0</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/clock</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/sky</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/natal</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq></url>
-  <url><loc>https://cunning.archaic-yames.uk/synastry</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/launches</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/sigil</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/runes</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/spells/love</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/spells/money</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/</loc><lastmod>2026-11-29</lastmod><priority>1.0</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/clock</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/sky</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/natal</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq></url>
+  <url><loc>https://cunning.archaic-yames.uk/synastry</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/launches</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/sigil</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/runes</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/spells/love</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/spells/money</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/press</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/library</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/library/christian-astrology</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
@@ -29,7 +29,7 @@
   <url><loc>https://cunning.archaic-yames.uk/charts/liza-minnelli</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/charts/billy-idol</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/charts/queen-latifah</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
-  <url><loc>https://cunning.archaic-yames.uk/articles</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/articles</loc><lastmod>2026-11-18</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/press/launch</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/press/trading-clock</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/press/sun-square-saturn-december</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
@@ -47,5 +47,6 @@
   <url><loc>https://cunning.archaic-yames.uk/press/chart-queen-latifah</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/about</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/contact</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
+  <url><loc>https://cunning.archaic-yames.uk/pricing</loc><lastmod>2026-12-19</lastmod><priority>0.6</priority></url>
   <url><loc>https://cunning.archaic-yames.uk/privacy</loc><lastmod>2026-12-17</lastmod><priority>0.3</priority></url>
 </urlset>

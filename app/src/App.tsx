@@ -19,7 +19,7 @@ import ChartsPage from './pages/site/ChartsPage'
 import ArticlesPage from './pages/site/ArticlesPage'
 import { RouteHead } from './components/RouteHead'
 import NotFoundPage from './pages/site/NotFoundPage'
-import { AboutPage, ContactPage, PrivacyPage } from './pages/site/InfoPages'
+import { AboutPage, ContactPage, PricingPage, PrivacyPage } from './pages/site/InfoPages'
 
 export default function App() {
   return (
@@ -54,6 +54,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="*" element={inIframe ? <Home /> : <NotFoundPage />} />
         </Routes>
       </SiteLayout>

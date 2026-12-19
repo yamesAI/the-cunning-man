@@ -29,6 +29,7 @@ import {
 } from "./articles";
 import {
   ABOUT_DESCRIPTION, ABOUT_PATH, ABOUT_TITLE, CONTACT_DESCRIPTION, CONTACT_PATH, CONTACT_TITLE, OPERATOR_NAME,
+  PRICING_DESCRIPTION, PRICING_PATH, PRICING_TITLE,
   PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_TITLE,
 } from "./info";
 
@@ -561,6 +562,7 @@ const STATIC: Record<string, () => Json> = {
   [ABOUT_PATH]: () => ({ ...base("AboutPage", ABOUT_PATH, ABOUT_TITLE, ABOUT_DESCRIPTION), about: OPERATOR, mainEntity: OPERATOR }),
   [CONTACT_PATH]: () => ({ ...base("ContactPage", CONTACT_PATH, CONTACT_TITLE, CONTACT_DESCRIPTION), about: OPERATOR }),
   [PRIVACY_PATH]: () => base("WebPage", PRIVACY_PATH, PRIVACY_TITLE, PRIVACY_DESCRIPTION),
+  [PRICING_PATH]: () => base("WebPage", PRICING_PATH, PRICING_TITLE, PRICING_DESCRIPTION),
 };
 
 /** Normalise a location pathname for lookup: strip trailing slashes. */
