@@ -171,6 +171,27 @@ export const GUIDES: Record<string, Guide> = {
           "Read any moment in four passes. First the hour ruler: what kind of work does this hour befriend? Second the Ascendant and its ruler: who governs the moment, and are they dignified or debilitated? Third the Moon: her sign, her dignity, whether she applies to a friend or an enemy of your purpose, and whether she is void. Fourth the planet that signifies your matter — Venus for love, Jupiter for money and favour, Mercury for study and trade — and its condition. Four passes, seven planets, no modern additions: that is the whole method, and the clock lays every piece of it in front of you at once. For choosing a future moment rather than reading the present one, use the Launch Elections scanner; for one chosen window drawn in full, use the Session Sky.",
         ],
       },
+      {
+        heading: "What planetary hour is it right now?",
+        paragraphs: [
+          "The clock above names it, in words and glyphs, for your own horizon: the current hour's ruler, which hour of the day or night it is, and when the next hour begins. Right now, wherever you are reading this, one of the seven planets rules the hour — and the hour ruler colours the hour: start the work that fits the ruler, and let the rest wait for its own hour. Venus's hour befriends love, art and pleasure; Jupiter's, money, law and favour; Mercury's, study, writing, trade and messages; the Moon's, travel and all common business; Mars's serves cutting, iron and contest; Saturn's, digging, building, endings and dealings with the old.",
+          "How do planetary hours work, and how are they calculated? The stretch from sunrise to sunset is divided by twelve — those are the hours of the day, long in summer, short in winter — and the night, sunset to sunrise, is divided by twelve the same way. The rulers follow in the Chaldean order, Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, beginning each day with the planet that names it: the Sun on Sunday, the Moon on Monday, Mars on Tuesday, Mercury on Wednesday, Jupiter on Thursday, Venus on Friday, Saturn on Saturday. Do planetary hours change every day? Yes: sunrise moves daily, so the table is rebuilt every morning for every place, which is why the clock computes it live rather than printing it.",
+        ],
+      },
+      {
+        heading: "What does void of course Moon mean?",
+        paragraphs: [
+          "The Moon is void of course when she makes no more major aspects before she leaves her sign — no conjunction, sextile, square, trine or opposition to another planet perfects in the degrees she has left to travel. The clock above states her condition for your place at this moment: whether she is void, and if she is not, the next aspect she applies to. The tradition's reading is plain: a void Moon runs empty, and matters begun under her tend to come to nothing — finish what is begun, rest, prepare, and do not start what must come to something.",
+          "How long does void of course Moon last? Only until she crosses into the next sign — hours, not days. The Moon changes sign about every two and a half days, and the void stretch is the tail of a stay, sometimes a few minutes, sometimes most of a day. Is there a void of course Moon right now, or is today a void of course day? The clock answers for the moment you ask, not for the calendar date: a day can hold a void morning and a busy afternoon, and the change comes at her ingress, which the clock counts down.",
+        ],
+      },
+      {
+        heading: "What is traditional astrology?",
+        paragraphs: [
+          "Traditional astrology is the art as the old books hand it down — Ptolemy, Bonatti, Lilly and their line — before the modern additions. It works with seven planets: Saturn, Jupiter, Mars, the Sun, Venus, Mercury and the Moon. It counts houses by whole signs, judges every planet by the essential dignities — domicile, exaltation, triplicity, term and face, against detriment and fall — weighs sect, day chart against night chart, and gives each sign its traditional ruler: Mars over Aries and Scorpio, Venus over Taurus and Libra, Mercury over Gemini and Virgo, the Moon over Cancer, the Sun over Leo, Saturn over Capricorn and Aquarius, Jupiter over Sagittarius and Pisces. No modern rulers, and no outer planets as rulers: that restraint is not a lack, it is the method — every testimony in the chart can be traced to a named authority.",
+          "The questions asked most, answered in place. Is traditional astrology whole sign? Yes — the whole rising sign is the first house and each sign after it the next house, the oldest house method there is. How many planets in traditional astrology? Seven, the two lights among them. Is Chiron in traditional astrology? No — Chiron was discovered in 1977, three centuries after Lilly; it belongs to modern practice. Is Placidus traditional astrology? No — Placidus is a quadrant house system of a later age; whole sign is the old way. Everything on this site — the clock, the elections, the dignities — is done by these rules and no others.",
+        ],
+      },
     ],
     related: [
       { to: "/press/trading-clock", label: "Press: the clock's three-day electional scanner" },
@@ -178,6 +199,7 @@ export const GUIDES: Record<string, Guide> = {
       { to: "/sky", label: "Session Sky — one chosen window, drawn in full" },
       { to: "/dignities", label: "Dignities and Correspondences — Lilly's table, planet by planet" },
       { to: "/synastry", label: "Synastry Meter — weigh two charts for sympathy" },
+      { to: "https://archaic-yames.uk/scoreboard/", label: "Daily Sky Scoreboard — Archaic Yames' timed calls, scored in public" },
     ],
   },
 

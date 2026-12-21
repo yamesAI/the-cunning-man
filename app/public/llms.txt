@@ -8,7 +8,7 @@ For entertainment and study — not financial, medical, or legal advice.
 
 - /clock — Live shield-style astrological clock: Ascendant, Regiomontanus houses, essential
   dignities (Egyptian terms), planetary hours, Moon phase and mansions, live aspectarian, and
-  active transits with exact times. Recomputed every second for a chosen or geolocated place.
+  active transits with exact times. Recomputed every second for a chosen or geolocated place. The /clock page also answers in plain text: what planetary hour is it right now (with how planetary hours work and are calculated), what does void of course Moon mean (with the Moon's live state), and what is traditional astrology (whole-sign houses, seven planets, traditional rulerships, sect, dignities).
 - /sky — Session Sky: the traditional sky across a time window you choose (up to 48 hours), for a
   chosen or geolocated place, shown in any timezone: essential dignities of the seven planets at
   the window start with any sign changes, every planetary hour and planetary day in the window,

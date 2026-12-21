@@ -12,6 +12,7 @@ import { inIframe } from "@/lib/env";
 import {
   PositionsPanel, DignitiesPanel, MoonAspectsPanel, AspectGridPanel, PlanetaryHoursPanel, MoonPanel, ElectionPanel,
 } from "@/components/panels";
+import { ClockQuestions } from "@/components/ClockQuestions";
 
 const Main = inIframe ? "main" : "div";
 
@@ -70,6 +71,7 @@ export default function Home() {
     CITIES.find((c) => Math.abs(c.lat - loc.lat) < 0.01 && Math.abs(c.lng - loc.lng) < 0.01)?.name ?? "";
 
   return (
+    <>
     <div data-kimi-root className="kimi-host-safe-context min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-parchment text-ink font-ui">
       {/* header */}
       {/* m-4: plain divs, not header/footer landmarks: the site chrome owns those.
@@ -183,5 +185,7 @@ export default function Home() {
         recomputed in your browser — in the tradition of Renaissance astrology.
       </div>
     </div>
+      <ClockQuestions chart={chart} now={viewTime} locName={loc.name} />
+    </>
   );
 }
