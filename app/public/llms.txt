@@ -62,6 +62,21 @@ For entertainment and study — not financial, medical, or legal advice.
   anonymous page-view counts only, via Vercel Web Analytics. Natal and place details stay in the visitor's browser; city search goes to
   OpenStreetMap Nominatim.
 
+## Vedic remedies (Jyotish) — a separate tradition, never blended with the Western pages
+- /vedic — Vedic Astrology Remedies: the upaya system (mantra, dana/offerings, vrata/fasting, ratna/gemstone, rudraksha) for the nine grahas, with the master reference table. Sources: Brihat Parashara Hora Shastra, Phaladeepika, Jataka Parijata, Navagraha Stotra, Rudraksha Jabala Upanishad, Garuda Purana.
+- /vedic/saturn — Saturn (Shani) remedies: Shani mantra Om Sham Shanaishcharaya Namah, beej mantra, 23,000 japa, Saturday offerings (sesame, mustard oil, iron), Blue Sapphire (Neelam) caution, 7 Mukhi rudraksha, Sade Sati.
+- /vedic/rahu — Rahu remedies: Rahu mantra, beej, 18,000 japa, Saturday dana, Hessonite (Gomed), 8 Mukhi.
+- /vedic/sun — Sun (Surya) remedies: Surya mantra, beej, 7,000 japa, sunrise arghya, Aditya Hridayam, Ruby (Manik), 1/12 Mukhi.
+- /vedic/jupiter — Jupiter (Guru) remedies: Guru mantra Om Gurave Namah, beej, 19,000 japa, Thursday dana, Yellow Sapphire (Pukhraj), 5 Mukhi.
+- /vedic/ketu — Ketu remedies: Ketu mantra, beej, 17,000 japa, Ganesh worship, Cat's Eye (Lehsunia) caution, 9 Mukhi.
+- /vedic/venus — Venus (Shukra) remedies: Shukra mantra, beej, 16,000 japa, Friday dana, Diamond and uparatnas, 6 Mukhi.
+- /vedic/moon — Moon (Chandra) remedies: Chandra mantra Om Som Somaya Namah, beej, 11,000 japa, Monday dana, Pearl (Moti), 2 Mukhi.
+- /vedic/mars — Mars (Mangala) remedies: Mangal mantra, beej, 10,000 japa, Tuesday dana, Mangal Dosha and its cancellations, Red Coral (Moonga), 3 Mukhi.
+- /vedic/mercury — Mercury (Budha) remedies: Budha mantra, beej, 9,000 japa, Wednesday dana, Emerald (Panna), 4 Mukhi.
+- /vedic/houses — How to strengthen a house: strengthen its lord. The house-lord rule, a worked 2nd-house example, dusthana cautions, and the full table of house lords for all twelve Ascendants.
+- /vedic/navagraha — Navagraha mantra: all nine mantras in order with beej forms, daily chanting counts, Navagraha puja list.
+- /vedic/sade-sati — Sade Sati remedies: what it is, how long it lasts, why it is not always bad, and the Shani remedies.
+
 ## Technical notes for agents
 
 - All positions are real-time geocentric ecliptic longitudes (tropical zodiac), computed in the

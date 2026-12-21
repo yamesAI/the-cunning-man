@@ -10,6 +10,7 @@
 
 import { PRESS } from "./press";
 import { pageMeta } from "./pageMeta";
+import { GRAHAS, HOUSES, HUB_FAQ, grahaPath } from "./vedic";
 
 export interface StaticLink {
   to: string;
@@ -77,6 +78,22 @@ const DIGNITY_PATHS = [
   "/dignities/moon",
 ];
 
+const VEDIC_PATHS = [
+  "/vedic",
+  "/vedic/saturn",
+  "/vedic/rahu",
+  "/vedic/sun",
+  "/vedic/jupiter",
+  "/vedic/ketu",
+  "/vedic/venus",
+  "/vedic/moon",
+  "/vedic/mars",
+  "/vedic/mercury",
+  "/vedic/houses",
+  "/vedic/navagraha",
+  "/vedic/sade-sati",
+];
+
 const CHART_PATHS = [
   "/charts",
   "/charts/charles-iii",
@@ -92,6 +109,7 @@ export const SITE_INDEX: { heading: string; paths: string[] }[] = [
   { heading: "The library", paths: LIBRARY_PATHS },
   { heading: "Dignities and correspondences", paths: DIGNITY_PATHS },
   { heading: "Charts of public figures", paths: CHART_PATHS },
+  { heading: "Vedic remedies (Jyotish)", paths: VEDIC_PATHS },
   { heading: "More", paths: ["/articles", "/about", "/contact", "/pricing", "/privacy"] },
 ];
 
@@ -108,6 +126,7 @@ export const MAIN_NAV_PATHS = [
   "/press",
   "/library",
   "/dignities",
+  "/vedic",
   "/charts",
   "/articles",
   "/about",
@@ -412,6 +431,134 @@ GUIDES["/launches"] = {
   ],
 };
 
+
+// VEDIC-001 guides, generated from src/site/vedic.ts so the pre-rendered
+// body carries the same mantras, remedies and tables as the live pages.
+GUIDES["/vedic"] = {
+  heading: "Vedic Astrology Remedies: Strengthen the Planets",
+  intro: [
+    "Upaya is the Jyotish art of the remedy: when a graha (planet) is weak in the birth chart (kundli), the classical texts — Brihat Parashara Hora Shastra first among them — prescribe measures in four families. Mantra: the planet's sacred sound, counted in japa. Dana: charity of the planet's own items, given on its weekday to the people it signifies. Vrata: fasting on that weekday. Ratna: the planet's gemstone, worn with the cautions the ratna texts attach to it. Rudraksha stands beside the four. Start with the mantra: it costs nothing and carries no caution.",
+    "To strengthen a house, strengthen its lord. A house is only as strong as the graha who rules the sign on its cusp: to strengthen the 2nd house — money, savings, speech — you strengthen the 2nd lord. Find his page below and do his remedies. The houses guide on this site gives the full rule and the complete table of house lords for all twelve Ascendants.",
+  ],
+  sections: [
+    {
+      heading: "The nine grahas and their remedies at a glance",
+      list: GRAHAS.map((g) => `${g.name} (${g.sanskrit}) — ${g.weekday}: mantra ${g.mantra}; offerings ${g.offerings.slice(0, 3).join(", ")}; gemstone ${g.gemstone}; rudraksha ${g.rudraksha}.`),
+    },
+    ...HUB_FAQ.map((f) => ({ heading: f.q, paragraphs: [f.a] })),
+  ],
+  related: [
+    { to: "/vedic/houses", label: "How to strengthen a house — the house-lord rule and full table" },
+    { to: "/vedic/navagraha", label: "Navagraha mantra — all nine mantras on one page" },
+    { to: "/vedic/sade-sati", label: "Sade Sati remedies" },
+    { to: "/dignities", label: "Dignities and Correspondences — the Western traditional planet pages" },
+  ],
+};
+
+for (const g of GRAHAS) {
+  GUIDES[grahaPath(g.key)] = {
+    heading: `${g.name} Remedies (${g.sanskrit}): the ${g.searchMantra}, offerings, fasting and gemstone`,
+    intro: [
+      `The ${g.searchMantra}: ${g.mantra}. Beej (seed) mantra: ${g.beej}. Traditional count: ${g.japa}. Chant 108 times — one mala — on ${g.weekday}${g.key === "rahu" || g.key === "ketu" ? " in the evening" : " in the morning"}, facing east. Deity: ${g.deity}.`,
+    ],
+    sections: [
+      { heading: `Signs ${g.name} is weak`, list: g.weakSigns },
+      {
+        heading: "Offerings, fasting, gemstone, rudraksha",
+        paragraphs: [
+          `Dana (offerings and charity) on ${g.weekday}: ${g.offerings.join("; ")}. Grain of the day: ${g.grain}. Colour: ${g.colour}.`,
+          `Vrata (fasting): ${g.fasting}.`,
+          `Ratna (gemstone): ${g.gemstone}, in ${g.metal}.${g.gemCaution ? " " + g.gemCaution : ""}`,
+          `Rudraksha: ${g.rudraksha}.`,
+        ],
+      },
+      { heading: "Practice", list: g.practice },
+      ...(g.extra ? [{ heading: "Note", paragraphs: [g.extra] }] : []),
+      ...g.faq.map((f) => ({ heading: f.q, paragraphs: [f.a] })),
+      {
+        heading: `${g.name} as a house lord`,
+        paragraphs: [
+          `To strengthen a house you strengthen its lord, so ${g.name}'s remedies are also house remedies wherever ${g.name} lords a house in your chart. The houses guide gives the rule, the worked 2nd-house example, and the full table for all twelve Ascendants.`,
+        ],
+      },
+    ],
+    related: [
+      { to: "/vedic/houses", label: "How to strengthen a house — strengthen its lord" },
+      { to: "/vedic", label: "Vedic Astrology Remedies — the hub and the nine grahas" },
+      { to: "/vedic/navagraha", label: "Navagraha mantra — all nine mantras" },
+    ],
+  };
+}
+
+GUIDES["/vedic/houses"] = {
+  heading: "How to Strengthen a House: Strengthen Its Lord",
+  intro: [
+    "The house-lord rule of Jyotish: a house is only as strong as the graha who rules it. Take the house you want to strengthen, find the sign on its cusp (in whole-sign houses, the sign counted from the Ascendant), take that sign's ruler — that graha is the house's lord — and strengthen the lord: his mantra, his weekday, his dana, his fast. The house is strengthened through him, never directly.",
+    "Worked example — the 2nd house, of money, savings, speech and family. Leo Ascendant: the 2nd house is Virgo, whose lord is Mercury, so you strengthen Mercury — the Budha mantra on Wednesdays, moong and book dana, study. Aries Ascendant: the 2nd is Taurus, lord Venus — the Shukra remedies. Same house, different lord, different remedy.",
+  ],
+  sections: [
+    { heading: "Every house and its matters", list: HOUSES.map((h) => `House ${h.n} — ${h.matters}. ${h.example}`) },
+    {
+      heading: "The cautions",
+      list: [
+        "Dusthana lords (6, 8, 12) are strengthened by mantra and dana, rarely by gemstone.",
+        "Gemstones follow the Ascendant: the Lagna lord's stone, or a friendly trikona or kendra lord's — never a dusthana or maraka lord's stone on a guess.",
+        "Lord first, karaka second: marriage is the 7th lord, then Venus; career the 10th lord, then the Sun.",
+        "Rahu and Ketu rule no sign in the Parashari scheme; the table uses the classical lords only.",
+      ],
+    },
+  ],
+  related: [
+    { to: "/vedic", label: "Vedic Astrology Remedies — the hub" },
+    { to: "/vedic/saturn", label: "Saturn remedies — the Shani mantra" },
+    { to: "/vedic/jupiter", label: "Jupiter remedies — the Guru mantra" },
+  ],
+};
+
+GUIDES["/vedic/navagraha"] = {
+  heading: "Navagraha Mantra — All Nine Planet Mantras",
+  intro: [
+    "The nine grahas prayed to in order, Sun first and Ketu last. The set can be chanted every day: 9 or 11 times through, or one mala (108) of the whole cycle, in the morning, facing east.",
+  ],
+  sections: [
+    { heading: "The nine mantras", list: GRAHAS.map((g) => `${g.name} (${g.sanskrit}): ${g.mantra} — beej: ${g.beej}`) },
+    {
+      heading: "Navagraha puja",
+      paragraphs: [
+        "In a Navagraha puja (Graha Shanti) the nine are offered their grains, cloths and flowers together. The hub table on this site is the puja list in brief: each graha's weekday, mantra, offering, gemstone and rudraksha from the Brihat Parashara Hora Shastra tradition.",
+      ],
+    },
+  ],
+  related: [
+    { to: "/vedic", label: "Vedic Astrology Remedies — the hub" },
+    { to: "/vedic/sade-sati", label: "Sade Sati remedies" },
+  ],
+};
+
+GUIDES["/vedic/sade-sati"] = {
+  heading: "Sade Sati Remedies",
+  intro: [
+    "Sade Sati is Saturn's transit through the sign before the natal Moon, the Moon's own sign, and the sign after — about two and a half years in each, seven and a half in all. It is not always bad: the texts judge it by Saturn's lordship for the Ascendant, the Moon's strength, and the ashtakavarga of the signs crossed. A yogakaraka Saturn can raise a chart in his seven years.",
+  ],
+  sections: [
+    {
+      heading: "The remedies",
+      list: [
+        "Mantra: Om Sham Shanaishcharaya Namah — 23,000 repetitions in the BPHS tradition; 108 on Saturdays through the period.",
+        "Dana on Saturdays: black sesame, mustard oil, black urad, iron, dark cloth, and help given to the old, the poor and labourers.",
+        "Vrata: Saturday fasting, one meal after sunset or a full fast.",
+        "Hanuman worship on Saturdays — the Hanuman Chalisa is the classic shelter in Shani's periods.",
+        "A mustard-oil lamp under a Peepal tree on Saturday evenings.",
+        "Blue Sapphire (Neelam) only with the tradition's trial first — never on a guess.",
+      ],
+    },
+  ],
+  related: [
+    { to: "/vedic/saturn", label: "Saturn remedies — the Shani mantra in full" },
+    { to: "/vedic", label: "Vedic Astrology Remedies — the hub" },
+  ],
+};
+
 // Extra in-content links for routes with no guide body (SEO push, Dec 17 2026):
 // the four pages Google has not crawled yet — /clock, /runes, /natal,
 // /spells/love — get keyword-anchored links from indexed pages.
@@ -429,6 +576,13 @@ const EXTRA_RELATED: Record<string, StaticLink[]> = {
     { to: "/natal", label: "Natal Chart & Live Transits — cast the chart this sky passes over" },
     { to: "/runes", label: "Rune Cast — cast the Elder Futhark free" },
   ],
+  "/dignities/saturn": [{ to: "/vedic/saturn", label: "Saturn in Vedic astrology — Shani mantra and remedies (Jyotish)" }],
+  "/dignities/jupiter": [{ to: "/vedic/jupiter", label: "Jupiter in Vedic astrology — Guru mantra and remedies (Jyotish)" }],
+  "/dignities/mars": [{ to: "/vedic/mars", label: "Mars in Vedic astrology — Mangal mantra and remedies (Jyotish)" }],
+  "/dignities/sun": [{ to: "/vedic/sun", label: "Sun in Vedic astrology — Surya mantra and remedies (Jyotish)" }],
+  "/dignities/venus": [{ to: "/vedic/venus", label: "Venus in Vedic astrology — Shukra mantra and remedies (Jyotish)" }],
+  "/dignities/mercury": [{ to: "/vedic/mercury", label: "Mercury in Vedic astrology — Budha mantra and remedies (Jyotish)" }],
+  "/dignities/moon": [{ to: "/vedic/moon", label: "Moon in Vedic astrology — Chandra mantra and remedies (Jyotish)" }],
   "/spells/money": [
     { to: "/spells/love", label: "Love Spell Timing — a working in the hour of Venus" },
     { to: "/clock", label: "Planetary Hours Calculator — find the next fit hour" },
