@@ -663,3 +663,18 @@ How to reach The Cunning Man. The site has no public contact channel yet; this p
 Source: https://cunning.archaic-yames.uk/privacy
 Privacy — The Cunning Man
 What The Cunning Man stores and sends: no account, no analytics, no cookies set by the site. Natal and place details stay in your browser; city search goes to OpenStreetMap Nominatim.
+
+
+## Vedic Remedies (Jyotish) — /vedic
+
+Vedic astrology remedies (upayas) from Brihat Parashara Hora Shastra and the classical Jyotish texts: mantra, dana (offerings/charity), vrata (fasting), ratna (gemstone) and rudraksha for the nine grahas. To strengthen a house, strengthen its lord: the lord of a house is the graha ruling the sign on its cusp — to strengthen the 2nd house you strengthen the 2nd lord. Full pages: /vedic/houses gives the rule and the complete house-lord table for all twelve Ascendants; /vedic/navagraha gives all nine mantras; /vedic/sade-sati gives the Sade Sati remedies.
+
+- /vedic/saturn — Saturn (Shani): mantra Om Sham Shanaishcharaya Namah; beej Om Praam Preem Praum Sah Shanaischaraya Namah; 23,000 repetitions in the BPHS tradition.
+- /vedic/rahu — Rahu (Rahu): mantra Om Rahave Namah; beej Om Bhraam Bhreem Bhraum Sah Rahave Namah; 18,000 repetitions in the BPHS tradition.
+- /vedic/sun — Sun (Surya): mantra Om Suryaya Namah; beej Om Hraam Hreem Hraum Sah Suryaya Namah; 7,000 repetitions in the BPHS tradition.
+- /vedic/jupiter — Jupiter (Guru (Brihaspati)): mantra Om Gurave Namah (also Om Brihaspataye Namah); beej Om Graam Greem Graum Sah Gurave Namah; 19,000 repetitions in the BPHS tradition.
+- /vedic/ketu — Ketu (Ketu): mantra Om Ketave Namah; beej Om Sraam Sreem Sraum Sah Ketave Namah; 17,000 repetitions in the BPHS tradition.
+- /vedic/venus — Venus (Shukra): mantra Om Shukraya Namah; beej Om Draam Dreem Draum Sah Shukraya Namah; 16,000 repetitions in the BPHS tradition.
+- /vedic/moon — Moon (Chandra): mantra Om Som Somaya Namah; beej Om Shraam Shreem Shraum Sah Chandraya Namah; 11,000 repetitions in the BPHS tradition.
+- /vedic/mars — Mars (Mangala (Kuja)): mantra Om Mangalaya Namah; beej Om Kraam Kreem Kraum Sah Bhaumaya Namah; 10,000 repetitions in the BPHS tradition.
+- /vedic/mercury — Mercury (Budha): mantra Om Budhaya Namah; beej Om Braam Breem Braum Sah Budhaya Namah; 9,000 repetitions in the BPHS tradition.
