@@ -23,6 +23,7 @@ const NAV = [
   { to: "/press", label: "Press" },
   { to: "/library", label: "Library" },
   { to: "/dignities", label: "Dignities" },
+  { to: "/vedic", label: "Vedic Remedies" },
   { to: "/charts", label: "Charts" },
 ];
 

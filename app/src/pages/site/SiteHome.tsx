@@ -46,6 +46,11 @@ const TOOLS = [
     tag: "Spell",
   },
   {
+    to: "/vedic", glyph: "ॐ", title: "Vedic Remedies",
+    blurb: "Jyotish upayas to strengthen the planets: mantras, offerings, fasting days, gemstones and rudraksha — and the house-lord rule, strengthen a house by strengthening its lord.",
+    tag: "Vedic",
+  },
+  {
     to: "/spells/money", glyph: "♃", title: "The Money Spell",
     blurb: "A traditional working for money: Jupiter's bounty, Fehu's flow, and the hours that carry the charge.",
     tag: "Spell",
@@ -138,12 +143,20 @@ export default function SiteHome() {
       </section>
 
       {/* traditions */}
-      <section aria-label="The traditions" className="grid md:grid-cols-3 gap-4 mt-10">
+      <section aria-label="The traditions" className="grid md:grid-cols-2 xl:grid-cols-4 gap-4 mt-10">
         <article className="border border-line bg-card p-4">
           <h3 className="font-bold font-smallcaps">Renaissance Astrology</h3>
           <p className="text-[13px] mt-1 text-ink-soft">
             The art of Lilly, Ficino and the masters of the shield chart: essential dignities,
             planetary days and hours, the Moon's applications, and elections for the fit moment.
+          </p>
+        </article>
+        <article className="border border-line bg-card p-4">
+          <h3 className="font-bold font-smallcaps">Vedic Remedies (Jyotish)</h3>
+          <p className="text-[13px] mt-1 text-ink-soft">
+            The Indian art of upaya, kept in its own tradition: mantra, offerings, fasting and
+            gemstones to strengthen a weak graha — and its lord, for the house he rules.{" "}
+            <Link to="/vedic" className="underline">Enter →</Link>
           </p>
         </article>
         <article className="border border-line bg-card p-4">
