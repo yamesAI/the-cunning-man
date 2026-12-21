@@ -185,7 +185,7 @@ export default function Home() {
         recomputed in your browser — in the tradition of Renaissance astrology.
       </div>
     </div>
-      <ClockQuestions chart={chart} now={viewTime} locName={loc.name} />
+      <ClockQuestions chart={chart} locName={loc.name} />
     </>
   );
 }

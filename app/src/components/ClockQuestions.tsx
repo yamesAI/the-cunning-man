@@ -51,11 +51,9 @@ const Q = "font-bold";
 
 export function ClockQuestions({
   chart,
-  now,
   locName,
 }: {
   chart: ChartData;
-  now: Date;
   locName: string;
 }) {
   const { curHour, hourOfDay, rulerOfDay } = chart;
