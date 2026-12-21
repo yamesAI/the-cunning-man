@@ -32,6 +32,10 @@ import {
   PRICING_DESCRIPTION, PRICING_PATH, PRICING_TITLE,
   PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_TITLE,
 } from "./info";
+import {
+  GRAHAS, HUB_FAQ, VEDIC_DESCRIPTION, VEDIC_PATH, VEDIC_TITLE, grahaFromPath, grahaPageDescription,
+  grahaPageName, grahaPath, type Graha,
+} from "./vedic";
 
 export const SITE_ORIGIN = "https://cunning.archaic-yames.uk";
 export const SITE_NAME = "The Cunning Man";
@@ -462,6 +466,56 @@ function articleGraph(a: ArticleItem): Json {
 const OPERATOR: Json = { "@type": "Organization", name: OPERATOR_NAME, url: `${SITE_ORIGIN}/` };
 
 /** Exact known static paths -> JSON-LD. Lower-case, no trailing slash. */
+
+function faqGraph(faq: { q: string; a: string }[]): Json {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+// VEDIC-001: hub is a CollectionPage with an ItemList of the graha pages and
+// the hub FAQ; each graha page is an Article carrying its own FAQPage graph.
+function vedicHubPage(): Json {
+  return {
+    ...base("CollectionPage", VEDIC_PATH, VEDIC_TITLE, VEDIC_DESCRIPTION),
+    hasPart: [faqGraph(HUB_FAQ)],
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: GRAHAS.length,
+      itemListElement: GRAHAS.map((g, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: absUrl(grahaPath(g.key)),
+        name: grahaPageName(g),
+      })),
+    },
+  };
+}
+
+function vedicGrahaPage(g: Graha): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: grahaPageName(g),
+        name: grahaPageName(g),
+        description: grahaPageDescription(g),
+        url: absUrl(grahaPath(g.key)),
+        isPartOf: IS_PART_OF,
+        inLanguage: "en",
+        about: { "@type": "Thing", name: `${g.name} (${g.sanskrit}) in Vedic astrology` },
+      },
+      { ...faqGraph(g.faq), url: absUrl(grahaPath(g.key)), isPartOf: IS_PART_OF, inLanguage: "en" },
+    ],
+  };
+}
+
 const STATIC: Record<string, () => Json> = {
   "/": () => ({
     ...base(
@@ -556,6 +610,10 @@ const STATIC: Record<string, () => Json> = {
   [DIGNITIES_PATH]: dignitiesPage,
   [CHARTS_PATH]: chartsPage,
   [ARTICLES_PATH]: articlesPage,
+  [VEDIC_PATH]: vedicHubPage,
+  "/vedic/houses": () => base("WebPage", "/vedic/houses", "How to Strengthen a House — The House-Lord Rule", "To strengthen a house in Vedic astrology, strengthen its lord: the full rule, worked examples for every house, and the complete table of house lords for all twelve Ascendants."),
+  "/vedic/navagraha": () => base("WebPage", "/vedic/navagraha", "Navagraha Mantra — All Nine Planet Mantras", "The Navagraha mantra set: all nine graha mantras in order with beej forms, chanting counts, and the Navagraha puja list."),
+  "/vedic/sade-sati": () => base("WebPage", "/vedic/sade-sati", "Sade Sati Remedies", "Sade Sati remedies from the classical tradition: what it is, how long it lasts, why it is not always bad, and the Shani remedies that answer it."),
   // HUB-FIX-001: About (AboutPage) and Contact (ContactPage) are about the
   // operator, an Organization with the brand name only (no person, no contact
   // point: the site has none). Privacy is a plain WebPage.
@@ -624,6 +682,13 @@ function routeHeadRaw(pathname: string): RouteHead {
     const a = articleFromPath(p);
     if (!a) return { canonical: null, jsonLd: null };
     return { canonical: absUrl(articlePath(a)), jsonLd: articleGraph(a) };
+  }
+
+  // VEDIC-001: exact lowercase /vedic/<graha> only.
+  if (/^\/vedic\//i.test(p)) {
+    const g = grahaFromPath(p);
+    if (!g) return { canonical: null, jsonLd: null };
+    return { canonical: absUrl(grahaPath(g.key)), jsonLd: vedicGrahaPage(g) };
   }
 
   // DIGNITIES-002: exact lowercase /dignities/<key> only. Any other child

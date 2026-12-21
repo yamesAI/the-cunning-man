@@ -17,6 +17,7 @@ import LibraryPage from './pages/site/LibraryPage'
 import DignitiesPage from './pages/site/DignitiesPage'
 import ChartsPage from './pages/site/ChartsPage'
 import ArticlesPage from './pages/site/ArticlesPage'
+import VedicPage from './pages/site/VedicPage'
 import { RouteHead } from './components/RouteHead'
 import NotFoundPage from './pages/site/NotFoundPage'
 import { AboutPage, ContactPage, PricingPage, PrivacyPage } from './pages/site/InfoPages'
@@ -51,6 +52,9 @@ export default function App() {
           <Route path="/articles" element={<ArticlesPage />} />
           <Route path="/articles/:beat/:slug" element={<ArticlesPage />} />
           <Route path="/articles/*" element={<ArticlesPage />} />
+          <Route path="/vedic" element={<VedicPage />} />
+          <Route path="/vedic/:slug" element={<VedicPage />} />
+          <Route path="/vedic/*" element={<VedicPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />

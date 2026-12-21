@@ -6,6 +6,7 @@ import { LIBRARY_DESCRIPTION, LIBRARY_PATH, LIBRARY_TITLE, bookFromPath, bookPag
 import { DIGNITIES_DESCRIPTION, DIGNITIES_PATH, DIGNITIES_TITLE, planetFromPath, planetPageDescription, planetPageName } from "./dignities";
 import { CHARTS_DESCRIPTION, CHARTS_PATH, CHARTS_TITLE, figureFromPath, figurePageDescription, figurePageName } from "./charts";
 import { ARTICLES_DESCRIPTION, ARTICLES_PATH, ARTICLES_TITLE, articleFromPath } from "./articles";
+import { VEDIC_DESCRIPTION, VEDIC_PATH, VEDIC_TITLE, grahaFromPath, grahaPageDescription, grahaPageName } from "./vedic";
 import {
   ABOUT_DESCRIPTION, ABOUT_PATH, ABOUT_TITLE, CONTACT_DESCRIPTION, CONTACT_PATH, CONTACT_TITLE,
   NOT_FOUND_DESCRIPTION, NOT_FOUND_TITLE, PRICING_DESCRIPTION, PRICING_PATH, PRICING_TITLE,
@@ -66,6 +67,19 @@ export const STATIC_META = {
   [DIGNITIES_PATH]: { title: DIGNITIES_TITLE, description: DIGNITIES_DESCRIPTION },
   [CHARTS_PATH]: { title: CHARTS_TITLE, description: CHARTS_DESCRIPTION },
   [ARTICLES_PATH]: { title: ARTICLES_TITLE, description: ARTICLES_DESCRIPTION },
+  [VEDIC_PATH]: { title: `${VEDIC_TITLE} — The Cunning Man`, description: VEDIC_DESCRIPTION },
+  "/vedic/houses": {
+    title: "How to Strengthen a House in Vedic Astrology — Strengthen Its Lord",
+    description: "To strengthen a house, strengthen its lord: the house-lord rule with a worked example for every house and the full table of house lords for all twelve Ascendants.",
+  },
+  "/vedic/navagraha": {
+    title: "Navagraha Mantra — All Nine Planet Mantras in Order",
+    description: "The Navagraha mantra set: all nine graha mantras with beej forms, how many times to chant, and the Navagraha puja list — Sun to Ketu.",
+  },
+  "/vedic/sade-sati": {
+    title: "Sade Sati Remedies — Saturn's Seven and a Half Years",
+    description: "Sade Sati remedies from the classical tradition: what it is, how long it lasts, why it is not always bad, and the Shani mantra, dana, vrata and Hanuman remedies that answer it.",
+  },
   [ABOUT_PATH]: { title: ABOUT_TITLE, description: ABOUT_DESCRIPTION },
   [CONTACT_PATH]: { title: CONTACT_TITLE, description: CONTACT_DESCRIPTION },
   [PRIVACY_PATH]: { title: PRIVACY_TITLE, description: PRIVACY_DESCRIPTION },
@@ -95,6 +109,10 @@ export function pageMeta(pathname: string): PageMeta {
   if (/^\/articles\//i.test(p)) {
     const a = articleFromPath(p);
     return a ? { title: `${a.title} — The Cunning Man`, description: a.summary } : NOT_FOUND_META;
+  }
+  if (/^\/vedic\//i.test(p)) {
+    const g = grahaFromPath(p);
+    return g ? { title: `${grahaPageName(g)} — The Cunning Man`, description: grahaPageDescription(g) } : NOT_FOUND_META;
   }
   if (/^\/dignities\//i.test(p)) {
     const c = planetFromPath(p);

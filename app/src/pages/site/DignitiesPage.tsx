@@ -116,6 +116,11 @@ function PlanetPage({ catalog }: { catalog: PlanetCatalog }) {
       </p>
       <p className="text-[12px] text-ink-soft mb-3">Also called: {catalog.alternateName.join(", ")}.</p>
       <CatalogEntries catalog={catalog} />
+      <p className="text-[13px] max-w-3xl mt-4">
+        The Vedic (Jyotish) remedies for this graha — mantra, offerings, fasting day and gemstone — stand in their
+        own tradition, not mixed with Lilly:{" "}
+        <Link to={`/vedic/${catalog.key}`} className="underline">{catalog.name} remedies in Vedic astrology</Link>.
+      </p>
       <CatalogLearnMore catalog={catalog} />
       <nav aria-label="Other planets" className="text-[13px] mt-8 flex flex-wrap gap-x-3 gap-y-1">
         {siblings.map((p) => (
