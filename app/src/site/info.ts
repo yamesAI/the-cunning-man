@@ -15,12 +15,12 @@ export const ABOUT_DESCRIPTION =
 export const CONTACT_PATH = "/contact";
 export const CONTACT_TITLE = "Contact — The Cunning Man";
 export const CONTACT_DESCRIPTION =
-  "How to reach The Cunning Man. The site has no public contact channel yet; this page says so plainly.";
+  "How to reach The Cunning Man: email support@archaic-yames.uk for questions about the tools or personal readings at archaic-yames.uk.";
 
 export const PRIVACY_PATH = "/privacy";
 export const PRIVACY_TITLE = "Privacy — The Cunning Man";
 export const PRIVACY_DESCRIPTION =
-  "What The Cunning Man stores and sends: no account, no analytics, no cookies set by the site. Birth and place details stay in your browser.";
+  "What The Cunning Man stores and sends: no account; birth and place details stay in your browser; uses Vercel Web Analytics and Microsoft Clarity for anonymized traffic insights.";
 
 export const PRICING_PATH = "/pricing";
 export const PRICING_TITLE = "Pricing — The Cunning Man";

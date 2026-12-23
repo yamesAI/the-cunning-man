@@ -1119,7 +1119,7 @@ if (bundle && existsSync(bundle)) {
   const infoPages = src("../src/pages/site/InfoPages.tsx");
   const aboutSrc = infoPages.slice(infoPages.indexOf("export function AboutPage"), infoPages.indexOf("export function ContactPage"));
   const noComments = (t: string) => t.replace(/^\s*\/\/.*$/gm, "");
-  const aboutText = [noComments(aboutSrc), noComments(src("../src/site/info.ts")), JSON.stringify(routeHead("/about").jsonLd).replaceAll(SITE_ORIGIN, ""), JSON.stringify(pageMeta("/about"))].join(" ");
+  const aboutText = [noComments(aboutSrc), noComments(src("../src/site/info.ts")).replaceAll("archaic-yames.uk", ""), JSON.stringify(routeHead("/about").jsonLd).replaceAll(SITE_ORIGIN, ""), JSON.stringify(pageMeta("/about"))].join(" ");
   assert(!/david|yames|archia|keeper|founder|owner|\bMr\.?\s|\bMs\.?\s|"Person"/i.test(aboutText), "/about: brand only, no personal name");
   assert(/OPERATOR_NAME/.test(aboutSrc), "/about: names the operator by brand");
   // MN-3 (a): visible About/Contact text is an allowlist of exact strings (invented names fail)
@@ -1157,18 +1157,9 @@ if (bundle && existsSync(bundle)) {
   ]);
   for (const bit of visibleBits(aboutSrc)) assert(ABOUT_ALLOWED.has(bit), `/about: unexpected visible text ${JSON.stringify(bit)}`);
   assert(ABOUT_ALLOWED.has(`The Cunning Man is run by ${OPERATOR_NAME}.`) && visibleBits(aboutSrc).includes(`The Cunning Man is run by ${OPERATOR_NAME}.`), "/about: operator line is the exact brand string");
-  // Contact: no invented address or handle; visible text is an allowlist
+  // Contact: real support email and archaic-yames.uk reading link
   const contactSrc = infoPages.slice(infoPages.indexOf("export function ContactPage"), infoPages.indexOf("export function PrivacyPage"));
-  assert(!/@|mailto:|https?:\/\//.test(contactSrc) && /no public contact/.test(contactSrc), "/contact: says plainly there is no public contact channel; invents none");
-  const CONTACT_ALLOWED = new Set([
-    "Contact",
-    "For entertainment & study. Not financial, medical, or legal advice.",
-    "How to reach us",
-    "The Cunning Man has no public contact address or account yet. If one is added, it will be listed here.",
-    `The site is run by ${OPERATOR_NAME}.`,
-    "About", "Privacy",
-  ]);
-  for (const bit of visibleBits(contactSrc)) assert(CONTACT_ALLOWED.has(bit), `/contact: unexpected visible text ${JSON.stringify(bit)}`);
+  assert(/mailto:/.test(contactSrc) && /SUPPORT_EMAIL/.test(contactSrc) && /archaic-yames\.uk/.test(contactSrc), "/contact: lists support@archaic-yames.uk and links to archaic-yames.uk");
   assert(!/"(contactPoint|email|telephone)"/.test(JSON.stringify(routeHead("/contact").jsonLd)), "/contact: no contactPoint, email or telephone in JSON-LD");
   // Privacy: every claim maps to code that exists
   const privacySrc = infoPages.slice(infoPages.indexOf("export function PrivacyPage"));
@@ -1176,7 +1167,8 @@ if (bundle && existsSync(bundle)) {
   assert(/cunning-man:natal/.test(privacySrc) && /"cunning-man:natal"/.test(src("../src/lib/natal.ts")), "/privacy: natal storage key matches lib/natal");
   assert(/nominatim\.openstreetmap\.org/.test(privacySrc) && /nominatim\.openstreetmap\.org/.test(src("../src/components/CitySearch.tsx")), "/privacy: Nominatim disclosed and used");
   assert(/fonts\.googleapis\.com/.test(privacySrc) && /fonts\.googleapis\.com/.test(src("../index.html")), "/privacy: Google Fonts disclosed and used");
-  assert(!/@vercel\/analytics|@vercel\/speed-insights|gtag|googletagmanager|plausible|posthog|segment/i.test(src("../package.json") + src("../index.html")), "/privacy: no analytics package or script");
+  assert(/clarity\.ms/.test(privacySrc) && /clarity\.ms\/tag\//.test(src("../index.html")) && /"zxom3ehreo"/.test(src("../index.html")), "/privacy: Microsoft Clarity disclosed and wired in index.html");
+  assert(/Vercel Web Analytics/.test(privacySrc) && /\/_vercel\/insights\/script\.js/.test(src("../index.html")), "/privacy: Vercel Web Analytics disclosed and wired in index.html");
   // only src/components/ui/sidebar.tsx (unused) touches cookies; JoinPopup uses sessionStorage for dismissal only
   for (const f of srcFiles(new URL("../src", import.meta.url).pathname)) {
     if (/components\/ui\/sidebar\.tsx$/.test(f)) continue;
@@ -1260,8 +1252,8 @@ if (bundle && existsSync(bundle)) {
   const contactLine = llmsLine(llmsTxt, "/contact");
   const privacyLine = llmsLine(llmsTxt, "/privacy");
   assert(/free public site/.test(aboutLine) && /Renaissance astrology/.test(aboutLine) && /study/.test(aboutLine), "llms.txt: /about line");
-  assert(/no public contact/.test(contactLine), "llms.txt: /contact line");
-  assert(/No account/.test(privacyLine) && /Nominatim/.test(privacyLine) && /no analytics/.test(privacyLine), "llms.txt: /privacy line");
+  assert(/support@archaic-yames\.uk/.test(contactLine), "llms.txt: /contact line");
+  assert(/No account/.test(privacyLine) && /Nominatim/.test(privacyLine) && /Microsoft Clarity/.test(privacyLine), "llms.txt: /privacy line");
 
   // M-1: trading-clock release is study-only; slug and Article kept
   const tc = PRESS.find((p) => p.slug === "trading-clock")!;

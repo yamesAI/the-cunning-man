@@ -330,7 +330,7 @@ GUIDES["/pricing"] = {
     {
       heading: "Paid readings live elsewhere",
       paragraphs: [
-        "This site sells nothing, and no reading is charged for here. Personal readings and timed work — your own days mapped in full — are offered separately under the Archaic Yames name, through its shop at archaic-yames.whop.site. What is charged there is stated there, and nothing bought there is needed to use anything here: every tool on this site works in full without it.",
+        "This site sells nothing, and no reading is charged for here. Personal human-written readings and timed work — your own days mapped in full — are offered separately under the Archaic Yames name at archaic-yames.uk. What is charged there is stated there, and nothing bought there is needed to use anything here: every tool on this site works in full without it.",
       ],
     },
     {
@@ -1022,7 +1022,7 @@ function extraBodyHtml(path: string): string {
     return [
       `<p>For entertainment &amp; study. Not financial, medical, or legal advice.</p>`,
       `<h2>How to reach us</h2>`,
-      `<p>The Cunning Man has no public contact address or account yet. If one is added, it will be listed here. The site is run by ${esc(OPERATOR_NAME)}.</p>`,
+      `<p>Write to <a href="mailto:support@archaic-yames.uk">support@archaic-yames.uk</a> with questions about the site or personal readings. Personal human-written readings live at <a href="https://archaic-yames.uk/?utm_source=cunning&amp;utm_medium=contact&amp;utm_campaign=readings">archaic-yames.uk</a>. The site is run by ${esc(OPERATOR_NAME)}.</p>`,
     ].join("\n");
   }
 
@@ -1032,7 +1032,7 @@ function extraBodyHtml(path: string): string {
       `<h2>What stays in your browser</h2>`,
       `<p>Your chosen location is saved locally under cunning-man:location, and any saved natal chart stays in your browser under cunning-man:natal. Neither is sent to our servers. All charts, sigils, rune casts, and spell timings compute locally in your browser.</p>`,
       `<h2>What is sent to others</h2>`,
-      `<p>City search on the natal and Session Sky pages sends your query to OpenStreetMap Nominatim (nominatim.openstreetmap.org). Fonts load from Google Fonts, and the site is hosted on Vercel. No cookies are set by the site and no personal chart data is collected.</p>`,
+      `<p>City search on the natal and Session Sky pages sends your query to OpenStreetMap Nominatim (nominatim.openstreetmap.org). Fonts load from Google Fonts, and the site is hosted on Vercel with Vercel Web Analytics and Microsoft Clarity (clarity.ms) for anonymized interaction analytics. No personal birth chart data is collected.</p>`,
     ].join("\n");
   }
 

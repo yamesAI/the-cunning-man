@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import { CITIES } from "@/data/cities";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -167,7 +168,13 @@ export default function SpellPage({ kind }: { kind: keyof typeof ART }) {
         <b>Next:</b>{" "}
         <Link to="/launches" className="underline">Find your strongest hour to begin</Link> ·{" "}
         <Link to="/clock" className="underline">Watch today live on the Shield Clock</Link> ·{" "}
-        <a href="https://archaic-yames.whop.site" className="underline">Your own days, mapped — Archaic Yames</a>
+        <a
+          href={archaicYamesUrl("spells", "readings")}
+          onClick={() => trackOutbound("cta_spells_readings", archaicYamesUrl("spells", "readings"))}
+          className="underline"
+        >
+          Personal readings — Archaic Yames
+        </a>
       </nav>
     </div>
   );

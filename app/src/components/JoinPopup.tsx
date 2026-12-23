@@ -5,12 +5,14 @@
 // astro magic. Dismissal is remembered for the session only.
 
 import { useEffect, useState } from "react";
+import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 const JOIN_URL = "https://whop.com/checkout/plan_AMoSmEXF2j31A";
 const KEY = "cm-join-popup-seen";
 
 export default function JoinPopup() {
   const [open, setOpen] = useState(false);
+  const readingUrl = archaicYamesUrl("popup", "one_question");
 
   useEffect(() => {
     let seen = false;
@@ -77,11 +79,26 @@ export default function JoinPopup() {
         <a
           href={JOIN_URL}
           className="inline-block border-2 border-seal bg-seal text-card font-bold px-5 py-2.5 hover:bg-seal-deep"
-          onClick={close}
+          onClick={() => {
+            trackOutbound("cta_popup_free_circle", JOIN_URL);
+            close();
+          }}
         >
           Join the Free Circle — no fee →
         </a>
-        <p className="mt-4">
+        <p className="mt-3 text-[13px]">
+          <a
+            href={readingUrl}
+            className="underline font-bold hover:text-seal"
+            onClick={() => {
+              trackOutbound("cta_popup_readings", readingUrl);
+              close();
+            }}
+          >
+            Or ask one personal question ($19) at Archaic Yames →
+          </a>
+        </p>
+        <p className="mt-3">
           <button
             type="button"
             onClick={close}

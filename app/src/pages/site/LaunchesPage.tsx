@@ -10,6 +10,7 @@ import { CITIES } from "@/data/cities";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
 import { RouteGuide } from "@/components/RouteGuide";
+import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 function fmtDay(d: Date, tz: string): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -154,7 +155,13 @@ export default function LaunchesPage() {
         <Link to="/clock" className="underline">Watch today live on the Shield Clock</Link> ·{" "}
         <Link to="/spells/money" className="underline">Time a money move by Jupiter's hours</Link> ·{" "}
         <Link to="/press" className="underline">From the Press Room</Link> ·{" "}
-        <a href="https://archaic-yames.whop.site" className="underline">Your own days, mapped — Archaic Yames</a>
+        <a
+          href={archaicYamesUrl("launches", "readings")}
+          onClick={() => trackOutbound("cta_launches_readings", archaicYamesUrl("launches", "readings"))}
+          className="underline"
+        >
+          Personal readings — Archaic Yames
+        </a>
       </nav>
       <RouteGuide path="/launches" />
     </div>

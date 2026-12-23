@@ -58,9 +58,9 @@ Kept as a separate classical tradition, never blended with the Western tradition
 ## Site Information
 
 - [About](https://cunning.archaic-yames.uk/about): A free public site of Renaissance astrology, chaos magic and rune tools, run by CunningMan AstroTrading. For entertainment and study.
-- [Contact](https://cunning.archaic-yames.uk/contact): The site has no public contact channel yet; this page says so plainly.
-- [Privacy](https://cunning.archaic-yames.uk/privacy): What the site stores and sends. No account, no analytics or tracking cookies set by the site; natal and place details stay in the visitor's browser; city search goes to OpenStreetMap Nominatim.
-- [Pricing](https://cunning.archaic-yames.uk/pricing): Every instrument on this site is free — no account, no fee, no paywall.
+- [Contact](https://cunning.archaic-yames.uk/contact): Email support@archaic-yames.uk for questions about the tools or personal readings at archaic-yames.uk.
+- [Privacy](https://cunning.archaic-yames.uk/privacy): What the site stores and sends. No account; natal and place details stay in the visitor's browser; city search goes to OpenStreetMap Nominatim; uses Vercel Web Analytics and Microsoft Clarity for anonymized traffic insights.
+- [Pricing](https://cunning.archaic-yames.uk/pricing): Every instrument on this site is free — no account, no fee, no paywall. Paid personal readings live at archaic-yames.uk.
 
 ## Technical Notes & Full Corpus
 

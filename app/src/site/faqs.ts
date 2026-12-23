@@ -548,7 +548,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       q: "Where do paid personal readings live?",
-      a: "Personal timed readings are offered separately under Archaic Yames (archaic-yames.whop.site). Nothing purchased there is required to use any instrument on The Cunning Man.",
+      a: "Personal human-written readings and timed work are offered separately under Archaic Yames at archaic-yames.uk. Nothing purchased there is required to use any instrument on The Cunning Man.",
     },
   ],
 
@@ -559,7 +559,7 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
     },
     {
       q: "Which external services does the browser contact when loading pages?",
-      a: "Only OpenStreetMap Nominatim when you search a city name, Google Fonts for typography, and Vercel for hosting static files. The site sets no cookies and collects no personal chart data.",
+      a: "OpenStreetMap Nominatim when you search a city name, Google Fonts for typography, Vercel for hosting and Vercel Web Analytics, and Microsoft Clarity (clarity.ms) for anonymized interaction analytics. No personal birth chart data is ever collected.",
     },
   ],
 };

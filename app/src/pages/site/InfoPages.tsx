@@ -6,6 +6,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { OPERATOR_NAME } from "@/site/info";
+import { SUPPORT_EMAIL, archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 function Disclaimer() {
   return <p className="text-[12px] italic text-ink-soft max-w-3xl mb-4">For entertainment &amp; study. Not financial, medical, or legal advice.</p>;
@@ -84,12 +85,30 @@ export function AboutPage() {
 }
 
 export function ContactPage() {
+  const contactReadingsUrl = archaicYamesUrl("contact", "readings");
   return (
     <div>
       <h1 className="text-3xl font-bold mb-1 font-smallcaps">Contact</h1>
       <Disclaimer />
       <Block title="How to reach us">
-        <p>The Cunning Man has no public contact address or account yet. If one is added, it will be listed here.</p>
+        <p>
+          Write to{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline hover:text-seal">
+            {SUPPORT_EMAIL}
+          </a>{" "}
+          with questions about the site or personal readings.
+        </p>
+        <p>
+          Personal human-written readings live at{" "}
+          <a
+            href={contactReadingsUrl}
+            onClick={() => trackOutbound("cta_contact_readings", contactReadingsUrl)}
+            className="underline hover:text-seal"
+          >
+            archaic-yames.uk
+          </a>
+          .
+        </p>
         <p>The site is run by {OPERATOR_NAME}.</p>
       </Block>
       <InfoLinks here="/contact" />
@@ -130,21 +149,26 @@ export function PrivacyPage() {
           The fonts load from Google Fonts (fonts.googleapis.com and fonts.gstatic.com), so your browser contacts Google
           when a page loads.
         </p>
-        <p>The site is hosted on Vercel. As with any website, your browser's requests for pages and files reach the host's servers.</p>
+        <p>
+          The site is hosted on Vercel and uses Vercel Web Analytics and Microsoft Clarity (clarity.ms) to understand page
+          visits, clicks, and navigation so we can improve the tools. Clarity may set cookies and record anonymized
+          interaction metrics; your saved natal chart and location keys remain local in your browser.
+        </p>
       </Block>
       <Block title="What the site does not do">
         <p>
-          No analytics or tracking scripts, no advertising, no cookies set by the site, no forms that send data to the
-          site, and no embedded content from other sites. Links to other sites open only when you click them.
+          No user accounts, no advertising networks, no selling of personal data, and no server-side storage of your birth
+          chart. Links to other sites open only when you click them.
         </p>
       </Block>
-      <p className="text-[12px] italic text-ink-soft max-w-3xl">Checked against the site's code on 16 November 2026.</p>
+      <p className="text-[12px] italic text-ink-soft max-w-3xl">Checked against the site's code on 23 December 2026.</p>
       <InfoLinks here="/privacy" />
     </div>
   );
 }
 
 export function PricingPage() {
+  const pricingReadingsUrl = archaicYamesUrl("pricing", "readings");
   return (
     <div>
       <h1 className="text-3xl font-bold mb-1 font-smallcaps">Pricing</h1>
@@ -174,9 +198,15 @@ export function PricingPage() {
       </Block>
       <Block title="Paid readings">
         <p>
-          This site sells nothing. Personal readings and timed work — your own days mapped in full —
-          are offered separately under the Archaic Yames name, through its shop:{" "}
-          <a href="https://archaic-yames.whop.site" className="underline hover:text-seal">archaic-yames.whop.site</a>.
+          This site sells nothing. Personal human-written readings and timed work — your own days mapped in full —
+          are offered separately under the Archaic Yames name at{" "}
+          <a
+            href={pricingReadingsUrl}
+            onClick={() => trackOutbound("cta_pricing_readings", pricingReadingsUrl)}
+            className="underline hover:text-seal"
+          >
+            archaic-yames.uk
+          </a>.
           What is charged there is stated there. Nothing bought there is needed to use anything here.
         </p>
       </Block>

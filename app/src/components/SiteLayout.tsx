@@ -10,6 +10,7 @@ import { PageFaq } from "@/components/PageFaq";
 import JoinPopup from "@/components/JoinPopup";
 import { tzForLocation } from "@/astro/engine";
 import { wallParts, tzOffsetLabel, pad } from "@/astro/format";
+import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 const NAV = [
   { to: "/clock", label: "Astro Clock" },
@@ -89,6 +90,8 @@ function SkyPill() {
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const onClock = pathname === "/clock";
+  const navReadingsUrl = archaicYamesUrl("nav", "readings");
+  const footerReadingsUrl = archaicYamesUrl("footer", "readings");
   if (inIframe) return <>{children}</>;
   return (
     <div className="min-h-screen bg-parchment text-ink font-ui">
@@ -123,6 +126,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 {n.label}
               </NavLink>
             ))}
+            <a
+              href={navReadingsUrl}
+              onClick={() => trackOutbound("cta_nav_readings", navReadingsUrl)}
+              className="px-2 py-1 border border-seal text-seal font-display font-bold hover:bg-seal hover:text-card"
+            >
+              Personal Readings ↗
+            </a>
           </nav>
         </div>
       </header>
@@ -153,7 +163,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <span className="ml-auto flex flex-wrap gap-x-4">
-            <a href="https://archaic-yames.whop.site" className="inline-block py-1 underline hover:text-ink">Your own days, mapped — Archaic Yames</a>
+            <a
+              href={footerReadingsUrl}
+              onClick={() => trackOutbound("cta_footer_readings", footerReadingsUrl)}
+              className="inline-block py-1 underline hover:text-ink"
+            >
+              Personal readings — Archaic Yames
+            </a>
             <a href="https://www.instagram.com/archaicyames" className="inline-block py-1 underline hover:text-ink">Instagram</a>
             <span className="italic">Tropical · Geocentric · Regiomontanus</span>
           </span>

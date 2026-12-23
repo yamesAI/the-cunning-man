@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
 import { HOME_FAQ } from "@/site/structuredData";
+import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 const TOOLS = [
   {
@@ -66,6 +67,7 @@ const PRESS_TEASERS = [
 
 export default function SiteHome() {
   useMeta(STATIC_META["/"].title, STATIC_META["/"].description);
+  const homeReadingsUrl = archaicYamesUrl("home", "start_here");
   return (
     <div>
       {/* hero */}
@@ -98,8 +100,14 @@ export default function SiteHome() {
               <li><Link to="/spells/money" className="underline font-bold">The Money Working</Link> — the fit Jupiter hours for money moves.</li>
             </ol>
             <p className="text-[13px] mt-4">
-              Want your <i>own</i> days mapped, not just the general sky?{" "}
-              <a href="https://archaic-yames.whop.site" className="underline font-bold">Archaic Yames — your chart, your days, mapped →</a>
+              Want a personal human reading on your own chart?{" "}
+              <a
+                href={homeReadingsUrl}
+                onClick={() => trackOutbound("cta_home_readings", homeReadingsUrl)}
+                className="underline font-bold"
+              >
+                Archaic Yames — One Question ($19) &amp; personal readings →
+              </a>
             </p>
           </article>
           <article className="border-2 border-seal bg-card p-5">
