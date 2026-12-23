@@ -1,89 +1,71 @@
 # The Cunning Man
 
-A free public grimoire of Renaissance astrology, chaos magic, and the Elder Futhark runes.
-Everything is computed live in the browser; no accounts, no fees, no tracking of chart data.
-For entertainment and study — not financial, medical, or legal advice.
+> A free public grimoire of Renaissance astrology, Vedic remedies (Jyotish), chaos magic, and the Elder Futhark runes. Everything is computed live in the browser; no accounts, no fees, no tracking of chart data. For entertainment and study — not financial, medical, or legal advice.
 
 ## Instruments
 
-- /clock — Live shield-style astrological clock: Ascendant, Regiomontanus houses, essential
-  dignities (Egyptian terms), planetary hours, Moon phase and mansions, live aspectarian, and
-  active transits with exact times. Recomputed every second for a chosen or geolocated place. The /clock page also answers in plain text: what planetary hour is it right now (with how planetary hours work and are calculated), what does void of course Moon mean (with the Moon's live state), and what is traditional astrology (whole-sign houses, seven planets, traditional rulerships, sect, dignities).
-- /sky — Session Sky: the traditional sky across a time window you choose (up to 48 hours), for a
-  chosen or geolocated place, shown in any timezone: essential dignities of the seven planets at
-  the window start with any sign changes, every planetary hour and planetary day in the window,
-  and the Moon's sign, phase, mansion and aspects, with its changes and quarters inside the window.
-- /natal — Natal & transits: cast a natal figure (stored only in the visitor's browser) and watch
-  live transits aspect it, with applying/separating state, true exact-hit dates, and verbatim
-  testimony from Lilly (1647), Ptolemy, Bonatti and Ramesey.
-- /synastry — Synastry meter: two birth moments weighed into one sympathy score by the classical
-  doctrine of sympathy and antipathy.
-- /launches — Electional scanner: the strongest hours in the next seven days to begin a venture,
-  and the hours best avoided, scored by traditional rules (void of course, combustion, via
-  combusta, hard applications to Saturn or Mars).
-- /sigil — Chaos sigil engine: the Austin Osman Spare letter-reduction method, drawn as a
-  monogram of intent.
-- /runes — Elder Futhark rune cast: one lot for counsel or the three-Norn spread.
-- /spells/love and /spells/money — Traditional candle workings timed by planetary day and hour,
-  with the next fit hours computed live.
-- /press — Press room.
-- /library — Library: a study collection, not a lending library. Four historical astrology books
-  the site already cites (Lilly 1647, Ptolemy trans. Ashmand 1822, Ramesey 1653, Bonatti trans.
-  Coley 1676), listed by title, author and year with links to public-domain sources; no full text
-  is hosted. Facets: esoteric, exoteric, market-study.
-- /library/christian-astrology — Christian Astrology (Lilly, 1647): a study page in the library, linking to a public-domain source. No full text is hosted.
-- /library/tetrabiblos — Tetrabiblos (Ptolemy, trans. Ashmand, 1822): a study page in the library, linking to a public-domain source. No full text is hosted.
-- /library/astrologia-restaurata — Astrologia Restaurata (Ramesey, 1653): a study page in the library, linking to a public-domain source. No full text is hosted.
-- /library/liber-astronomiae — Liber Astronomiae (146 Considerations) (Bonatti, trans. Coley, 1676): a study page in the library, linking to a public-domain source. No full text is hosted.
-- /dignities — Dignities and Correspondences: a study reference, not a live chart and not advice.
-  The essential dignities of the seven traditional planets (house, exaltation, triplicity, terms,
-  faces, detriment, fall), and William Lilly's complete Book 1 signification lists for Saturn,
-  Jupiter, Mars, the Sun, Venus, Mercury and the Moon (Christian Astrology, 1647), transcribed from
-  the public-domain scan with page references. Sickness notes are historical study text only.
-- /dignities/saturn — Saturn: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/jupiter — Jupiter: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/mars — Mars: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/sun — Sun: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/venus — Venus: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/mercury — Mercury: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /dignities/moon — Moon: a study page from Lilly, Christian Astrology, 1647, Book 1.
-- /charts — Charts: study pages reading public figures' natal charts by Lilly's essential
-  dignities, birth data from Astro-Databank with Rodden rating; for study and entertainment.
-- /charts/charles-iii — King Charles III: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating A.
-- /charts/liza-minnelli — Liza Minnelli: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating AA.
-- /charts/billy-idol — Billy Idol: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating A.
-- /charts/queen-latifah — Queen Latifah: a study page reading the natal chart by Lilly's essential dignities, birth data from Astro-Databank, Rodden rating AA.
-- /articles — Articles: the editorial programme in four beats (astro celebrity at /charts,
-  businesses, magic and occult), for study and entertainment.
-- /about — About: a free public site of Renaissance astrology, chaos magic and rune tools,
-  run by CunningMan AstroTrading. For entertainment and study.
-- /contact — Contact: the site has no public contact channel yet; this page says so plainly.
-- /privacy — Privacy: what the site stores and sends. No account, no cookies set by the site;
-  anonymous page-view counts only, via Vercel Web Analytics. Natal and place details stay in the visitor's browser; city search goes to
-  OpenStreetMap Nominatim.
+- [Planetary Hours Calculator — Live Astrological Clock](https://cunning.archaic-yames.uk/clock): Live shield-style astrological clock with Ascendant, Regiomontanus houses, essential dignities (Egyptian terms), planetary hours, Moon phase and mansions, live aspectarian, and active transits with exact times. Recomputed every second for a chosen or geolocated place. Also answers what planetary hour it is right now, what void of course Moon means, and what traditional astrology is.
+- [Session Sky](https://cunning.archaic-yames.uk/sky): The traditional sky across a time window you choose (up to 48 hours), for a chosen or geolocated place, shown in any timezone: essential dignities of the seven planets, every planetary hour and planetary day, and the Moon's sign, phase, mansion and aspects.
+- [Natal Chart & Live Transits](https://cunning.archaic-yames.uk/natal): Cast a natal figure (stored only in the visitor's browser) and watch live transits aspect it, with applying/separating state, true exact-hit dates, and verbatim testimony from Lilly (1647), Ptolemy, Bonatti and Ramesey.
+- [Synastry Chart Calculator](https://cunning.archaic-yames.uk/synastry): Two birth moments weighed into one sympathy score by the classical doctrine of sympathy and antipathy.
+- [Electional Astrology Calculator — Launch Elections](https://cunning.archaic-yames.uk/launches): Seven-day electional scanner naming the strongest hours to begin and the hours best avoided under traditional rules (void of course Moon, combustion, via combusta, hard applications to Saturn or Mars).
+- [Chaos Sigil Generator](https://cunning.archaic-yames.uk/sigil): The Austin Osman Spare letter-reduction method, drawn as a monogram of intent.
+- [Elder Futhark Rune Casting Online](https://cunning.archaic-yames.uk/runes): Cast one lot for counsel or the three-Norn spread from the twenty-four Elder Futhark runes, with a full reference table.
+- [Love Spell Timing](https://cunning.archaic-yames.uk/spells/love): Traditional love working timed by the day and hour of Venus, with the next fit hours computed live.
+- [Money Spell Timing](https://cunning.archaic-yames.uk/spells/money): Traditional money working timed by the day and hour of Jupiter, with the next fit hours computed live.
 
-## Vedic remedies (Jyotish) — a separate tradition, never blended with the Western pages
-- /vedic — Vedic Astrology Remedies: the upaya system (mantra, dana/offerings, vrata/fasting, ratna/gemstone, rudraksha) for the nine grahas, with the master reference table. Sources: Brihat Parashara Hora Shastra, Phaladeepika, Jataka Parijata, Navagraha Stotra, Rudraksha Jabala Upanishad, Garuda Purana.
-- /vedic/saturn — Saturn (Shani) remedies: Shani mantra Om Sham Shanaishcharaya Namah, beej mantra, 23,000 japa, Saturday offerings (sesame, mustard oil, iron), Blue Sapphire (Neelam) caution, 7 Mukhi rudraksha, Sade Sati.
-- /vedic/rahu — Rahu remedies: Rahu mantra, beej, 18,000 japa, Saturday dana, Hessonite (Gomed), 8 Mukhi.
-- /vedic/sun — Sun (Surya) remedies: Surya mantra, beej, 7,000 japa, sunrise arghya, Aditya Hridayam, Ruby (Manik), 1/12 Mukhi.
-- /vedic/jupiter — Jupiter (Guru) remedies: Guru mantra Om Gurave Namah, beej, 19,000 japa, Thursday dana, Yellow Sapphire (Pukhraj), 5 Mukhi.
-- /vedic/ketu — Ketu remedies: Ketu mantra, beej, 17,000 japa, Ganesh worship, Cat's Eye (Lehsunia) caution, 9 Mukhi.
-- /vedic/venus — Venus (Shukra) remedies: Shukra mantra, beej, 16,000 japa, Friday dana, Diamond and uparatnas, 6 Mukhi.
-- /vedic/moon — Moon (Chandra) remedies: Chandra mantra Om Som Somaya Namah, beej, 11,000 japa, Monday dana, Pearl (Moti), 2 Mukhi.
-- /vedic/mars — Mars (Mangala) remedies: Mangal mantra, beej, 10,000 japa, Tuesday dana, Mangal Dosha and its cancellations, Red Coral (Moonga), 3 Mukhi.
-- /vedic/mercury — Mercury (Budha) remedies: Budha mantra, beej, 9,000 japa, Wednesday dana, Emerald (Panna), 4 Mukhi.
-- /vedic/houses — How to strengthen a house: strengthen its lord. The house-lord rule, a worked 2nd-house example, dusthana cautions, and the full table of house lords for all twelve Ascendants.
-- /vedic/navagraha — Navagraha mantra: all nine mantras in order with beej forms, daily chanting counts, Navagraha puja list.
-- /vedic/sade-sati — Sade Sati remedies: what it is, how long it lasts, why it is not always bad, and the Shani remedies.
+## Reference, Library & Studies
 
-## Technical notes for agents
+- [Press Room](https://cunning.archaic-yames.uk/press): Launch news, new instruments, and sky readings.
+- [Library](https://cunning.archaic-yames.uk/library): A study collection, not a lending library. Four historical astrology books the site cites (Lilly 1647, Ptolemy trans. Ashmand 1822, Ramesey 1653, Bonatti trans. Coley 1676), listed by title, author and year with links to public-domain sources; no full text is hosted. Facets: esoteric, exoteric, market-study.
+- [Christian Astrology (Lilly, 1647)](https://cunning.archaic-yames.uk/library/christian-astrology): Study page in the library linking to the public-domain source. No full text is hosted.
+- [Tetrabiblos (Ptolemy, trans. Ashmand, 1822)](https://cunning.archaic-yames.uk/library/tetrabiblos): Study page in the library linking to the public-domain source. No full text is hosted.
+- [Astrologia Restaurata (Ramesey, 1653)](https://cunning.archaic-yames.uk/library/astrologia-restaurata): Study page in the library linking to the public-domain source. No full text is hosted.
+- [Liber Astronomiae (146 Considerations) (Bonatti, trans. Coley, 1676)](https://cunning.archaic-yames.uk/library/liber-astronomiae): Study page in the library linking to the public-domain source. No full text is hosted.
+- [Dignities and Correspondences](https://cunning.archaic-yames.uk/dignities): Essential dignities table of the seven traditional planets (house, exaltation, triplicity, terms, faces, detriment, fall) and William Lilly's complete Book 1 signification lists (Christian Astrology, 1647), transcribed with page references. Historical study text only.
+- [Saturn Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/saturn): Saturn study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Jupiter Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/jupiter): Jupiter study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Mars Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/mars): Mars study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Sun Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/sun): Sun study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Venus Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/venus): Venus study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Mercury Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/mercury): Mercury study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Moon Significations (Lilly 1647)](https://cunning.archaic-yames.uk/dignities/moon): Moon study page from Lilly, Christian Astrology, 1647, Book 1.
+- [Charts of Public Figures](https://cunning.archaic-yames.uk/charts): Study pages reading public figures' natal charts by Lilly's essential dignities, birth data from Astro-Databank with Rodden rating; for study and entertainment.
+- [King Charles III Natal Chart Study](https://cunning.archaic-yames.uk/charts/charles-iii): Natal chart study page by Lilly's essential dignities, Astro-Databank, Rodden rating A.
+- [Liza Minnelli Natal Chart Study](https://cunning.archaic-yames.uk/charts/liza-minnelli): Natal chart study page by Lilly's essential dignities, Astro-Databank, Rodden rating AA.
+- [Billy Idol Natal Chart Study](https://cunning.archaic-yames.uk/charts/billy-idol): Natal chart study page by Lilly's essential dignities, Astro-Databank, Rodden rating A.
+- [Queen Latifah Natal Chart Study](https://cunning.archaic-yames.uk/charts/queen-latifah): Natal chart study page by Lilly's essential dignities, Astro-Databank, Rodden rating AA.
+- [Articles](https://cunning.archaic-yames.uk/articles): The editorial programme in four beats (astro celebrity at /charts, businesses, magic and occult), for study and entertainment.
 
-- All positions are real-time geocentric ecliptic longitudes (tropical zodiac), computed in the
-  browser with the circular-natal-horoscope-js ephemeris. House system: Regiomontanus.
-- Transits use the traditional orbs (conjunction 8, sextile 5, square 6, trine 7, opposition 8
-  degrees) and classical planets only (Sun through Saturn).
-- Quotes in the testimony corpus are verbatim from public-domain sources; each entry in the
-  site's data file cites its verification URL.
+## Vedic Remedies (Jyotish)
 
-Full text of every page on this site, in one file: https://cunning.archaic-yames.uk/llms-full.txt
+Kept as a separate classical tradition, never blended with the Western traditional pages.
+
+- [Vedic Astrology Remedies Hub](https://cunning.archaic-yames.uk/vedic): The upaya system (mantra, dana/offerings, vrata/fasting, ratna/gemstone, rudraksha) for the nine grahas, sourced from Brihat Parashara Hora Shastra, Phaladeepika, Jataka Parijata, Navagraha Stotra, Rudraksha Jabala Upanishad, and Garuda Purana.
+- [Saturn (Shani) Remedies](https://cunning.archaic-yames.uk/vedic/saturn): Shani mantra Om Sham Shanaishcharaya Namah, beej mantra, 23,000 japa, Saturday offerings (sesame, mustard oil, iron), Blue Sapphire (Neelam) caution, 7 Mukhi rudraksha, Sade Sati.
+- [Rahu Remedies](https://cunning.archaic-yames.uk/vedic/rahu): Rahu mantra, beej, 18,000 japa, Saturday dana, Hessonite (Gomed), 8 Mukhi.
+- [Sun (Surya) Remedies](https://cunning.archaic-yames.uk/vedic/sun): Surya mantra, beej, 7,000 japa, sunrise arghya, Aditya Hridayam, Ruby (Manik), 1/12 Mukhi.
+- [Jupiter (Guru) Remedies](https://cunning.archaic-yames.uk/vedic/jupiter): Guru mantra Om Gurave Namah, beej, 19,000 japa, Thursday dana, Yellow Sapphire (Pukhraj), 5 Mukhi.
+- [Ketu Remedies](https://cunning.archaic-yames.uk/vedic/ketu): Ketu mantra, beej, 17,000 japa, Ganesh worship, Cat's Eye (Lehsunia) caution, 9 Mukhi.
+- [Venus (Shukra) Remedies](https://cunning.archaic-yames.uk/vedic/venus): Shukra mantra, beej, 16,000 japa, Friday dana, Diamond and uparatnas, 6 Mukhi.
+- [Moon (Chandra) Remedies](https://cunning.archaic-yames.uk/vedic/moon): Chandra mantra Om Som Somaya Namah, beej, 11,000 japa, Monday dana, Pearl (Moti), 2 Mukhi.
+- [Mars (Mangala) Remedies](https://cunning.archaic-yames.uk/vedic/mars): Mangal mantra, beej, 10,000 japa, Tuesday dana, Mangal Dosha and its cancellations, Red Coral (Moonga), 3 Mukhi.
+- [Mercury (Budha) Remedies](https://cunning.archaic-yames.uk/vedic/mercury): Budha mantra, beej, 9,000 japa, Wednesday dana, Emerald (Panna), 4 Mukhi.
+- [How to Strengthen a House in Vedic Astrology](https://cunning.archaic-yames.uk/vedic/houses): The house-lord rule, a worked 2nd-house example, dusthana cautions, and the full table of house lords for all twelve Ascendants.
+- [Navagraha Mantra](https://cunning.archaic-yames.uk/vedic/navagraha): All nine graha mantras in order with beej forms, daily chanting counts, and the Navagraha puja list.
+- [Sade Sati Remedies](https://cunning.archaic-yames.uk/vedic/sade-sati): What Sade Sati is, how long it lasts, why it is not always bad, and the Shani mantra, dana, vrata and Hanuman remedies.
+
+## Site Information
+
+- [About](https://cunning.archaic-yames.uk/about): A free public site of Renaissance astrology, chaos magic and rune tools, run by CunningMan AstroTrading. For entertainment and study.
+- [Contact](https://cunning.archaic-yames.uk/contact): The site has no public contact channel yet; this page says so plainly.
+- [Privacy](https://cunning.archaic-yames.uk/privacy): What the site stores and sends. No account, no analytics or tracking cookies set by the site; natal and place details stay in the visitor's browser; city search goes to OpenStreetMap Nominatim.
+- [Pricing](https://cunning.archaic-yames.uk/pricing): Every instrument on this site is free — no account, no fee, no paywall.
+
+## Technical Notes & Full Corpus
+
+- [Full site text for AI agents (llms-full.txt)](https://cunning.archaic-yames.uk/llms-full.txt): Single-file plain-text export of the site.
+- [XML Sitemap](https://cunning.archaic-yames.uk/sitemap.xml): Canonical list of all indexable routes.
+- All Western positions are real-time geocentric ecliptic longitudes (tropical zodiac), computed in the browser with the `circular-natal-horoscope-js` ephemeris. Western Shield Clock house system: Regiomontanus. Vedic (Jyotish) house-lord reference uses whole-sign houses.
+- Transits use traditional orbs (conjunction 8°, sextile 5°, square 6°, trine 7°, opposition 8°) and classical planets only (Sun through Saturn).
+- Quotes in the testimony corpus are verbatim from public-domain sources; each entry cites its verification URL.

@@ -11,7 +11,7 @@ export const LIBRARY_TITLE = "The Cunning Man — Library";
 export const LIBRARY_SUBTITLE =
   "A study collection of the old sources behind these arts, not a lending library. Each item links out to a public-domain source; no full text is hosted here.";
 export const LIBRARY_DESCRIPTION =
-  "A study collection of the historical astrology books cited on The Cunning Man, listed by title, author and year, with public-domain source links.";
+  "A study collection of the historical astrology books cited on The Cunning Man, listed by title, author and year, linking to public-domain sources.";
 
 export function bookPath(id: string): string {
   return `${LIBRARY_PATH}/${id}`;
@@ -21,9 +21,9 @@ export function bookPageName(title: string): string {
   return `The Cunning Man — ${title}`;
 }
 
-export function bookPageDescription(b: Pick<LibraryBook, "title" | "author" | "translator" | "yearLabel">): string {
+export function bookPageDescription(b: Pick<LibraryBook, "title" | "author" | "translator" | "year">): string {
   const by = b.translator ? `${b.author}, trans. ${b.translator}` : b.author;
-  return `${b.title} by ${by}, ${b.yearLabel} — a study page in The Cunning Man library.`;
+  return `${b.title} by ${by} (${b.year}) — traditional astrology study page and public-domain source link in The Cunning Man library.`;
 }
 
 export type FacetCode = "esoteric" | "exoteric" | "market-study";

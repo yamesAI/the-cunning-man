@@ -136,22 +136,27 @@ export function ClockQuestions({
       <h2 className={H2}>What is traditional astrology?</h2>
       <p className={P}>
         Traditional astrology is the art as it was practised before the modern additions: the
-        seven planets — Saturn, Jupiter, Mars, Sun, Venus, Mercury and the Moon — read with
-        whole-sign houses, the traditional rulerships, sect (whether the chart is of the day or
-        the night), and the essential dignities, the table of domicile, exaltation, triplicity,
-        term and face by which a planet is judged strong or weak. It is the astrology of
-        Ptolemy, Bonatti and Lilly, and it is the only kind used on this site.
+        seven classical planets — Saturn, Jupiter, Mars, Sun, Venus, Mercury and the Moon — read
+        with traditional sign rulerships, sect (whether the chart is of the day or the night),
+        and the essential dignities (domicile, exaltation, triplicity, term and face) by which a
+        planet is judged strong or weak. It is the astrology of Ptolemy, Bonatti and William
+        Lilly, and it is the only kind used on this site.
       </p>
       <p className={P}>
-        <span className={Q}>Is traditional astrology whole sign?</span> Yes — the whole sign
-        that rises is the first house, and each following sign the next house; quadrant houses
-        came later. <span className={Q}>How many planets in traditional astrology?</span> Seven —
-        the five visible wanderers plus the Sun and Moon, the lights.{" "}
+        <span className={Q}>Which house system does traditional astrology use?</span> Hellenistic
+        astrology (and our separate Jyotish/Vedic section) uses whole-sign houses, where the
+        entire rising sign forms the first house. Renaissance horary and electional masters like
+        William Lilly (1647) used <strong>Regiomontanus</strong> quadrant houses — which is the
+        house system computed on this Shield Clock.{" "}
+        <span className={Q}>How many planets in traditional astrology?</span> Seven — the five
+        visible wanderers plus the Sun and Moon, the lights.{" "}
         <span className={Q}>Is Chiron in traditional astrology?</span> No — Chiron was discovered
-        in 1977 and belongs to modern practice. <span className={Q}>Is Placidus traditional
-        astrology?</span> No — Placidus is a quadrant house system of a later age; whole sign is
-        the old way, and the rulerships follow it: Mars rules Scorpio, Saturn rules Aquarius,
-        Jupiter rules Pisces, as the old books give them.
+        in 1977 and belongs to modern practice.{" "}
+        <span className={Q}>Is Placidus traditional astrology?</span> Placidus became popular in
+        the late seventeenth century and dominates modern astrology, whereas earlier Renaissance
+        masters favoured Regiomontanus and Hellenistic masters used whole sign. Across every
+        tool here, sign rulerships remain strictly traditional: Mars rules Scorpio, Saturn rules
+        Aquarius, and Jupiter rules Pisces.
       </p>
 
       <p className={P}>

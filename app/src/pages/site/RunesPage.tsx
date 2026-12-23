@@ -4,6 +4,7 @@ import { useState } from "react";
 import { RUNES, drawRunes } from "@/site/runes";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { RouteGuide } from "@/components/RouteGuide";
 
 const POSITIONS = ["What has been", "What is", "What may come"];
 
@@ -14,7 +15,7 @@ export default function RunesPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-1 font-smallcaps">ᚱ The Rune Cast</h1>
+      <h1 className="text-3xl font-bold mb-1 font-smallcaps">ᚱ Rune Casting Online — Elder Futhark Cast</h1>
       <p className="text-[14px] text-ink-soft max-w-3xl mb-4">
         Hold your question in mind and draw the lots. One rune for a swift answer; three for the
         way of the Norns — what has been, what is, and what may come.
@@ -74,6 +75,7 @@ export default function RunesPage() {
         The cast is drawn without replacement from the full twenty-four of the Elder Futhark.
         For timing a working by the answer, see the <a href="/launches" className="underline">launch elections</a>.
       </p>
+      <RouteGuide path="/runes" />
     </div>
   );
 }

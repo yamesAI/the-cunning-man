@@ -5,6 +5,7 @@ import { computeSynastry, pointLabel } from "@/astro/synastry";
 import { ASPECT_GLYPH } from "@/astro/constants";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { RouteGuide } from "@/components/RouteGuide";
 
 function Meter({ score }: { score: number }) {
   // semicircular gauge, needle at score 0..100
@@ -81,7 +82,7 @@ export default function SynastryPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-1 font-smallcaps">☌ The Synastry Meter</h1>
+      <h1 className="text-3xl font-bold mb-1 font-smallcaps">☌ Synastry Chart Calculator — The Synastry Meter</h1>
       <p className="text-[14px] text-ink-soft max-w-3xl mb-4">
         Give the birth moments of two souls. The meter weighs the lights, the lovers' planets and the
         Ascendant of one against the other, by the doctrine of sympathy and antipathy.
@@ -143,6 +144,7 @@ export default function SynastryPage() {
           </div>
         </div>
       )}
+      <RouteGuide path="/synastry" />
     </div>
   );
 }

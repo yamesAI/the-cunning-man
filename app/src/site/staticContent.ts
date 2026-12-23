@@ -10,17 +10,39 @@
 
 import { PRESS } from "./press";
 import { pageMeta } from "./pageMeta";
-import { GRAHAS, HOUSES, HUB_FAQ, grahaPath } from "./vedic";
+import { GRAHAS, HOUSES, HUB_FAQ, SIGNS, grahaPath, houseLord } from "./vedic";
+import { RUNES } from "./runes";
+import { HOME_FAQ } from "./structuredData";
+import { pageFaq } from "./faqs";
+import {
+  DIGNITIES_SUBTITLE, DISCLAIMER, LILLY_LABEL, PLANET_CATALOGS,
+  planetFromPath, planetPath, signDignities,
+} from "./dignities";
+import { LIBRARY_BOOKS, LIBRARY_SUBTITLE, LIBRARY_TERMS, bookFromPath, bookPath } from "./library";
+import {
+  CHARTS_SUBTITLE, CHART_FIGURES, SCORE_NOTE, SITE_INTRO,
+  figureChart, figureFromPath, figurePath, figureReads,
+} from "./charts";
+import { ARTICLES_SUBTITLE } from "./articles";
+import { OPERATOR_NAME } from "./info";
+import { PLANET_LABEL, SIGN_LABEL } from "../astro/constants";
 
 export interface StaticLink {
   to: string;
   label: string;
 }
 
+export interface GuideTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface GuideSection {
   heading?: string;
   paragraphs?: string[];
   list?: string[];
+  table?: GuideTable;
 }
 
 export interface Guide {
@@ -172,6 +194,25 @@ export const GUIDES: Record<string, Guide> = {
         ],
       },
       {
+        heading: "Planetary days and Chaldean hour order at a glance",
+        paragraphs: [
+          "Every day starts at local sunrise with its day ruler, then steps through the Chaldean order — Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon — across 12 daytime hours and 12 nighttime hours.",
+        ],
+        table: {
+          caption: "The seven planetary days, Chaldean sequence, and traditional matters",
+          headers: ["Day", "Day ruler (1st hour)", "First 7 daytime hours (Chaldean order)", "Traditional matters"],
+          rows: [
+            ["Sunday", "Sun", "Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars", "Authority, leadership, favour, honours, clarity"],
+            ["Monday", "Moon", "Moon, Saturn, Jupiter, Mars, Sun, Venus, Mercury", "Travel, domestic affairs, change, common business"],
+            ["Tuesday", "Mars", "Mars, Sun, Venus, Mercury, Moon, Saturn, Jupiter", "Courage, cutting, ironwork, contest, decisive action"],
+            ["Wednesday", "Mercury", "Mercury, Moon, Saturn, Jupiter, Mars, Sun, Venus", "Study, writing, trade, messages, accounts"],
+            ["Thursday", "Jupiter", "Jupiter, Mars, Sun, Venus, Mercury, Moon, Saturn", "Money, law, petitions, patronage, expansion"],
+            ["Friday", "Venus", "Venus, Mercury, Moon, Saturn, Jupiter, Mars, Sun", "Love, friendship, art, music, pleasure, harmony"],
+            ["Saturday", "Saturn", "Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon", "Building, boundaries, endings, study of the old, patience"],
+          ],
+        },
+      },
+      {
         heading: "What planetary hour is it right now?",
         paragraphs: [
           "The clock above names it, in words and glyphs, for your own horizon: the current hour's ruler, which hour of the day or night it is, and when the next hour begins. Right now, wherever you are reading this, one of the seven planets rules the hour — and the hour ruler colours the hour: start the work that fits the ruler, and let the rest wait for its own hour. Venus's hour befriends love, art and pleasure; Jupiter's, money, law and favour; Mercury's, study, writing, trade and messages; the Moon's, travel and all common business; Mars's serves cutting, iron and contest; Saturn's, digging, building, endings and dealings with the old.",
@@ -188,8 +229,8 @@ export const GUIDES: Record<string, Guide> = {
       {
         heading: "What is traditional astrology?",
         paragraphs: [
-          "Traditional astrology is the art as the old books hand it down — Ptolemy, Bonatti, Lilly and their line — before the modern additions. It works with seven planets: Saturn, Jupiter, Mars, the Sun, Venus, Mercury and the Moon. It counts houses by whole signs, judges every planet by the essential dignities — domicile, exaltation, triplicity, term and face, against detriment and fall — weighs sect, day chart against night chart, and gives each sign its traditional ruler: Mars over Aries and Scorpio, Venus over Taurus and Libra, Mercury over Gemini and Virgo, the Moon over Cancer, the Sun over Leo, Saturn over Capricorn and Aquarius, Jupiter over Sagittarius and Pisces. No modern rulers, and no outer planets as rulers: that restraint is not a lack, it is the method — every testimony in the chart can be traced to a named authority.",
-          "The questions asked most, answered in place. Is traditional astrology whole sign? Yes — the whole rising sign is the first house and each sign after it the next house, the oldest house method there is. How many planets in traditional astrology? Seven, the two lights among them. Is Chiron in traditional astrology? No — Chiron was discovered in 1977, three centuries after Lilly; it belongs to modern practice. Is Placidus traditional astrology? No — Placidus is a quadrant house system of a later age; whole sign is the old way. Everything on this site — the clock, the elections, the dignities — is done by these rules and no others.",
+          "Traditional astrology is the art as the old books hand it down — Ptolemy, Bonatti, Lilly and their line — before the modern additions. It works with seven classical planets: Saturn, Jupiter, Mars, the Sun, Venus, Mercury and the Moon. It judges every planet by the essential dignities — domicile, exaltation, triplicity, term and face, against detriment and fall — weighs sect (day chart against night chart), and gives each sign its traditional ruler: Mars over Aries and Scorpio, Venus over Taurus and Libra, Mercury over Gemini and Virgo, the Moon over Cancer, the Sun over Leo, Saturn over Capricorn and Aquarius, Jupiter over Sagittarius and Pisces.",
+          "Which house system does traditional astrology use? Hellenistic astrology (and our separate Jyotish/Vedic section) uses whole-sign houses, where the entire rising sign is the first house. Renaissance horary and electional masters like William Lilly (1647) used Regiomontanus quadrant houses — which is the house system computed on this Shield Clock. How many planets in traditional astrology? Seven, the two lights among them. Is Chiron in traditional astrology? No — Chiron was discovered in 1977, three centuries after Lilly. Is Placidus traditional astrology? Placidus gained favour later and dominates modern charts, whereas Renaissance masters favoured Regiomontanus and Hellenistic masters used whole sign.",
         ],
       },
     ],
@@ -209,6 +250,22 @@ export const GUIDES: Record<string, Guide> = {
       "Long before compatibility scores, astrologers compared two nativities by the doctrine of sympathy: do the two charts behold one another kindly, planet to planet, or do they stand in aversion and friction? The Synastry Meter above casts both charts and weighs the testimony the old way — Sun, Moon, Venus, Mars, the Ascendants and their rulers, with Saturn and Jupiter given their full weight — and shows every testimony before it settles on a score. This guide explains what it is weighing, so the number at the end means something.",
     ],
     sections: [
+      {
+        heading: "Traditional synastry hierarchy at a glance",
+        paragraphs: [
+          "Rather than dumping an unweighted list of aspects, traditional synastry reads cross-chart contacts in clear order of importance.",
+        ],
+        table: {
+          caption: "Order of testimony in traditional synastry comparison",
+          headers: ["Priority", "Cross-chart contacts", "What it weighs"],
+          rows: [
+            ["1. The Lights", "Sun–Moon, Moon–Moon, Sun–Sun", "Core recognition, daily rhythm, shared instincts"],
+            ["2. Ascendants & Rulers", "Ascendant sign beholding, Ascendant ruler contacts, reception", "First-impression rapport, hospitality, mutual welcome"],
+            ["3. Personal Planets", "Venus–Mars, Venus–Venus, Mars–Mars, Mercury contacts", "Desire, affection, temperament, conversation"],
+            ["4. Social & Binding", "Jupiter and Saturn to lights, Venus, or Ascendant", "Generosity and forgiveness (Jupiter); commitment and durability (Saturn)"],
+          ],
+        },
+      },
       {
         heading: "First, cast both charts honestly",
         paragraphs: [
@@ -267,7 +324,7 @@ GUIDES["/pricing"] = {
     {
       heading: "Why the site is free",
       paragraphs: [
-        "The Cunning Man is a free public grimoire of Renaissance astrology, chaos magic and the Elder Futhark runes, published openly by CunningMan AstroTrading in the manner of the almanacs that once hung by every cottage door. What the site knows, it shows; the showing is the whole of the business here. The site's own pages say it on every instrument: no coin asked, no account, no gate.",
+        `The Cunning Man is a free public grimoire of Renaissance astrology, chaos magic and the Elder Futhark runes, published openly by ${OPERATOR_NAME} in the manner of the almanacs that once hung by every cottage door. What the site knows, it shows; the showing is the whole of the business here. The site's own pages say it on every instrument: no coin asked, no account, no gate.`,
       ],
     },
     {
@@ -328,6 +385,22 @@ GUIDES["/sigil"] = {
       ],
     },
     {
+      heading: "Austin Spare letter reduction at a glance",
+      paragraphs: [
+        "The classic letter method turns any plain present-tense statement of will into a unique set of consonants in three steps.",
+      ],
+      table: {
+        caption: "Worked example of Austin Osman Spare's sigil letter reduction",
+        headers: ["Stage", "Action", "Example result"],
+        rows: [
+          ["1. Statement of intent", "Write one present-tense, positive desire", "IT IS MY WILL TO BE CALM"],
+          ["2. Strike vowels", "Remove A, E, I, O, U and spaces", "T S M Y W L L T B C L M"],
+          ["3. Deduplicate", "Keep each surviving letter once", "T S M Y W L B C"],
+          ["4. Bind & charge", "Join the 8 letters into one abstract glyph, charge in gnosis, then forget", "One non-readable monogram"],
+        ],
+      },
+    },
+    {
       heading: "Timing and companions",
       paragraphs: [
         "Chaos magic is pragmatic about timing: if a planetary hour befriends your purpose, use it. Work for love in the hour of Venus, for money and favour in the hour of Jupiter, for messages and study in the hour of Mercury — the live clock names the current hour and the site's spell-timing pages compute the next fit hours of Venus and Jupiter for your place, with a full candle, rune and sigil working for each. A drawn rune can stand beside the sigil as a second witness — Fehu for wealth, Gebo for a fair exchange, Ansuz for a message that must land. None of this replaces the mundane half of any working: the sigil for steady work still expects you to send the applications. The craft, old and new alike, is offered here for study and entertainment — but those who practise it have always insisted it works best on people who also do.",
@@ -346,35 +419,21 @@ GUIDES["/sigil"] = {
 GUIDES["/runes"] = {
   heading: "Elder Futhark Rune Meanings for a Cast",
   intro: [
-    "The Elder Futhark is the oldest rune row: twenty-four staves, in three families of eight, carved on sticks, weapons, stones and jewellery across the Germanic world. Cunning folk read them as lots — a handful drawn from a bag and cast on cloth, each stave drawn once, none repeated, which is exactly how the cast above draws. This guide gives each stave's core meaning, then explains the two casts the site offers: the single lot for a swift answer, and the three-Norn spread of what has been, what is, and what may come. Read the meaning in the position first; the stave says what, the place in the spread says when and how.",
+    "The Elder Futhark is the oldest rune row: twenty-four staves, in three families of eight, carved on sticks, weapons, stones and jewellery across the Germanic world. Cunning folk read them as lots — a handful drawn from a bag and cast on cloth, each stave drawn once, none repeated, which is exactly how the cast above draws. This guide gives all twenty-four staves in a reference table, then explains the two casts the site offers: the single lot for a swift answer, and the three-Norn spread of what has been, what is, and what may come.",
   ],
   sections: [
     {
-      heading: "The twenty-four staves",
-      list: [
-        "Fehu — cattle, movable wealth. Money in motion, income, what you can earn and spend; a warning to keep it moving wisely.",
-        "Uruz — the wild ox. Raw strength, health, endurance; a force that can be shaped but not tamed by asking nicely.",
-        "Thurisaz — the thorn, the giant. Defence and sharp reaction; a prickly situation, a boundary that bites back.",
-        "Ansuz — the god's stave, Odin's breath. Messages, speech, wisdom, a sign or word that carries further than it looks.",
-        "Raidho — the wheel, the ride. Journeys, rhythm, right order; things moving in their proper turn and season.",
-        "Kenaz — the torch. Knowledge lit up, skill, insight; something hidden becomes visible, for better or worse.",
-        "Gebo — the gift. Exchange, partnership, generosity; a gift given creates a bond, and bonds ask balance.",
-        "Hagalaz — hail. Disruption from the sky, forces no one scheduled; damage that also waters the field it flattens.",
-        "Nauthiz — need, the need-fire. Constraint, friction, want; the lesson learned the hard way, and the spark struck by rubbing.",
-        "Isa — ice. Stillness, delay, a freeze; nothing moves, so nothing is lost either — wait, and do not force the thaw.",
-        "Jera — the year, the harvest. Cycles completed and paid for; what was sown in season comes back in season.",
-        "Eihwaz — the yew tree. Death and life in one wood, flexibility under pressure; bend, endure, aim between worlds.",
-        "Perthro — the dice cup. Chance, games, the unknown in play; a gamble is on the table whether you roll or not.",
-        "Algiz — the elk, the raised hands. Protection, higher watchfulness; a warning heard in time, a boundary held from above.",
-        "Sowilo — the sun. Victory, clarity, wholeness; the light that shows the road and burns off the fog on it.",
-        "Tiwaz — Tyr's stave. Justice, honour, sacrifice for a fair cause; winning by standing straight and paying the price.",
-        "Berkana — the birch. New growth, beginnings, family and fertility; a fresh shoot after a hard winter.",
-        "Ehwaz — the horse. Trust, partnership, movement together; progress made by two who pull in the same direction.",
-        "Mannaz — mankind. The self among others, community, mutual aid; the answer involves people, not just you.",
-        "Laguz — water, the lake. Flow, dreams, the unconscious; go around the obstacle like water, and mind the depths.",
-        "Ingwaz — Ing, the seed. Gestation, potential stored in the dark; not yet — the thing is forming, keep it warm.",
-        "Dagaz — daybreak. Awakening, breakthrough, a clear new day; the dark was a phase, not the verdict.",
-        "Othala — inheritance, the ancestral estate. What is handed down, home and patrimony; keep what the family built.",
+      heading: "All twenty-four Elder Futhark runes and their meanings",
+      table: {
+        caption: "Complete 24-rune Elder Futhark reference table",
+        headers: ["Rune", "Name", "Sound", "Core meaning", "In love", "In money"],
+        rows: RUNES.map((r) => [r.glyph, r.name, r.phonetic, r.meaning, r.love, r.money]),
+      },
+    },
+    {
+      heading: "Historical Elder Futhark vs. modern rune casting (and reversed runes)",
+      paragraphs: [
+        "Historically, the Elder Futhark (c. 2nd–8th centuries CE) was a phonetic writing alphabet for Proto-Norse and early Germanic languages; each stave carried an acrophonic name preserved in later medieval Rune Poems. Modern rune casting draws on Tacitus's Germania (lot-casting with marked twigs) and those Rune Poem meanings. This tool draws upright staves without replacement rather than inverted (merkstave) reversals, reading tension from the stave's own nature and its position in the spread.",
       ],
     },
     {
@@ -411,6 +470,22 @@ GUIDES["/launches"] = {
     "Electional astrology is the art of choosing the moment to begin: you cannot pick the sky, but you can pick which sky your venture is born under, and the chart of that first moment — the launch, the signing, the opening, the sending — is read like a nativity for the venture itself. The scanner above works the next seven days for the strongest beginnings by the classical rules. This guide states those rules plainly, in the order the old authors — Bonatti and Lilly among them — applied them, so you can see why one hour is marked golden and the next is marked leave-it-alone.",
   ],
   sections: [
+    {
+      heading: "Electional rules by purpose (launches, weddings, travel & study)",
+      paragraphs: [
+        "In traditional texts, the house and planetary significator shift with the kind of beginning being studied. This scanner models general auspicious windows for study and entertainment — never medical, surgical, or financial advice.",
+      ],
+      table: {
+        caption: "Classical electional significators by topic (Bonatti & Lilly)",
+        headers: ["Topic", "Primary houses", "Key significators", "What to avoid"],
+        rows: [
+          ["Launching a project or public opening", "1st & 10th", "Ascendant ruler, Moon, Sun/Jupiter", "Void Moon, combust ruler, malefics on angles"],
+          ["Signing contracts & partnerships", "1st & 7th", "Mercury, 7th ruler, Moon", "Mercury retrograde or combust, 7th ruler debilitated"],
+          ["Weddings & unions", "1st, 7th & 5th", "Venus, Moon, 1st & 7th rulers", "Venus retrograde/combust, Moon applying hard to Saturn or Mars"],
+          ["Journeys & travel", "1st, 3rd & 9th", "Moon, Mercury, 3rd/9th ruler", "Afflicted 9th ruler, malefics in 1st or 9th"],
+        ],
+      },
+    },
     {
       heading: "The Moon first, always",
       paragraphs: [
@@ -465,7 +540,18 @@ GUIDES["/vedic"] = {
   sections: [
     {
       heading: "The nine grahas and their remedies at a glance",
-      list: GRAHAS.map((g) => `${g.name} (${g.sanskrit}) — ${g.weekday}: mantra ${g.mantra}; offerings ${g.offerings.slice(0, 3).join(", ")}; gemstone ${g.gemstone}; rudraksha ${g.rudraksha}.`),
+      table: {
+        caption: "Navagraha upaya master table (Brihat Parashara Hora Shastra tradition)",
+        headers: ["Graha", "Weekday", "Vedic mantra", "Traditional japa", "Key dana (offerings)", "Gemstone & Rudraksha"],
+        rows: GRAHAS.map((g) => [
+          `${g.name} (${g.sanskrit})`,
+          g.weekday,
+          g.mantra,
+          g.japa,
+          g.offerings.slice(0, 3).join(", "),
+          `${g.gemstone}; ${g.rudraksha}`,
+        ]),
+      },
     },
     ...HUB_FAQ.map((f) => ({ heading: f.q, paragraphs: [f.a] })),
   ],
@@ -512,6 +598,8 @@ for (const g of GRAHAS) {
   };
 }
 
+const GRAHA_NAME_BY_KEY = Object.fromEntries(GRAHAS.map((g) => [g.key, g.name]));
+
 GUIDES["/vedic/houses"] = {
   heading: "How to Strengthen a House: Strengthen Its Lord",
   intro: [
@@ -519,6 +607,17 @@ GUIDES["/vedic/houses"] = {
     "Worked example — the 2nd house, of money, savings, speech and family. Leo Ascendant: the 2nd house is Virgo, whose lord is Mercury, so you strengthen Mercury — the Budha mantra on Wednesdays, moong and book dana, study. Aries Ascendant: the 2nd is Taurus, lord Venus — the Shukra remedies. Same house, different lord, different remedy.",
   ],
   sections: [
+    {
+      heading: "House lords for all twelve Ascendants (whole-sign Parashari table)",
+      table: {
+        caption: "Lord of each house (1–12) by Ascendant sign (whole-sign Jyotish)",
+        headers: ["Ascendant", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"],
+        rows: SIGNS.map((s, ascIdx) => [
+          s.name,
+          ...Array.from({ length: 12 }, (_, h) => GRAHA_NAME_BY_KEY[houseLord(ascIdx, h + 1)] ?? houseLord(ascIdx, h + 1)),
+        ]),
+      },
+    },
     { heading: "Every house and its matters", list: HOUSES.map((h) => `House ${h.n} — ${h.matters}. ${h.example}`) },
     {
       heading: "The cautions",
@@ -543,7 +642,14 @@ GUIDES["/vedic/navagraha"] = {
     "The nine grahas prayed to in order, Sun first and Ketu last. The set can be chanted every day: 9 or 11 times through, or one mala (108) of the whole cycle, in the morning, facing east.",
   ],
   sections: [
-    { heading: "The nine mantras", list: GRAHAS.map((g) => `${g.name} (${g.sanskrit}): ${g.mantra} — beej: ${g.beej}`) },
+    {
+      heading: "All nine Navagraha mantras in order",
+      table: {
+        caption: "Navagraha Vedic & Beej mantras with traditional BPHS japa counts",
+        headers: ["Graha", "Sanskrit", "Vedic mantra", "Beej mantra", "Weekday", "BPHS japa"],
+        rows: GRAHAS.map((g) => [g.name, g.sanskrit, g.mantra, g.beej, g.weekday, g.japa]),
+      },
+    },
     {
       heading: "Navagraha puja",
       paragraphs: [
@@ -582,8 +688,6 @@ GUIDES["/vedic/sade-sati"] = {
 };
 
 // Extra in-content links for routes with no guide body (SEO push, Dec 17 2026):
-// the four pages Google has not crawled yet — /clock, /runes, /natal,
-// /spells/love — get keyword-anchored links from indexed pages.
 const EXTRA_RELATED: Record<string, StaticLink[]> = {
   "/": [
     { to: "/clock", label: "Planetary hours calculator — the live astrological clock" },
@@ -613,13 +717,16 @@ const EXTRA_RELATED: Record<string, StaticLink[]> = {
 };
 
 const STATIC_STYLE = `<style>
-.cm-static{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 2rem;font-family:Georgia,'Times New Roman',serif;line-height:1.65;color:#1c1917}
+.cm-static{max-width:52rem;margin:0 auto;padding:1.25rem 1rem 2rem;font-family:Georgia,'Times New Roman',serif;line-height:1.65;color:#1c1917}
 .cm-static nav ul,.cm-static footer ul{list-style:none;padding:0;margin:.25rem 0 1rem;display:flex;flex-wrap:wrap;gap:.35rem .9rem}
 .cm-static a{color:#7c2d12;text-underline-offset:2px}
 .cm-static h1{font-size:1.7rem;line-height:1.25;margin:.5rem 0}
 .cm-static h2{font-size:1.25rem;margin:1.6rem 0 .4rem}
 .cm-static h3{font-size:1.05rem;margin:1.2rem 0 .3rem}
 .cm-static .cm-lede{font-size:1.08rem}
+.cm-static table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+.cm-static th,.cm-static td{border-bottom:1px solid #d6d3d1;padding:.4rem .5rem;text-align:left;vertical-align:top}
+.cm-static th{border-bottom:2px solid #78716c;font-weight:700}
 .cm-static footer{border-top:1px solid #d6d3d1;margin-top:2.5rem;padding-top:1rem}
 .cm-static footer h2{font-size:1rem;margin:1rem 0 .2rem}
 </style>`;
@@ -637,6 +744,13 @@ function relatedBlock(links: StaticLink[]): string {
     .join("")}</ul>`;
 }
 
+function tableHtml(t: GuideTable): string {
+  const cap = t.caption ? `<caption>${esc(t.caption)}</caption>` : "";
+  const head = `<thead><tr>${t.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead>`;
+  const body = `<tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  return `<table>${cap}${head}${body}</table>`;
+}
+
 function guideHtml(guide: Guide): string {
   const parts: string[] = [`<h2>${esc(guide.heading)}</h2>`];
   for (const p of guide.intro) parts.push(`<p>${esc(p)}</p>`);
@@ -644,6 +758,7 @@ function guideHtml(guide: Guide): string {
     if (s.heading) parts.push(`<h3>${esc(s.heading)}</h3>`);
     for (const p of s.paragraphs ?? []) parts.push(`<p>${esc(p)}</p>`);
     if (s.list) parts.push(`<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>`);
+    if (s.table) parts.push(tableHtml(s.table));
   }
   parts.push(relatedBlock(guide.related));
   return parts.join("\n");
@@ -665,8 +780,6 @@ function pressHtml(path: string): string {
     `<p>${esc(item.dateline)}, ${esc(item.date)} — ${esc(item.excerpt)}</p>`,
     ...item.body.map((p) => `<p>${esc(p)}</p>`),
   ];
-  // Cross-links to the tool this release features (press.ts links), plus a
-  // standing link back to the tool shelf when a release carries none.
   const links = item.links ?? [];
   parts.push(
     relatedBlock(
@@ -682,6 +795,257 @@ function pressHtml(path: string): string {
   return parts.join("\n");
 }
 
+/** Rich static HTML for routes without a GUIDES entry, derived directly from the site's data modules. */
+function extraBodyHtml(path: string): string {
+  if (path === "/") {
+    const faqItems = HOME_FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n");
+    return [
+      `<p>In every village there was one who kept the old arts — reading the stars, casting the runes, and knowing the hour to act. The Cunning Man makes those arts free for all: Renaissance astrology, Vedic remedies (Jyotish), chaos magic, and the Elder Futhark, computed live in your browser. No coin asked. No account. No gate.</p>`,
+      `<h2>The Free Arts</h2>`,
+      `<ul>`,
+      `<li><a href="/clock">Shield Astrological Clock &amp; Planetary Hours Calculator</a> — Ascendant, Regiomontanus houses, essential dignities, planetary hours and Moon phase, recomputed every second for your horizon.</li>`,
+      `<li><a href="/sky">Session Sky</a> — Inspect the traditional sky across any time window up to 48 hours: essential dignities, planetary hours, and Moon ingresses.</li>`,
+      `<li><a href="/natal">Natal Chart &amp; Live Transits</a> — Cast your natal chart once (stored only in your browser) and watch live transits aspect it with verbatim testimony from Lilly, Ptolemy, Bonatti and Ramesey.</li>`,
+      `<li><a href="/synastry">Synastry Chart Calculator</a> — Weigh two birth moments by the classical doctrine of sympathy and antipathy.</li>`,
+      `<li><a href="/launches">Electional Astrology Calculator (Launch Elections)</a> — Scan the next seven days for the strongest hours to begin and the hours best avoided.</li>`,
+      `<li><a href="/sigil">Chaos Sigil Engine</a> — Turn an intention into a chaos magic sigil using Austin Osman Spare's letter-reduction method.</li>`,
+      `<li><a href="/runes">Elder Futhark Rune Cast</a> — Cast one lot for counsel or the three-Norn spread from all twenty-four staves.</li>`,
+      `<li><a href="/vedic">Vedic Astrology Remedies (Jyotish)</a> — Classical upayas (mantras, dana, fasting, gemstones and rudraksha) for all nine grahas and twelve houses.</li>`,
+      `<li><a href="/spells/love">Love Spell Timing</a> &amp; <a href="/spells/money">Money Spell Timing</a> — Traditional planetary-hour workings for Venus and Jupiter.</li>`,
+      `</ul>`,
+      `<h2>The Four Traditions</h2>`,
+      `<p><strong>Renaissance Astrology:</strong> The art of William Lilly, Ficino, and the shield chart — tropical zodiac, Regiomontanus houses, essential dignities, planetary days and hours, and electional timing.</p>`,
+      `<p><strong>Vedic Remedies (Jyotish):</strong> Kept separate in its own classical tradition from Brihat Parashara Hora Shastra — mantra, dana, vrata, gemstones, and the house-lord rule.</p>`,
+      `<p><strong>Chaos Magic:</strong> Pragmatic sigil work by Austin Osman Spare's letter-reduction method, charged in gnosis and released.</p>`,
+      `<p><strong>The Runes:</strong> All twenty-four Elder Futhark staves cast without replacement for a single lot or the three-Norn spread.</p>`,
+      `<h2>Frequently Asked Questions</h2>`,
+      faqItems,
+    ].join("\n");
+  }
+
+  if (path === "/sky") {
+    return [
+      `<p>Session Sky maps the traditional sky across any time window you choose (up to 48 hours), for any city or coordinate pair, displayed in any timezone. Everything computes locally in your browser for study and entertainment.</p>`,
+      `<h2>What Session Sky computes across your window</h2>`,
+      `<ul>`,
+      `<li><strong>Essential dignities of the seven classical planets:</strong> Domicile, exaltation, triplicity, Egyptian term, face, detriment, fall, and peregrine status at window start, plus any sign ingresses during the window.</li>`,
+      `<li><strong>Every planetary day and planetary hour:</strong> Unequal sunrise-to-sunset daytime hours and sunset-to-sunrise nighttime hours in Chaldean order, with exact start and end times in your chosen timezone.</li>`,
+      `<li><strong>Moon phase, sign, lunar mansion &amp; aspects:</strong> Void-of-course stretches, applying Ptolemaic aspects, and exact quarter/ingress timestamps inside the window.</li>`,
+      `</ul>`,
+    ].join("\n");
+  }
+
+  if (path === "/natal") {
+    return [
+      `<p>Cast a traditional Renaissance natal chart (tropical zodiac, Regiomontanus houses, seven classical planets, Egyptian terms) and watch live transits aspect your birth placements in real time. Your birth data stays in your browser's local storage and is never sent to any server.</p>`,
+      `<h2>What the Natal &amp; Live Transits tool shows</h2>`,
+      `<ul>`,
+      `<li><strong>Full traditional natal placements:</strong> Sign, exact degree, house, sect (day or night chart), and William Lilly's essential dignity score for Sun, Moon, Mercury, Venus, Mars, Jupiter, and Saturn.</li>`,
+      `<li><strong>Live applying &amp; separating transits:</strong> Real-time orb tracking and exact-hit dates for all five Ptolemaic aspects (conjunction 8°, sextile 5°, square 6°, trine 7°, opposition 8°).</li>`,
+      `<li><strong>Primary-source testimony:</strong> Verbatim public-domain citations from William Lilly (Christian Astrology, 1647), Claudius Ptolemy (Tetrabiblos), Guido Bonatti (146 Considerations), and William Ramesey (Astrologia Restaurata, 1653).</li>`,
+      `</ul>`,
+      relatedBlock([
+        { to: "/clock", label: "Planetary Hours Calculator — live Shield Clock" },
+        { to: "/synastry", label: "Synastry Chart Calculator — compare two birth charts" },
+        { to: "/dignities", label: "Dignities and Correspondences — Lilly's essential dignity table" },
+        { to: "/charts", label: "Charts — public-figure natal studies read by Lilly's rules" },
+      ]),
+    ].join("\n");
+  }
+
+  if (path === "/spells/love" || path === "/spells/money") {
+    const isLove = path === "/spells/love";
+    const planet = isLove ? "Venus" : "Jupiter";
+    const day = isLove ? "Friday" : "Thursday";
+    const runesText = isLove ? "Gebo (union and equal gift), Kenaz (warmth), Wunjo (shared joy)" : "Fehu (wealth in motion), Jera (harvest in season), Othala (lasting estate)";
+    const candle = isLove ? "green or rose candle" : "deep blue, purple, or green candle";
+    return [
+      `<p>This page computes the next fit hours of ${planet} for your location live in the browser — avoiding hours when the Moon is void of course or severely afflicted — and pairs the timing with a simple traditional candle, rune, and chaos sigil working. Offered for study and entertainment.</p>`,
+      `<h2>Timing the working: ${day} and the hour of ${planet}</h2>`,
+      `<p>In classical planetary magic, ${day} is the day of ${planet}, and the first hour after local sunrise on ${day} belongs to ${planet} — as do recurring ${planet} hours throughout the week in the Chaldean sequence. Waxing Moon periods are traditionally chosen for increase and drawing in, avoiding void-of-course Moon stretches.</p>`,
+      `<h2>Three-part traditional method (candle, rune &amp; sigil)</h2>`,
+      `<ol>`,
+      `<li><strong>Prepare the hour:</strong> Wait for the next elected ${planet} hour shown above for your city or coordinates, with a ${candle}.</li>`,
+      `<li><strong>Draw a witness rune:</strong> Cast from the Elder Futhark (${runesText}) on the <a href="/runes">Rune Cast</a> page.</li>`,
+      `<li><strong>Distill and charge a sigil:</strong> Write one present-tense statement of intent in the <a href="/sigil">Chaos Sigil Engine</a>, focus on the glyph at the chosen hour, then put it away and out of mind.</li>`,
+      `</ol>`,
+      relatedBlock([
+        { to: "/clock", label: `Planetary Hours Calculator — check live ${planet} hours` },
+        { to: "/sigil", label: "Chaos Sigil Engine — distill your statement of intent" },
+        { to: "/runes", label: "Elder Futhark Rune Cast — draw a witness stave" },
+        { to: isLove ? "/dignities/venus" : "/dignities/jupiter", label: `${planet}'s classical significations in Lilly (1647)` },
+      ]),
+    ].join("\n");
+  }
+
+  if (path === "/dignities") {
+    const rows = signDignities();
+    const tbl: GuideTable = {
+      caption: "William Lilly's Table of Essential Dignities (Christian Astrology, 1647, p. 104 — Egyptian terms)",
+      headers: ["Sign", "House (Domicile)", "Exaltation", "Triplicity (Day / Night)", "Detriment", "Fall"],
+      rows: rows.map((r) => [
+        SIGN_LABEL[r.sign],
+        PLANET_LABEL[r.house],
+        r.exaltation ? `${PLANET_LABEL[r.exaltation.planet]}${r.exaltation.degree !== undefined ? ` ${r.exaltation.degree}°` : ""}` : "—",
+        `${PLANET_LABEL[r.triplicity.day]} / ${PLANET_LABEL[r.triplicity.night]}`,
+        PLANET_LABEL[r.detriment],
+        r.fall ? PLANET_LABEL[r.fall] : "—",
+      ]),
+    };
+    const planetItems = PLANET_CATALOGS.map(
+      (c) => `<li><a href="${esc(planetPath(c.key))}">${esc(c.name)} (${esc(c.chapter)}, ${esc(c.pages)})</a> — Day: ${esc(c.day)}; also called ${esc(c.alternateName.join(", "))}.</li>`,
+    ).join("");
+    return [
+      `<p>${esc(DIGNITIES_SUBTITLE)}</p>`,
+      `<p><em>${esc(DISCLAIMER)}</em></p>`,
+      `<h2>Essential Dignities Table (Seven Classical Planets)</h2>`,
+      tableHtml(tbl),
+      `<h2>Lilly's Seven Planet Chapters (Book 1, 1647)</h2>`,
+      `<ul>${planetItems}</ul>`,
+    ].join("\n");
+  }
+
+  if (/^\/dignities\/[a-z]+$/.test(path)) {
+    const c = planetFromPath(path);
+    if (c) {
+      const entries = c.entries
+        .map((e) => `<h3>${esc(e.heading)} (p. ${e.page})</h3><p>${esc(e.text)}</p>`)
+        .join("\n");
+      return [
+        `<p>Source: ${esc(LILLY_LABEL)}, Book 1, ${esc(c.chapter)}, ${esc(c.pages)}. Also called: ${esc(c.alternateName.join(", "))}. Planetary day: ${esc(c.day)}. <em>${esc(DISCLAIMER)}</em></p>`,
+        `<h2>Significations from William Lilly (1647)</h2>`,
+        entries,
+      ].join("\n");
+    }
+  }
+
+  if (path === "/library") {
+    const books = LIBRARY_BOOKS.map(
+      (b) => `<h3><a href="${esc(bookPath(b.id))}">${esc(b.title)}</a> — ${esc(b.author)} (${esc(b.yearLabel)})</h3><p>${esc(b.note)} ${b.scanNote ? esc(b.scanNote) : ""}</p>`,
+    ).join("\n");
+    const facets = LIBRARY_TERMS.map((t) => `<li><strong>${esc(t.name)}:</strong> ${esc(t.definition)}</li>`).join("");
+    return [
+      `<p>${esc(LIBRARY_SUBTITLE)}</p>`,
+      `<h2>Cited Classical Works</h2>`,
+      books,
+      `<h2>Library Facets</h2>`,
+      `<ul>${facets}</ul>`,
+    ].join("\n");
+  }
+
+  if (/^\/library\/[a-z-]+$/.test(path)) {
+    const b = bookFromPath(path);
+    if (b) {
+      const by = b.translator ? `${b.author}, translated by ${b.translator}` : b.author;
+      return [
+        `<p><strong>Author:</strong> ${esc(by)} · <strong>Year:</strong> ${esc(b.yearLabel)} · <strong>Facet:</strong> ${esc(b.facet)}.</p>`,
+        `<p>${esc(b.note)}</p>`,
+        b.scanNote ? `<p>${esc(b.scanNote)}</p>` : "",
+        `<p>This is a metadata study page in The Cunning Man library; no full text is hosted here. Public-domain source: <a href="${esc(b.url)}">${esc(b.url)}</a>.</p>`,
+        relatedBlock([
+          { to: "/library", label: "All books in the Library" },
+          { to: "/dignities", label: "Dignities and Correspondences — Lilly's tables" },
+          { to: "/natal", label: "Natal Chart & Live Transits — see verbatim citations live" },
+        ]),
+      ].join("\n");
+    }
+  }
+
+  if (path === "/charts") {
+    const figs = CHART_FIGURES.map(
+      (f) => `<h3><a href="${esc(figurePath(f.slug))}">${esc(f.name)}</a> (Rodden ${esc(f.roddenRating)})</h3><p>Born ${esc(f.birthDate)} at ${esc(f.birthTimeText)} ${esc(f.tzAbbr)}, ${esc(f.placeName)}, ${esc(f.placeRegion)}. Data source: Astro-Databank (${esc(f.dataSource)}).</p>`,
+    ).join("\n");
+    return [
+      `<p>${esc(SITE_INTRO)}</p>`,
+      `<p>${esc(CHARTS_SUBTITLE)}</p>`,
+      `<p>${esc(SCORE_NOTE)}</p>`,
+      `<h2>Public-Figure Natal Chart Studies</h2>`,
+      figs,
+    ].join("\n");
+  }
+
+  if (/^\/charts\/[a-z0-9-]+$/.test(path)) {
+    const f = figureFromPath(path);
+    if (f) {
+      const chart = figureChart(f);
+      const reads = figureReads(chart);
+      const tbl: GuideTable = {
+        caption: `${f.name} — seven classical planets scored by Lilly's essential dignities (${chart.sect} chart)`,
+        headers: ["Planet", "Position", "Essential dignity", "Lilly score"],
+        rows: reads.map((r) => [r.name, r.position, r.condition, r.score > 0 ? `+${r.score}` : String(r.score)]),
+      };
+      return [
+        `<p>${esc(SITE_INTRO)}</p>`,
+        `<p><strong>Birth data (Astro-Databank, Rodden rating ${esc(f.roddenRating)}):</strong> ${esc(f.birthDate)}, ${esc(f.birthTimeText)} ${esc(f.tzAbbr)}, ${esc(f.placeName)}, ${esc(f.placeRegion)} (${esc(f.latLongText)}). Chart sect: ${esc(chart.sect)} chart.</p>`,
+        f.dataNote ? `<p>${esc(f.dataNote)}</p>` : "",
+        f.patternNote ? `<p>${esc(f.patternNote)}</p>` : "",
+        `<h2>Planetary Positions &amp; Essential Dignities</h2>`,
+        tableHtml(tbl),
+        `<p>${esc(SCORE_NOTE)}</p>`,
+        relatedBlock([
+          { to: "/charts", label: "All public-figure natal chart studies" },
+          { to: "/natal", label: "Cast your own Natal Chart & Live Transits" },
+          { to: "/dignities", label: "Lilly's Table of Essential Dignities" },
+        ]),
+      ].join("\n");
+    }
+  }
+
+  if (path === "/articles") {
+    const figs = CHART_FIGURES.map(
+      (f) => `<li><a href="${esc(figurePath(f.slug))}">${esc(f.name)} — Natal Chart Study (Rodden ${esc(f.roddenRating)})</a></li>`,
+    ).join("");
+    return [
+      `<p>${esc(ARTICLES_SUBTITLE)}</p>`,
+      `<h2>Editorial Beats</h2>`,
+      `<ul>`,
+      `<li><strong>Astro Celebrity (<a href="/charts">/charts</a>):</strong> Natal chart studies of public figures using Astro-Databank birth data and William Lilly's essential dignities.</li>`,
+      `<li><strong>Businesses:</strong> Historical founding-chart studies (forthcoming).</li>`,
+      `<li><strong>Magic &amp; Occult:</strong> Primary-source historical studies of Renaissance planetary magic, runes, and sigils (forthcoming).</li>`,
+      `</ul>`,
+      `<h2>Published Studies</h2>`,
+      `<ul>${figs}</ul>`,
+    ].join("\n");
+  }
+
+  if (path === "/about") {
+    return [
+      `<p>A free public grimoire of the old village arts: Renaissance astrology, chaos magic, and the Elder Futhark runes, computed live in your browser. No coin asked, no account, no gate. For entertainment &amp; study. Not financial, medical, or legal advice.</p>`,
+      `<h2>Who runs it</h2>`,
+      `<p>The Cunning Man is run by ${esc(OPERATOR_NAME)}.</p>`,
+      `<h2>Method</h2>`,
+      `<p>The art of Lilly and the masters of the shield chart: tropical zodiac, geocentric positions, Regiomontanus houses, essential dignities with Egyptian terms, planetary days and hours, and elections for the fit moment. Nothing on this site is a trading signal, a price or financial advice.</p>`,
+    ].join("\n");
+  }
+
+  if (path === "/contact") {
+    return [
+      `<p>For entertainment &amp; study. Not financial, medical, or legal advice.</p>`,
+      `<h2>How to reach us</h2>`,
+      `<p>The Cunning Man has no public contact address or account yet. If one is added, it will be listed here. The site is run by ${esc(OPERATOR_NAME)}.</p>`,
+    ].join("\n");
+  }
+
+  if (path === "/privacy") {
+    return [
+      `<p>What The Cunning Man stores and sends. There is no account, no sign-up and no fee.</p>`,
+      `<h2>What stays in your browser</h2>`,
+      `<p>Your chosen location is saved locally under cunning-man:location, and any saved natal chart stays in your browser under cunning-man:natal. Neither is sent to our servers. All charts, sigils, rune casts, and spell timings compute locally in your browser.</p>`,
+      `<h2>What is sent to others</h2>`,
+      `<p>City search on the natal and Session Sky pages sends your query to OpenStreetMap Nominatim (nominatim.openstreetmap.org). Fonts load from Google Fonts, and the site is hosted on Vercel. No cookies are set by the site and no personal chart data is collected.</p>`,
+    ].join("\n");
+  }
+
+  return "";
+}
+
+function faqHtml(path: string): string {
+  const items = pageFaq(path);
+  if (!items || items.length === 0) return "";
+  const body = items.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n");
+  return `<h2>Frequently Asked Questions</h2>\n${body}`;
+}
+
 /** Static body HTML for one route, injected into #root at pre-render time. */
 export function staticBodyHtml(rawPath: string): string {
   const path = rawPath.replace(/\/+$/, "") || "/";
@@ -694,9 +1058,10 @@ export function staticBodyHtml(rawPath: string): string {
     `<main>`,
     `<h1>${esc(title)}</h1>`,
     `<p class="cm-lede">${esc(meta.description)}</p>`,
-    GUIDES[path] ? guideHtml(GUIDES[path]) : "",
+    GUIDES[path] ? guideHtml(GUIDES[path]) : extraBodyHtml(path),
     EXTRA_RELATED[path] ? relatedBlock(EXTRA_RELATED[path]) : "",
     pressHtml(path),
+    faqHtml(path),
     `</main>`,
   ].join("\n");
   const footer = `<footer><h2>Explore The Cunning Man</h2>${SITE_INDEX.map(
@@ -712,7 +1077,12 @@ export function guideWordCount(path: string): number {
   const text = [
     g.heading,
     ...g.intro,
-    ...g.sections.flatMap((s) => [s.heading ?? "", ...(s.paragraphs ?? []), ...(s.list ?? [])]),
+    ...g.sections.flatMap((s) => [
+      s.heading ?? "",
+      ...(s.paragraphs ?? []),
+      ...(s.list ?? []),
+      ...(s.table ? [s.table.caption ?? "", ...s.table.headers, ...s.table.rows.flat()] : []),
+    ]),
   ].join(" ");
   return text.split(/\s+/).filter(Boolean).length;
 }

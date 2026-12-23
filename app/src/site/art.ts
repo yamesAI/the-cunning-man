@@ -178,7 +178,7 @@ export interface ArtAssignment {
   about: string[];
 }
 
-const ORIGIN = "https://cunning-man.vercel.app";
+const ORIGIN = "https://cunning.archaic-yames.uk";
 
 function assignment(path: string, artId: string, siblings: string[], about: string[]): ArtAssignment {
   return { path, artId, siblings, about };

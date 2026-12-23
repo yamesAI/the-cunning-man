@@ -2,10 +2,10 @@
 // for the pages, RouteHead (og/twitter tags) and the build-time pre-render.
 
 import { PRESS } from "./press";
-import { LIBRARY_DESCRIPTION, LIBRARY_PATH, LIBRARY_TITLE, bookFromPath, bookPageDescription, bookPageName } from "./library";
-import { DIGNITIES_DESCRIPTION, DIGNITIES_PATH, DIGNITIES_TITLE, planetFromPath, planetPageDescription, planetPageName } from "./dignities";
-import { CHARTS_DESCRIPTION, CHARTS_PATH, CHARTS_TITLE, figureFromPath, figurePageDescription, figurePageName } from "./charts";
-import { ARTICLES_DESCRIPTION, ARTICLES_PATH, ARTICLES_TITLE, articleFromPath } from "./articles";
+import { LIBRARY_DESCRIPTION, LIBRARY_PATH, bookFromPath, bookPageDescription } from "./library";
+import { DIGNITIES_DESCRIPTION, DIGNITIES_PATH, DIGNITIES_TITLE, planetFromPath, planetPageDescription } from "./dignities";
+import { CHARTS_DESCRIPTION, CHARTS_PATH, figureFromPath, figurePageDescription } from "./charts";
+import { ARTICLES_DESCRIPTION, ARTICLES_PATH, articleFromPath } from "./articles";
 import { VEDIC_DESCRIPTION, VEDIC_PATH, VEDIC_TITLE, grahaFromPath, grahaPageDescription, grahaPageName } from "./vedic";
 import {
   ABOUT_DESCRIPTION, ABOUT_PATH, ABOUT_TITLE, CONTACT_DESCRIPTION, CONTACT_PATH, CONTACT_TITLE,
@@ -28,7 +28,7 @@ export const STATIC_META = {
     description: "Free planetary hours calculator: today's planetary day, hour ruler and a live Renaissance astrological clock for your location.",
   },
   "/sky": {
-    title: "The Cunning Man — Session Sky",
+    title: "Session Sky — Traditional Astrology Window & Hours",
     description: "Traditional sky for a time window you choose: essential dignities, planetary hours and the Moon, computed in your browser. For entertainment and study.",
   },
   "/natal": {
@@ -63,14 +63,14 @@ export const STATIC_META = {
     title: "Press Releases — The Cunning Man",
     description: "Press releases from The Cunning Man: free Renaissance astrology, chaos magic and rune tools — launch news, new instruments and readings of the sky.",
   },
-  [LIBRARY_PATH]: { title: LIBRARY_TITLE, description: LIBRARY_DESCRIPTION },
+  [LIBRARY_PATH]: { title: "Traditional Astrology Library — Classical Books & Scans", description: LIBRARY_DESCRIPTION },
   [DIGNITIES_PATH]: { title: DIGNITIES_TITLE, description: DIGNITIES_DESCRIPTION },
-  [CHARTS_PATH]: { title: CHARTS_TITLE, description: CHARTS_DESCRIPTION },
-  [ARTICLES_PATH]: { title: ARTICLES_TITLE, description: ARTICLES_DESCRIPTION },
-  [VEDIC_PATH]: { title: `${VEDIC_TITLE} — The Cunning Man`, description: VEDIC_DESCRIPTION },
+  [CHARTS_PATH]: { title: "Celebrity Natal Charts — Lilly's Essential Dignities", description: CHARTS_DESCRIPTION },
+  [ARTICLES_PATH]: { title: "Traditional Astrology & Occult Studies — Articles", description: ARTICLES_DESCRIPTION },
+  [VEDIC_PATH]: { title: VEDIC_TITLE, description: VEDIC_DESCRIPTION },
   "/vedic/houses": {
-    title: "How to Strengthen a House in Vedic Astrology — Strengthen Its Lord",
-    description: "To strengthen a house, strengthen its lord: the house-lord rule with a worked example for every house and the full table of house lords for all twelve Ascendants.",
+    title: "How to Strengthen a House in Vedic Astrology (House Lords)",
+    description: "To strengthen a house in Vedic astrology, strengthen its lord: worked examples for every house and the full table of house lords for all 12 Ascendants.",
   },
   "/vedic/navagraha": {
     title: "Navagraha Mantra — All Nine Planet Mantras in Order",
@@ -78,7 +78,7 @@ export const STATIC_META = {
   },
   "/vedic/sade-sati": {
     title: "Sade Sati Remedies — Saturn's Seven and a Half Years",
-    description: "Sade Sati remedies from the classical tradition: what it is, how long it lasts, why it is not always bad, and the Shani mantra, dana, vrata and Hanuman remedies that answer it.",
+    description: "Classical Sade Sati remedies: what it is, how long it lasts, why it is not always bad, and the Shani mantra, dana, fasting and Hanuman remedies.",
   },
   [ABOUT_PATH]: { title: ABOUT_TITLE, description: ABOUT_DESCRIPTION },
   [CONTACT_PATH]: { title: CONTACT_TITLE, description: CONTACT_DESCRIPTION },
@@ -104,7 +104,7 @@ export function pageMeta(pathname: string): PageMeta {
   }
   if (/^\/charts\//i.test(p)) {
     const f = figureFromPath(p);
-    return f ? { title: figurePageName(f), description: figurePageDescription(f) } : NOT_FOUND_META;
+    return f ? { title: `${f.name} Natal Chart — Lilly's Dignities Study`, description: figurePageDescription(f) } : NOT_FOUND_META;
   }
   if (/^\/articles\//i.test(p)) {
     const a = articleFromPath(p);
@@ -112,15 +112,18 @@ export function pageMeta(pathname: string): PageMeta {
   }
   if (/^\/vedic\//i.test(p)) {
     const g = grahaFromPath(p);
-    return g ? { title: `${grahaPageName(g)} — The Cunning Man`, description: grahaPageDescription(g) } : NOT_FOUND_META;
+    return g ? { title: grahaPageName(g), description: grahaPageDescription(g) } : NOT_FOUND_META;
   }
   if (/^\/dignities\//i.test(p)) {
     const c = planetFromPath(p);
-    return c ? { title: planetPageName(c.name), description: planetPageDescription(c) } : NOT_FOUND_META;
+    return c ? { title: `${c.name} Essential Dignities & Significations (Lilly 1647)`, description: planetPageDescription(c) } : NOT_FOUND_META;
   }
   if (/^\/library\//i.test(p)) {
     const b = bookFromPath(p);
-    return b ? { title: bookPageName(b.title), description: bookPageDescription(b) } : NOT_FOUND_META;
+    if (!b) return NOT_FOUND_META;
+    const base = `${b.title} (${b.year})`;
+    const title = base.length > 36 ? `${base} — Study` : `${base} — Traditional Astrology Study`;
+    return { title, description: bookPageDescription(b) };
   }
   return NOT_FOUND_META;
 }

@@ -3,6 +3,7 @@
 import { Link } from "react-router";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { HOME_FAQ } from "@/site/structuredData";
 
 const TOOLS = [
   {
@@ -173,6 +174,19 @@ export default function SiteHome() {
             for a thousand years before the printed book.
           </p>
         </article>
+      </section>
+
+      {/* frequently asked questions — mirrors FAQPage JSON-LD visibly */}
+      <section aria-labelledby="home-faq-h" className="mt-10 border-t-2 border-line pt-4">
+        <h2 id="home-faq-h" className="text-lg font-bold mb-3 font-smallcaps">Frequently Asked Questions</h2>
+        <dl className="space-y-3 max-w-3xl">
+          {HOME_FAQ.map((f) => (
+            <div key={f.q} className="border-l-2 border-line pl-3">
+              <dt className="font-bold text-[14px] font-display">{f.q}</dt>
+              <dd className="text-[13px] text-ink-soft mt-0.5 leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* press teasers */}

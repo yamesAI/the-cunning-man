@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import { CITIES } from "@/data/cities";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { RouteGuide } from "@/components/RouteGuide";
 
 function fmtDay(d: Date, tz: string): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -40,7 +41,7 @@ export default function LaunchesPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-1 font-smallcaps">♃ Launch Elections</h1>
+      <h1 className="text-3xl font-bold mb-1 font-smallcaps">♃ Electional Astrology Calculator — Launch Elections</h1>
       <p className="text-[14px] text-ink-soft max-w-3xl mb-4">
         The old electional art: when a venture is begun under a fortunate heaven, its whole course
         partakes of that moment. This engine scans the <b>next seven days</b> at your place and names
@@ -155,6 +156,7 @@ export default function LaunchesPage() {
         <Link to="/press" className="underline">From the Press Room</Link> ·{" "}
         <a href="https://archaic-yames.whop.site" className="underline">Your own days, mapped — Archaic Yames</a>
       </nav>
+      <RouteGuide path="/launches" />
     </div>
   );
 }

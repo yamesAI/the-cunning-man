@@ -6,6 +6,7 @@ import { useSky } from "@/sky/sky-context";
 import { CITIES } from "@/data/cities";
 import { inIframe } from "@/lib/env";
 import { PageArt } from "@/components/PageArt";
+import { PageFaq } from "@/components/PageFaq";
 import JoinPopup from "@/components/JoinPopup";
 import { tzForLocation } from "@/astro/engine";
 import { wallParts, tzOffsetLabel, pad } from "@/astro/format";
@@ -131,11 +132,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <PageArt />
           </div>
           {children}
+          <PageFaq />
         </main>
       ) : (
         <main id="main" tabIndex={-1} className="max-w-6xl mx-auto px-4 py-6">
           <PageArt />
           {children}
+          <PageFaq />
         </main>
       )}
       <footer className="border-t-4 border-double border-line bg-parchment-deep mt-8">

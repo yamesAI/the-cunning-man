@@ -11,6 +11,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { SITE_ORIGIN, ogImage, routeHead } from "../src/site/structuredData";
+import { artForPath, contentPath } from "../src/site/art";
 import { NOT_FOUND_META, pageMeta, type PageMeta } from "../src/site/pageMeta";
 import { staticBodyHtml } from "../src/site/staticContent";
 
@@ -24,7 +25,14 @@ function setTag(html: string, re: RegExp, value: string, what: string): string {
   return html.replace(re, (_m, pre: string, post: string) => `${pre}${esc(value)}${post}`);
 }
 
-function page(meta: PageMeta, image: string, canonical: string | null, jsonLd: Record<string, unknown> | null, body = ""): string {
+function page(
+  meta: PageMeta,
+  image: string,
+  canonical: string | null,
+  jsonLd: Record<string, unknown> | null,
+  body = "",
+  preloadImage: string | null = null,
+): string {
   let h = template;
   h = h.replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`);
   h = setTag(h, /(<meta name="description" content=")[^"]*(" \/>)/, meta.description, "description");
@@ -38,6 +46,7 @@ function page(meta: PageMeta, image: string, canonical: string | null, jsonLd: R
     ? [
         `<link rel="canonical" href="${esc(canonical)}" />`,
         `<meta property="og:url" content="${esc(canonical)}" />`,
+        ...(preloadImage ? [`<link rel="preload" as="image" href="${esc(preloadImage)}" fetchpriority="high" />`] : []),
         ...(jsonLd ? [`<script type="application/ld+json" id="ld-route">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`] : []),
       ]
     : [`<meta name="robots" content="noindex" />`];
@@ -64,8 +73,10 @@ for (const path of paths) {
   const head = routeHead(path);
   if (!head.jsonLd || !head.canonical) throw new Error(`prerender: ${path} is in the sitemap but has no route JSON-LD or canonical`);
   const out = path === "/" ? join(dist, "index.html") : join(dist, path.slice(1), "index.html");
+  const art = artForPath(path);
+  const preload = art ? contentPath(art.work) : null;
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, page(pageMeta(path), ogImage(path), head.canonical, head.jsonLd, staticBodyHtml(path)));
+  writeFileSync(out, page(pageMeta(path), ogImage(path), head.canonical, head.jsonLd, staticBodyHtml(path), preload));
   n++;
 }
 writeFileSync(join(dist, "404.html"), page(NOT_FOUND_META, ogImage("/404"), null, null));

@@ -26,6 +26,8 @@ export function PageArt() {
         alt={work.alt}
         width={800}
         height={1000}
+        fetchPriority="high"
+        decoding="async"
         className="w-full h-auto max-h-[28rem] object-contain border border-line bg-card"
       />
       <figcaption className="text-[12px] text-ink-soft mt-2 leading-relaxed">

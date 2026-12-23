@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useMeta } from "@/hooks/useMeta";
 import { STATIC_META } from "@/site/pageMeta";
+import { RouteGuide } from "@/components/RouteGuide";
 
 interface SigilData {
   intention: string;
@@ -83,7 +84,7 @@ export default function SigilPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-1 font-smallcaps">🜏 The Sigil Engine</h1>
+      <h1 className="text-3xl font-bold mb-1 font-smallcaps">🜏 Sigil Generator — Chaos Magic Sigil Engine</h1>
       <p className="text-[14px] text-ink-soft max-w-3xl mb-4">
         The chaos-magic method of Austin Osman Spare: write the intention as a plain statement of
         will, strike out the vowels, keep each letter once, and bind the survivors into one glyph.
@@ -136,6 +137,7 @@ export default function SigilPage() {
           </section>
         </div>
       )}
+      <RouteGuide path="/sigil" />
     </div>
   );
 }

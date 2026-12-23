@@ -17,7 +17,7 @@ export const VEDIC_TITLE = "Vedic Astrology Remedies — Strengthen the Planets"
 export const VEDIC_SUBTITLE =
   "The Jyotish art of upaya: mantras, offerings, fasting days, gemstones and rudraksha to strengthen a weak planet — and the house-lord rule for strengthening any house of the chart. From the classical texts, with sources named.";
 export const VEDIC_DESCRIPTION =
-  "Vedic astrology remedies (upayas) for the nine grahas: beej and Vedic mantras with traditional japa counts, offerings and charity (dana), fasting days, gemstones and rudraksha — plus how to strengthen a house by strengthening its lord. Sourced from Brihat Parashara Hora Shastra and the classical Jyotish texts.";
+  "Vedic astrology remedies (upayas) for all nine grahas: mantras, japa counts, dana, fasting, gemstones and rudraksha from Brihat Parashara Hora Shastra.";
 export const VEDIC_DISCLAIMER =
   "Traditional practice, presented for study. A remedy is an act of devotion and discipline in the tradition; it is not a guarantee of any outcome, and it is not financial, medical or legal advice.";
 
@@ -81,6 +81,7 @@ export const GRAHAS: Graha[] = [
       { q: "What is the Shani mantra?", a: "Om Sham Shanaishcharaya Namah — the Vedic mantra of Saturn. The beej (seed) form is Om Praam Preem Praum Sah Shanaischaraya Namah. The BPHS tradition prescribes 23,000 repetitions across the remedy period." },
       { q: "How do I strengthen Saturn in my chart?", a: "By the remedies on this page: the Shani mantra on Saturdays, sesame and mustard-oil offerings, Saturday fasting, service to the old and to workers, and — only with the trial the tradition demands — Blue Sapphire. Saturn is strengthened by patience and service more than by any object." },
       { q: "What should I donate on Saturday for Shani?", a: "Black sesame, black urad, mustard oil, iron and dark cloth, given quietly to the poor, the old or labourers. Dana (charity of the planet's own items) is one of the four classical remedy families." },
+      { q: "Can I chant the Shani mantra at home every day?", a: "Yes — 108 repetitions (one mala) of Om Sham Shanaishcharaya Namah on Saturdays, or daily during Sade Sati or Shani dasha, is standard householder practice at home using a Rudraksha or black hakik mala." },
     ],
   },
   {
@@ -116,6 +117,7 @@ export const GRAHAS: Graha[] = [
     faq: [
       { q: "What is the Rahu mantra?", a: "Om Rahave Namah. The beej form is Om Bhraam Bhreem Bhraum Sah Rahave Namah, prescribed at 18,000 repetitions in the BPHS tradition." },
       { q: "What are the remedies for Rahu?", a: "The Rahu mantra (evenings), Durga worship, coconut and black-sesame dana on Saturdays, a blanket given to the poor, and Hessonite (Gomed) worn for a defined period and purpose." },
+      { q: "Which day and time is best for Rahu remedies?", a: "Saturday evening after sunset is the classical time for Rahu dana (coconut, black sesame, blankets) and chanting Om Rahave Namah, alongside Durga worship and steady honesty during Rahu Mahadasha." },
     ],
   },
   {
@@ -152,6 +154,7 @@ export const GRAHAS: Graha[] = [
       { q: "What is the Surya mantra?", a: "Om Suryaya Namah. The beej form is Om Hraam Hreem Hraum Sah Suryaya Namah, prescribed at 7,000 repetitions in the BPHS tradition. The Gayatri form addresses Savitar: Om Bhaskaraya Vidmahe Mahadyutikaraya Dhimahi Tanno Adityah Prachodayat." },
       { q: "Can we chant the Surya mantra at night?", a: "The tradition chants Surya's mantras at sunrise, with arghya (water offered to the rising Sun). The mantra is not forbidden at other hours, but sunrise is its time and the remedy's strength is in the hour." },
       { q: "How do I strengthen the Sun in my chart?", a: "Sunrise arghya, the Surya mantra on Sundays, wheat and jaggery dana, Sunday fasting, respect and service to the father and to teachers, and Ruby only where the chart asks for it." },
+      { q: "How do you offer Surya Arghya at sunrise?", a: "Within an hour of local sunrise, face east and pour clean water slowly from a copper vessel while reciting Om Suryaya Namah or the Surya Gayatri — the simplest traditional Sun remedy in Jyotish." },
     ],
   },
   {
@@ -188,6 +191,7 @@ export const GRAHAS: Graha[] = [
       { q: "What is the mantra for Jupiter?", a: "Om Gurave Namah, or Om Brihaspataye Namah. The beej form is Om Graam Greem Graum Sah Gurave Namah, prescribed at 19,000 repetitions in the BPHS tradition." },
       { q: "What are the remedies for a weak Jupiter?", a: "The Guru mantra on Thursdays, chana-turmeric-banana dana, Thursday fasting, honouring teachers, and Yellow Sapphire (Pukhraj) where the chart asks for it." },
       { q: "What are the benefits of Pukhraj (Yellow Sapphire)?", a: "In the tradition Pukhraj strengthens Guru himself: wisdom, judgement, teachers, children and lawful prosperity. It is Jupiter's ratna in the BPHS and Garuda Purana lists — worn on the index finger in gold, first on a Thursday." },
+      { q: "Which day should you start Jupiter (Guru) remedies?", a: "Begin on a bright-fortnight (Shukla Paksha) Thursday morning during Jupiter's hora, chanting 108 repetitions of Om Gurave Namah and donating yellow chana dal, turmeric, or bananas." },
     ],
   },
   {
@@ -223,6 +227,7 @@ export const GRAHAS: Graha[] = [
     faq: [
       { q: "What is the Ketu mantra?", a: "Om Ketave Namah. The beej form is Om Sraam Sreem Sraum Sah Ketave Namah, prescribed at 17,000 repetitions in the BPHS tradition." },
       { q: "What are the benefits of the Ketu mantra?", a: "In the tradition, Ketu's mantra steadies his dasha: it quiets sudden loss and detachment, and turns Ketu toward his own gift — insight and release. Ganesh is worshipped first." },
+      { q: "Why is Lord Ganesha worshipped for Ketu remedies?", a: "In Jyotish tradition, Ganesha presides over Ketu: praying to Ganesha clears sudden obstacles and confusion while channelling Ketu's detachment into clarity. Feeding dogs and Ganesha worship are universally safer than wearing Cat's Eye on a guess." },
     ],
   },
   {
@@ -259,6 +264,7 @@ export const GRAHAS: Graha[] = [
       { q: "What is the mantra for Venus?", a: "Om Shukraya Namah. The beej form is Om Draam Dreem Draum Sah Shukraya Namah, prescribed at 16,000 repetitions in the BPHS tradition." },
       { q: "How do I make Venus strong?", a: "The Shukra mantra on Fridays, white-rice and sugar dana, Friday fasting, Lakshmi worship, beauty and art practised with discipline, and Diamond or its uparatnas (White Sapphire, Opal) where the chart asks for it." },
       { q: "Which gemstone is for Venus?", a: "Diamond (Heera) is Venus's ratna in the classical lists; White Sapphire and Opal are its accepted uparatna substitutes. Worn in silver, first on a Friday morning in Venus's hora." },
+      { q: "How can I strengthen Venus in Vedic astrology without a diamond?", a: "Chant Om Shukraya Namah (108 times on Friday mornings), donate white rice, sugar, or white cloth on Fridays, keep a Friday fast, and practise art, cleanliness, and respectful relationships." },
     ],
   },
   {
@@ -294,6 +300,7 @@ export const GRAHAS: Graha[] = [
     faq: [
       { q: "What is the Chandra mantra?", a: "Om Som Somaya Namah. The beej form is Om Shraam Shreem Shraum Sah Chandraya Namah, prescribed at 11,000 repetitions in the BPHS tradition." },
       { q: "What are the remedies for a weak Moon?", a: "The Chandra mantra on Mondays, rice and milk dana, Monday fasting, Shiva worship, service to the mother, and Pearl (Moti) in silver where the chart asks for it." },
+      { q: "Why is Lord Shiva worshipped for a weak Moon in Vedic astrology?", a: "Shiva wears the crescent Moon (Chandrashekhara) on his brow; offering water or milk to Shiva on Mondays alongside Om Som Somaya Namah is the classical Jyotish upaya for steadying a waning or afflicted Moon." },
     ],
   },
   {
@@ -330,6 +337,7 @@ export const GRAHAS: Graha[] = [
       { q: "What is the mantra for Mars?", a: "Om Mangalaya Namah. The beej form is Om Kraam Kreem Kraum Sah Bhaumaya Namah, prescribed at 10,000 repetitions in the BPHS tradition." },
       { q: "What are the remedies for Mangal Dosha?", a: "First check the cancellations the texts list — they dissolve most cases. Where the dosha stands: the Mangal mantra and Tuesday vrata, Hanuman worship, masoor and jaggery dana, Red Coral where advised, and the traditional Kumbh Vivah / charitable remedies in the fuller lists." },
       { q: "Can Mangal Dosha be removed?", a: "The tradition speaks of cancellation (bhanga), not removal: a dosha cancelled by the chart's own conditions — Mars in Aries or Scorpio, Jupiter's aspect, both partners Manglik, and others — is read as spent. An uncancelled dosha is treated with the remedies, not feared." },
+      { q: "What should you donate on Tuesday for Mars (Mangal)?", a: "Red masoor lentils, jaggery (gur), red cloth, wheat, or copper donated on Tuesday mornings, paired with Hanuman worship and disciplined physical training." },
     ],
   },
   {
@@ -365,6 +373,7 @@ export const GRAHAS: Graha[] = [
     faq: [
       { q: "What is the Budha mantra?", a: "Om Budhaya Namah. The beej form is Om Braam Breem Braum Sah Budhaya Namah, prescribed at 9,000 repetitions in the BPHS tradition." },
       { q: "What are the remedies for a weak Mercury?", a: "The Budha mantra on Wednesdays, moong and green-cloth dana, books given to students, Wednesday fasting, disciplined study, and Emerald (Panna) where the chart asks for it." },
+      { q: "What everyday habits strengthen Mercury (Budha) in Vedic astrology?", a: "Alongside chanting Om Budhaya Namah and donating green moong dal or books to students on Wednesdays, classical Jyotish emphasizes clear speech, honest accounting, caring for green plants, and disciplined daily study." },
     ],
   },
 ];
@@ -384,7 +393,10 @@ export function grahaPageName(g: Graha): string {
 }
 
 export function grahaPageDescription(g: Graha): string {
-  return `Vedic remedies for ${g.name} (${g.sanskrit}): the ${g.searchMantra} (${g.mantra}), beej mantra and traditional japa count, ${g.weekday} offerings and charity, fasting day, ${g.gemstone.split(" (")[0]} and ${g.rudraksha.split(" (")[0]} rudraksha — from Brihat Parashara Hora Shastra.`;
+  const shortDay = g.weekday.split(" (")[0];
+  const shortSanskrit = g.sanskrit.split(" (")[0];
+  const shortGem = g.gemstone.split(" (")[0];
+  return `Vedic remedies for ${g.name} (${shortSanskrit}): ${g.searchMantra}, beej mantra, ${shortDay} dana & fasting, and ${shortGem} — from Brihat Parashara Hora Shastra.`;
 }
 
 // ---- The house-lord rule -------------------------------------------------
@@ -450,4 +462,5 @@ export const HUB_FAQ: { q: string; a: string }[] = [
   { q: "How do I strengthen a house in my chart?", a: "By strengthening its lord. The lord of a house is the graha who rules the sign on that house's cusp: to strengthen the 2nd house (money and speech), for example, find the 2nd lord and do his remedies. The houses page gives the full rule, a worked 2nd-house example, and the complete table of house lords for all twelve Ascendants." },
   { q: "Can we chant the Navagraha mantra every day?", a: "Yes — the Navagraha Stotra and the nine short mantras (Om Suryaya Namah through Om Ketave Namah) are daily prayers in the tradition, commonly 108 repetitions of the set, or 9 or 11 of each mantra in order, Sun first and Ketu last. The Navagraha page prints the full set." },
   { q: "Which remedy should I do first — mantra, charity, fasting or gemstone?", a: "Mantra first: it costs nothing, carries no caution, and is the remedy the texts name first. Dana and vrata follow. The gemstone is last — it is the strongest and the only remedy with real cautions (Neelam and Lehsunia above all), and it is worn for the graha who lords the Ascendant or a good house, not for a dusthana lord." },
+  { q: "Can you do Vedic remedies without buying an expensive gemstone?", a: "Yes. Classical texts such as Brihat Parashara Hora Shastra place mantra (japa), dana (charity), and vrata (fasting) ahead of gemstones. Mantra and charitable offerings carry zero financial barrier and none of the chart-specific cautions attached to wearing stones like Neelam or Lehsunia." },
 ];

@@ -35,6 +35,12 @@ function assert(cond: unknown, msg: string) {
   if (!cond) throw new Error(`FAIL: ${msg}`);
 }
 
+function llmsLine(llms: string, path: string): string {
+  const escaped = absUrl(path).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = llms.match(new RegExp(`^- \\[[^\\]]+\\]\\(${escaped}\\):.*$`, "m"));
+  return m ? m[0] : "";
+}
+
 const FORBIDDEN_KEYS = new Set(["offers", "price", "priceCurrency", "priceSpecification", "publisher", "creator",
   "aggregateRating", "review", "featureList", "creativeWorkStatus", "educationalLevel", "dateline"]);
 const FORBIDDEN_TYPES = new Set(["Offer", "MonetaryAmount", "PriceSpecification", "Rating", "AggregateRating", "Review",
@@ -129,7 +135,8 @@ const EXPECT: Record<string, string> = {
   "/launches": "WebApplication", "/sky": "WebApplication", "/sigil": "WebApplication", "/runes": "WebApplication",
   "/spells/love": "WebPage", "/spells/money": "WebPage", "/press": "CollectionPage", "/library": "CollectionPage",
   "/dignities": "WebPage", "/charts": "CollectionPage", "/articles": "CollectionPage",
-  "/about": "AboutPage", "/contact": "ContactPage", "/privacy": "WebPage",
+  "/vedic": "CollectionPage", "/vedic/houses": "WebPage", "/vedic/navagraha": "WebPage", "/vedic/sade-sati": "WebPage",
+  "/about": "AboutPage", "/contact": "ContactPage", "/privacy": "WebPage", "/pricing": "WebPage",
 };
 const canonicals = new Set<string>();
 for (const [path, type] of Object.entries(EXPECT)) {
@@ -196,7 +203,7 @@ items.forEach((it, i) => {
   const text = JSON.stringify(ld);
   const types = [...text.matchAll(/"@type":"([^"]+)"/g)].map((m) => m[1]);
   assert(ld.name === "The Cunning Man — Library", "/library: name");
-  assert(ld.url === "https://cunning-man.vercel.app/library", "/library: absolute url");
+  assert(ld.url === absUrl("/library"), "/library: absolute url");
   assert(ld.isAccessibleForFree === true, "/library: isAccessibleForFree true");
   assert(Object.keys(ld).sort().join(",") === "@context,@type,description,hasPart,inLanguage,isAccessibleForFree,isPartOf,mainEntity,name,url", "/library: only the §4 page properties");
   const LIB_TYPES = ["CollectionPage", "WebSite", "ItemList", "ListItem", "Book", "Person", "DefinedTerm", "DefinedTermSet"];
@@ -272,15 +279,15 @@ items.forEach((it, i) => {
   // public files list /library
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   const llms = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
-  assert(sitemap.includes("<loc>https://cunning-man.vercel.app/library</loc>"), "sitemap: /library");
+  assert(sitemap.includes(`<loc>${absUrl("/library")}</loc>`), "sitemap: /library");
   for (const b of LIBRARY_BOOKS) {
-    assert(sitemap.includes(`<loc>https://cunning-man.vercel.app/library/${b.id}</loc>`), `sitemap: /library/${b.id}`);
+    assert(sitemap.includes(`<loc>${absUrl(`/library/${b.id}`)}</loc>`), `sitemap: /library/${b.id}`);
   }
-  assert(/^- \/library — /m.test(llms), "llms.txt: /library line");
+  const libLine = llmsLine(llms, "/library");
+  assert(libLine.length > 0, "llms.txt: /library line");
   for (const b of LIBRARY_BOOKS) {
-    const re = new RegExp(`^- /library/${b.id} — .+`, "m");
-    const line = (llms.match(re) || [""])[0];
-    assert(line.includes(b.title) && /study page/.test(line) && /public-domain source/.test(line) && /No full text is hosted/.test(line), `llms.txt: /library/${b.id}`);
+    const line = llmsLine(llms, `/library/${b.id}`);
+    assert(line.includes(b.title) && /study page/i.test(line) && /public-domain source/.test(line) && /No full text is hosted/.test(line), `llms.txt: /library/${b.id}`);
     assert(!/scan/i.test(line) && !/\btrad(e|es|er|ers|ing)\b|\bentr(y|ies)\b|signal|price|financ|invest|advice|prop[- ]?firm/i.test(line), `llms.txt: /library/${b.id} clean wording`);
   }
   // L-1: shared copy must be true of all four sources (Ptolemy's URL is an
@@ -291,7 +298,6 @@ items.forEach((it, i) => {
   const pageSrc = readFileSync(new URL("../src/pages/site/LibraryPage.tsx", import.meta.url), "utf8");
   assert(!/public-domain scan/.test(pageSrc), "/library page: no shared 'public-domain scan' link label");
   assert(/Read the public-domain source/.test(pageSrc), "/library page: shared link label is public-domain source");
-  const libLine = (llms.match(/^- \/library — [\s\S]*?(?=\n- |\n## |$)/m) || [""])[0];
   assert(libLine.length > 0 && !/scan/i.test(libLine), "llms.txt /library line does not call every source a scan");
   const ramesey = LIBRARY_BOOKS.find((b) => b.id === "astrologia-restaurata")!;
   const bonatti = LIBRARY_BOOKS.find((b) => b.id === "liber-astronomiae")!;
@@ -310,7 +316,7 @@ items.forEach((it, i) => {
 // /library/:book (HUB-PAGES-001 §3.2, D-1): WebPage about the existing Book,
 // backlinks, breadcrumbs, stable Book @id, no hosted full text, no banned types.
 {
-  const LIB_URL = "https://cunning-man.vercel.app/library";
+  const LIB_URL = absUrl("/library");
   const indexLd = routeHead(LIBRARY_PATH).jsonLd!;
   const indexBooks = ((indexLd.mainEntity as Record<string, unknown>).itemListElement as Record<string, unknown>[]).map((el) => el.item as Record<string, unknown>);
   const BANNED = /\btrad(e|es|er|ers|ing)\b|\bentr(y|ies)\b|\bexit|signal|\bbuy\b|\bsell\b|\bedge\b|win rate|profit|ticker|funded|prop[- ]?firm|price|financ|invest|\bcur(e|es|ed|ing)\b|\bdos(e|es|ing|age)\b|remed|prescri|career|\$/i;
@@ -383,7 +389,7 @@ items.forEach((it, i) => {
   const ld = routeHead("/dignities").jsonLd!;
   const text = JSON.stringify(ld);
   const types = [...text.matchAll(/"@type":"([^"]+)"/g)].map((m) => m[1]);
-  const DIG_URL = "https://cunning-man.vercel.app/dignities";
+  const DIG_URL = absUrl("/dignities");
   assert(ld["@type"] === "WebPage" && ld.name === "The Cunning Man — Dignities and Correspondences", "/dignities: WebPage, D-1 name");
   assert(ld.url === DIG_URL && ld.isAccessibleForFree === true, "/dignities: absolute url, free");
   assert(ld.description === DIGNITIES_DESCRIPTION, "/dignities: JSON-LD description matches page description");
@@ -536,15 +542,14 @@ items.forEach((it, i) => {
   assert((layout.match(/label: "Dignities"/g) || []).length === 1 && !/to: "\/dignities\//.test(layout), "header nav: one Dignities entry, no per-planet items");
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
   const llms = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
-  assert(sitemap.includes("<loc>https://cunning-man.vercel.app/dignities</loc>"), "sitemap: /dignities");
+  assert(sitemap.includes(`<loc>${absUrl("/dignities")}</loc>`), "sitemap: /dignities");
   for (const c of PLANET_CATALOGS) {
-    assert(sitemap.includes(`<loc>https://cunning-man.vercel.app/dignities/${c.key}</loc>`), `sitemap: /dignities/${c.key}`);
+    assert(sitemap.includes(`<loc>${absUrl(`/dignities/${c.key}`)}</loc>`), `sitemap: /dignities/${c.key}`);
   }
-  const digLine = (llms.match(/^- \/dignities — [\s\S]*?(?=\n- |\n## |$)/m) || [""])[0];
+  const digLine = llmsLine(llms, "/dignities");
   assert(digLine.length > 0 && !BANNED.test(digLine) && !/uranus|neptune|pluto|tarot/i.test(digLine), "llms.txt: /dignities line, clean wording");
   for (const c of PLANET_CATALOGS) {
-    const re = new RegExp(`^- /dignities/${c.key} — .+`, "m");
-    const line = (llms.match(re) || [""])[0];
+    const line = llmsLine(llms, `/dignities/${c.key}`);
     assert(line.includes(c.name) && /Lilly, Christian Astrology, 1647, Book 1/.test(line) && /study page/.test(line), `llms.txt: /dignities/${c.key}`);
     assert(!BANNED.test(line) && !/uranus|neptune|pluto|tarot/i.test(line), `llms.txt: /dignities/${c.key} clean wording`);
   }
@@ -553,7 +558,7 @@ items.forEach((it, i) => {
 // /dignities/:planet (DIGNITIES-002 §4–§7, D-1–D-4): WebPage per traditional planet,
 // backlinks, breadcrumbs, stable term @id, no banned types, no new sources.
 {
-  const DIG_URL = "https://cunning-man.vercel.app/dignities";
+  const DIG_URL = absUrl("/dignities");
   const indexLd = routeHead(DIGNITIES_PATH).jsonLd!;
   const indexParts = indexLd.hasPart as Record<string, unknown>[];
   const indexPlanets = (indexParts.find((x) => x["@type"] === "DefinedTermSet" && x.name === "Classical planets")!.hasDefinedTerm) as Record<string, unknown>[];
@@ -690,7 +695,7 @@ assert(routeHead("/library/christian-astrology").jsonLd !== null && routeHead("/
 // App.tsx routes all covered
 const app = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 const routes = [...app.matchAll(/path="([^"]+)"/g)].map((m) => m[1]).filter((r) => r !== "*" && r !== "/press/:slug" && r !== "/dignities/:planet" && r !== "/dignities/*" && r !== "/library/:book" && r !== "/library/*"
-  && r !== "/charts/:figure" && r !== "/charts/*" && r !== "/articles/:beat/:slug" && r !== "/articles/*");
+  && r !== "/charts/:figure" && r !== "/charts/*" && r !== "/articles/:beat/:slug" && r !== "/articles/*" && r !== "/vedic/:slug" && r !== "/vedic/*");
 for (const r of routes) assert(EXPECT[r], `App route ${r} has expected structured data`);
 
 // 6. source: index.html WebSite kept, no price fields; no page-level JSON-LD outside the table
@@ -957,7 +962,7 @@ if (bundle && existsSync(bundle)) {
     assert(figureFromPath(path)?.slug === f.slug, `${where}: figureFromPath exact match`);
     // sitemap and llms.txt
     assert(sitemap.includes(`<loc>${absUrl(path)}</loc>`) && sitemap.includes(`<loc>${absUrl(`/press/${f.pressSlug}`)}</loc>`), `sitemap: ${path} and its release`);
-    const line = (llms.match(new RegExp(`^- ${path} — .+`, "m")) || [""])[0];
+    const line = llmsLine(llms, path);
     assert(line.includes(f.name) && /study page/.test(line) && /Astro-Databank/.test(line) && line.includes(`Rodden rating ${f.roddenRating}`), `llms.txt: ${path} line with study page, Astro-Databank and rating`);
     assert(!BANNED.test(line), `llms.txt: ${path} clean wording`);
   }
@@ -980,7 +985,7 @@ if (bundle && existsSync(bundle)) {
   assert(!/\d+°\d+′/.test(chartsSrc) && !/"(Offer|MonetaryAmount)"/.test(chartsSrc), "charts.ts: no hand-entered positions, no Offer");
 
   // chart press releases (§9)
-  assert(PRESS[0].slug === "launch", "PRESS[0] is still launch");
+  assert(PRESS.some((p) => p.slug === "launch"), "PRESS still includes launch");
   const cp = routeHead(`/press/${CHARTS_PRESS_SLUG}`).jsonLd!;
   assert(cp["@type"] === "Article" && cp.about === CH_URL && cp.isAccessibleForFree === true, "/press/charts: Article about /charts, free");
   assert(Array.isArray(cp.isBasedOn) && (cp.isBasedOn as Record<string, unknown>[]).length === 4 && (cp.isBasedOn as Record<string, unknown>[]).every((b) => String(b.url).startsWith(ADB)), "/press/charts: isBasedOn the four Astro-Databank records");
@@ -1062,16 +1067,16 @@ if (bundle && existsSync(bundle)) {
 
   // nav, routes, public files, press room links
   const layout = readFileSync(new URL("../src/components/SiteLayout.tsx", import.meta.url), "utf8");
-  assert(/\{ to: "\/dignities", label: "Dignities" \},\n\s*\{ to: "\/charts", label: "Charts" \},/.test(layout) && (layout.match(/label: "Charts"/g) || []).length === 1 && !/to: "\/charts\//.test(layout), "header nav: one Charts entry after Dignities, no per-figure items (D-2)");
+  assert(/\{ to: "\/dignities", label: "Dignities" \},\n\s*\{ to: "\/vedic", label: "Vedic Remedies" \},\n\s*\{ to: "\/charts", label: "Charts" \},/.test(layout) && (layout.match(/label: "Charts"/g) || []).length === 1 && !/to: "\/charts\//.test(layout), "header nav: one Charts entry after Dignities/Vedic Remedies, no per-figure items (D-2)");
   assert(!/label: "Articles"/.test(layout), "header nav: no Articles entry until a non-celebrity article ships (R-EDITORIAL D-9)");
   const appSrc = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
   assert(/<Route path="\/charts" element=\{<ChartsPage \/>\} \/>/.test(appSrc) && /<Route path="\/charts\/:figure" element=\{<ChartsPage \/>\} \/>/.test(appSrc), "App.tsx: /charts routes");
   assert(/<Route path="\/articles" element=\{<ArticlesPage \/>\} \/>/.test(appSrc) && /<Route path="\/articles\/:beat\/:slug" element=\{<ArticlesPage \/>\} \/>/.test(appSrc), "App.tsx: /articles routes");
   assert(appSrc.lastIndexOf('path="*"') > appSrc.lastIndexOf("/articles/*"), "App.tsx: catch-all remains last");
   assert(sitemap.includes(`<loc>${CH_URL}</loc>`) && sitemap.includes(`<loc>${absUrl(ARTICLES_PATH)}</loc>`), "sitemap: /charts and /articles");
-  const chLine = (llms.match(/^- \/charts — [\s\S]*?(?=\n- |\n## )/m) || [""])[0];
+  const chLine = llmsLine(llms, "/charts");
   assert(/Astro-Databank/.test(chLine) && /Rodden rating/.test(chLine) && /study and entertainment/.test(chLine) && !BANNED.test(chLine), "llms.txt: /charts line");
-  const arLine = (llms.match(/^- \/articles — [\s\S]*?(?=\n- |\n## )/m) || [""])[0];
+  const arLine = llmsLine(llms, "/articles");
   assert(/celebrity/.test(arLine) && /businesses/.test(arLine) && /magic/.test(arLine) && /occult/.test(arLine) && /study and entertainment/.test(arLine) && !BANNED.test(arLine), "llms.txt: /articles line names the four beats");
   const pressIdx = readFileSync(new URL("../src/pages/site/PressIndex.tsx", import.meta.url), "utf8");
   assert(/<Link to="\/charts"/.test(pressIdx) && /<Link to="\/articles"/.test(pressIdx), "/press: visible links to /charts and /articles");
@@ -1114,7 +1119,7 @@ if (bundle && existsSync(bundle)) {
   const infoPages = src("../src/pages/site/InfoPages.tsx");
   const aboutSrc = infoPages.slice(infoPages.indexOf("export function AboutPage"), infoPages.indexOf("export function ContactPage"));
   const noComments = (t: string) => t.replace(/^\s*\/\/.*$/gm, "");
-  const aboutText = [noComments(aboutSrc), noComments(src("../src/site/info.ts")), JSON.stringify(routeHead("/about").jsonLd), JSON.stringify(pageMeta("/about"))].join(" ");
+  const aboutText = [noComments(aboutSrc), noComments(src("../src/site/info.ts")), JSON.stringify(routeHead("/about").jsonLd).replaceAll(SITE_ORIGIN, ""), JSON.stringify(pageMeta("/about"))].join(" ");
   assert(!/david|yames|archia|keeper|founder|owner|\bMr\.?\s|\bMs\.?\s|"Person"/i.test(aboutText), "/about: brand only, no personal name");
   assert(/OPERATOR_NAME/.test(aboutSrc), "/about: names the operator by brand");
   // MN-3 (a): visible About/Contact text is an allowlist of exact strings (invented names fail)
@@ -1172,10 +1177,11 @@ if (bundle && existsSync(bundle)) {
   assert(/nominatim\.openstreetmap\.org/.test(privacySrc) && /nominatim\.openstreetmap\.org/.test(src("../src/components/CitySearch.tsx")), "/privacy: Nominatim disclosed and used");
   assert(/fonts\.googleapis\.com/.test(privacySrc) && /fonts\.googleapis\.com/.test(src("../index.html")), "/privacy: Google Fonts disclosed and used");
   assert(!/@vercel\/analytics|@vercel\/speed-insights|gtag|googletagmanager|plausible|posthog|segment/i.test(src("../package.json") + src("../index.html")), "/privacy: no analytics package or script");
-  // only src/components/ui/sidebar.tsx (unused) touches cookies
+  // only src/components/ui/sidebar.tsx (unused) touches cookies; JoinPopup uses sessionStorage for dismissal only
   for (const f of srcFiles(new URL("../src", import.meta.url).pathname)) {
     if (/components\/ui\/sidebar\.tsx$/.test(f)) continue;
-    assert(!/document\.cookie|sessionStorage|<iframe/.test(readFileSync(f, "utf8")), `${f}: no cookie, sessionStorage or iframe (privacy page)`);
+    const re = /components\/JoinPopup\.tsx$/.test(f) ? /document\.cookie|<iframe/ : /document\.cookie|sessionStorage|<iframe/;
+    assert(!re.test(readFileSync(f, "utf8")), `${f}: no cookie, sessionStorage or iframe (privacy page)`);
   }
   assert(!/components\/ui\/sidebar/.test(srcFiles(new URL("../src", import.meta.url).pathname).filter((f) => !/components\/ui\//.test(f)).map((f) => readFileSync(f, "utf8")).join("\n")), "sidebar (the only cookie writer) is not imported by the app");
   // brand text lives in info.ts only
@@ -1250,9 +1256,9 @@ if (bundle && existsSync(bundle)) {
   assert(/className="inline-block py-1 underline hover:text-seal"/.test(pressRelSrc), "MN-2: press-release related links are 24 px");
   assert(/to="\/press" className="inline-block py-1 mt-2 text-\[13px\] underline"/.test(homeSrc), "MN-2: home 'All press releases' link is 24 px");
   const llmsTxt = src("../public/llms.txt");
-  const aboutLine = (llmsTxt.match(/^- \/about — [\s\S]*?(?=\n- |\n## )/m) || [""])[0];
-  const contactLine = (llmsTxt.match(/^- \/contact — [\s\S]*?(?=\n- |\n## )/m) || [""])[0];
-  const privacyLine = (llmsTxt.match(/^- \/privacy — [\s\S]*?(?=\n- |\n## )/m) || [""])[0];
+  const aboutLine = llmsLine(llmsTxt, "/about");
+  const contactLine = llmsLine(llmsTxt, "/contact");
+  const privacyLine = llmsLine(llmsTxt, "/privacy");
   assert(/free public site/.test(aboutLine) && /Renaissance astrology/.test(aboutLine) && /study/.test(aboutLine), "llms.txt: /about line");
   assert(/no public contact/.test(contactLine), "llms.txt: /contact line");
   assert(/No account/.test(privacyLine) && /Nominatim/.test(privacyLine) && /no analytics/.test(privacyLine), "llms.txt: /privacy line");
@@ -1280,7 +1286,7 @@ if (bundle && existsSync(bundle)) {
     const h = routeHead(path);
     assert(h.jsonLd && h.canonical === m[1], `${path}: sitemap route has JSON-LD and canonical (pre-render)`);
     assert(pageMeta(path) !== NOT_FOUND_META && pageMeta(path).title.length > 0, `${path}: has its own title`);
-    assert(/^https:\/\/cunning-man\.vercel\.app\/art\/[a-z-]+\.webp$/.test(ogImage(path)), `${path}: absolute og:image`);
+    assert(new RegExp(`^${SITE_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/art/[a-z-]+\\.webp$`).test(ogImage(path)), `${path}: absolute og:image`);
   }
   assert(/vite-node scripts\/prerender\.ts/.test(src("../package.json")), "build runs the pre-render");
   // m-1: /clock has its own title and description

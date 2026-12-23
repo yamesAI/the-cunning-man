@@ -36,6 +36,7 @@ import {
   GRAHAS, HUB_FAQ, VEDIC_DESCRIPTION, VEDIC_PATH, VEDIC_TITLE, grahaFromPath, grahaPageDescription,
   grahaPageName, grahaPath, type Graha,
 } from "./vedic";
+import { JSONLD_FAQ_ROUTES, pageFaq } from "./faqs";
 
 export const SITE_ORIGIN = "https://cunning.archaic-yames.uk";
 export const SITE_NAME = "The Cunning Man";
@@ -85,32 +86,37 @@ export function isoDate(display: string): string | null {
   return `${m[3]}-${mm}-${String(day).padStart(2, "0")}`;
 }
 
-const FAQ: Json[] = [
+export const HOME_FAQ: { q: string; a: string }[] = [
   {
-    "@type": "Question",
-    name: "What is The Cunning Man?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "A free public grimoire of the old village arts: Renaissance astrology, chaos magic, and the Elder Futhark runes, computed live and honest in the browser. No coin asked, no account, no gate.",
-    },
+    q: "What is The Cunning Man?",
+    a: "A free public grimoire of the old village arts: Renaissance astrology, chaos magic, and the Elder Futhark runes, computed live and honest in the browser. No coin asked, no account, no gate.",
   },
   {
-    "@type": "Question",
-    name: "Are the tools really free?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "All instruments are free of charge. Natal figures stay in your own browser; nothing is sold and no reading is charged for.",
-    },
+    q: "Are the tools really free?",
+    a: "All instruments are free of charge. Natal figures stay in your own browser; nothing is sold and no reading is charged for.",
   },
   {
-    "@type": "Question",
-    name: "What tradition does the astrology follow?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "The art of Lilly and the masters of the shield chart: tropical zodiac, Regiomontanus houses, essential dignities with Egyptian terms, planetary days and hours, and elections for the fit moment.",
-    },
+    q: "What tradition does the astrology follow?",
+    a: "The art of Lilly and the masters of the shield chart: tropical zodiac, Regiomontanus houses, essential dignities with Egyptian terms, planetary days and hours, and elections for the fit moment.",
+  },
+  {
+    q: "How is traditional astrology different from modern astrology?",
+    a: "Traditional astrology works with the seven classical visible planets (Sun through Saturn), traditional sign rulerships, chart sect (day vs. night), and William Lilly's essential dignities rather than modern outer-planet rulerships or psychological sun-sign archetypes.",
+  },
+  {
+    q: "Does The Cunning Man blend Western and Vedic astrology?",
+    a: "No. The Renaissance Western instruments (tropical zodiac, Regiomontanus houses) and the Vedic Remedies (Jyotish) section (classical Parashari upayas, whole-sign house lords) are kept in completely separate sections, each citing its own primary texts.",
   },
 ];
+
+const FAQ: Json[] = HOME_FAQ.map((f) => ({
+  "@type": "Question",
+  name: f.q,
+  acceptedAnswer: {
+    "@type": "Answer",
+    text: f.a,
+  },
+}));
 
 // LIB-001 §4: /library is a CollectionPage whose mainEntity is an ItemList of
 // metadata-only Books (the works data/tradition.ts already cites) and whose
@@ -746,14 +752,44 @@ function attachArt(pathname: string, head: RouteHead): RouteHead {
 /** Site default share image (the home still) for routes without their own. */
 export const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/art/beham-astrologia.webp`;
 
+const VEDIC_OG_IMAGE: Record<string, string> = {
+  "/vedic/saturn": "beham-saturn.webp",
+  "/vedic/jupiter": "beham-jupiter.webp",
+  "/vedic/mars": "beham-mars.webp",
+  "/vedic/sun": "beham-sol.webp",
+  "/vedic/venus": "beham-venus.webp",
+  "/vedic/mercury": "beham-mercury.webp",
+  "/vedic/moon": "beham-luna.webp",
+  "/vedic/sade-sati": "beham-saturn.webp",
+};
+
 /** Absolute share image (og:image / twitter:image) for a pathname (M-3). */
 export function ogImage(pathname: string): string {
   const p = pathname.replace(/\/+$/, "") || "/";
   const hit = artForPath(p);
-  return hit ? absUrl(contentPath(hit.work)) : DEFAULT_OG_IMAGE;
+  if (hit) return absUrl(contentPath(hit.work));
+  const vedicFile = VEDIC_OG_IMAGE[p.toLowerCase()];
+  return vedicFile ? `${SITE_ORIGIN}/art/${vedicFile}` : DEFAULT_OG_IMAGE;
+}
+
+function attachFaq(pathname: string, head: RouteHead): RouteHead {
+  if (!head.jsonLd) return head;
+  const p = norm(pathname).toLowerCase();
+  if (!JSONLD_FAQ_ROUTES.has(p)) return head;
+  const items = pageFaq(p);
+  if (!items || items.length === 0) return head;
+  const faq = faqGraph(items);
+  const existing = head.jsonLd.hasPart;
+  const hasPart = Array.isArray(existing)
+    ? [...existing, faq]
+    : existing
+      ? [existing, faq]
+      : [faq];
+  return { canonical: head.canonical, jsonLd: { ...head.jsonLd, hasPart } };
 }
 
 export function routeHead(pathname: string): RouteHead {
   const p = pathname.replace(/\/+$/, "") || "/";
-  return attachArt(p === "" ? "/" : p, routeHeadRaw(pathname));
+  const normalized = p === "" ? "/" : p;
+  return attachFaq(normalized, attachArt(normalized, routeHeadRaw(pathname)));
 }

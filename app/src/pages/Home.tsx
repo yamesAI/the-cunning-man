@@ -13,6 +13,7 @@ import {
   PositionsPanel, DignitiesPanel, MoonAspectsPanel, AspectGridPanel, PlanetaryHoursPanel, MoonPanel, ElectionPanel,
 } from "@/components/panels";
 import { ClockQuestions } from "@/components/ClockQuestions";
+import { RouteGuide } from "@/components/RouteGuide";
 
 const Main = inIframe ? "main" : "div";
 
@@ -78,7 +79,7 @@ export default function Home() {
           The clock is the page's main only when embedded without the chrome. */}
       <div data-kimi-priority="p1" className="kimi-host-safe-header shrink-0 border-b-2 border-line bg-parchment-deep px-4 py-2 flex flex-wrap items-center gap-x-6 gap-y-2">
         <div>
-          <h1 className="text-xl font-bold tracking-wide">Shield Astrological Clock</h1>
+          <h1 className="text-xl font-bold tracking-wide">Planetary Hours Calculator — Shield Astrological Clock</h1>
           <p className="text-[11px] italic text-ink-soft">Live traditional chart · updates every second</p>
         </div>
         <div className="font-mono text-lg tabular-nums" aria-live="off">
@@ -186,6 +187,7 @@ export default function Home() {
       </div>
     </div>
       <ClockQuestions chart={chart} locName={loc.name} />
+      <RouteGuide path="/clock" maxSections={6} className="max-w-6xl mx-auto px-4 pb-10 border-t-2 border-line pt-6 font-ui text-ink" />
     </>
   );
 }
