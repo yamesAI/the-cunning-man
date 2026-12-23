@@ -538,6 +538,24 @@ const STATIC: Record<string, () => Json> = {
       "The Cunning Man — Shield Astrological Clock",
       "A living Renaissance shield chart: Ascendant, houses, essential dignities, planetary hours, Moon, and the live aspectarian, recomputed every second for your horizon."
     ),
+  "/void-of-course-moon": () =>
+    webApp(
+      "/void-of-course-moon",
+      "The Cunning Man — Void of Course Moon Today",
+      "Live classical Void-of-Course Moon checker using William Lilly's sign-boundary rule, 14-day schedule in your timezone, and free 30-day .ics calendar export."
+    ),
+  "/horary": () =>
+    webApp(
+      "/horary",
+      "The Cunning Man — Free Horary Astrology Calculator",
+      "Cast a traditional Regiomontanus horary chart for your question, check William Lilly's Strictures Before Judgement, and identify Querent and Quesited significators."
+    ),
+  "/profections": () =>
+    webApp(
+      "/profections",
+      "The Cunning Man — Annual Profections Calculator",
+      "Hellenistic Annual Profections calculator: compute your profected whole-sign house, Lord of the Year (Time Lord), active transits, and 12-year timeline."
+    ),
   // SKY-001 §5: WebApplication, free, featureList limited to these three; no
   // Offer, no result CreativeWork in v0.
   "/sky": () =>

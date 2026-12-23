@@ -14,6 +14,9 @@ import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
 const NAV = [
   { to: "/clock", label: "Astro Clock" },
+  { to: "/void-of-course-moon", label: "Void Moon" },
+  { to: "/horary", label: "Horary" },
+  { to: "/profections", label: "Profections" },
   { to: "/sky", label: "Session Sky" },
   { to: "/natal", label: "Natal & Transits" },
   { to: "/synastry", label: "Synastry Meter" },

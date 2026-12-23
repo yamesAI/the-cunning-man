@@ -13,6 +13,21 @@ const TOOLS = [
     tag: "Live",
   },
   {
+    to: "/void-of-course-moon", glyph: "☾", title: "Void of Course Moon Today",
+    blurb: "Is the Moon void right now? Live classical VoC status, 14-day schedule in your timezone, and free 30-day .ics calendar download.",
+    tag: "Live",
+  },
+  {
+    to: "/horary", glyph: "⛥", title: "Free Horary Calculator",
+    blurb: "Cast a Regiomontanus horary chart for the exact moment of your question, check Lilly's strictures before judgement, and find house significators.",
+    tag: "Horary",
+  },
+  {
+    to: "/profections", glyph: "☉", title: "Annual Profections & Time Lord",
+    blurb: "Hellenistic annual profections: compute your active whole-sign house, Lord of the Year, live transits, and 12-year timeline.",
+    tag: "Hellenistic",
+  },
+  {
     to: "/sky", glyph: "☉", title: "Session Sky",
     blurb: "Choose a time window and a place, and read the traditional sky across it — essential dignities, every planetary hour, and the Moon's sign, phase and mansion.",
     tag: "Live",

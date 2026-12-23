@@ -7,12 +7,12 @@
 import { useEffect, useState } from "react";
 import { archaicYamesUrl, trackOutbound } from "@/site/analytics";
 
-const JOIN_URL = "https://whop.com/checkout/plan_AMoSmEXF2j31A";
 const KEY = "cm-join-popup-seen";
 
 export default function JoinPopup() {
   const [open, setOpen] = useState(false);
-  const readingUrl = archaicYamesUrl("popup", "one_question");
+  const readingUrl = archaicYamesUrl("popup", "horary_reading", "/");
+  const powerDaysUrl = archaicYamesUrl("popup", "power_days", "/power-days/");
 
   useEffect(() => {
     let seen = false;
@@ -42,8 +42,7 @@ export default function JoinPopup() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open ]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -61,41 +60,40 @@ export default function JoinPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         <p className="text-[11px] tracking-[0.3em] uppercase text-seal mb-2">
-          Mages of an ancient lineage
+          Traditional Astrology · Read By Hand
         </p>
         <h2 id="join-popup-h" className="text-2xl font-bold font-smallcaps mb-3">
-          Free Astro Magic, Kept Properly
+          One Question, Read From Your Chart
         </h2>
         <p className="text-[14px] leading-relaxed text-ink-soft mb-3">
-          This site is kept by working mages of an old lineage — the line of
-          Agrippa, of Lilly and the Renaissance masters. The tools here are
-          free, and so is the circle behind them.
+          Every calculator on The Cunning Man is free. When you have one real
+          question on money, love, or timing, our astrologer works your chart
+          by hand in the line of Lilly, Bonatti, and Valens.
         </p>
         <p className="text-[14px] leading-relaxed mb-5">
-          Join <b>The Thread — Free Circle</b> and get quality free astro
-          magic in your hands: your power days, the week's best windows, and
-          timing posts written by hand, not by a content machine.
+          Written horary &amp; natal answer, your best &amp; worst days over the
+          next 30 days, and a personal voice note — delivered in <b>48 hours</b>.
         </p>
         <a
-          href={JOIN_URL}
+          href={readingUrl}
           className="inline-block border-2 border-seal bg-seal text-card font-bold px-5 py-2.5 hover:bg-seal-deep"
           onClick={() => {
-            trackOutbound("cta_popup_free_circle", JOIN_URL);
+            trackOutbound("cta_popup_horary_19", readingUrl);
             close();
           }}
         >
-          Join the Free Circle — no fee →
+          Ask My Question — $19 (48h) →
         </a>
         <p className="mt-3 text-[13px]">
           <a
-            href={readingUrl}
+            href={powerDaysUrl}
             className="underline font-bold hover:text-seal"
             onClick={() => {
-              trackOutbound("cta_popup_readings", readingUrl);
+              trackOutbound("cta_popup_power_days_3", powerDaysUrl);
               close();
             }}
           >
-            Or ask one personal question ($19) at Archaic Yames →
+            Or try first: Your 3 Power Days ($3) →
           </a>
         </p>
         <p className="mt-3">
@@ -104,7 +102,7 @@ export default function JoinPopup() {
             onClick={close}
             className="text-[12px] underline text-ink-soft hover:text-ink"
           >
-            Not now — the tools on this site are free too
+            Not now — keep using the free tools
           </button>
         </p>
       </div>

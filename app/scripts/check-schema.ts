@@ -131,7 +131,9 @@ function common(path: string, ld: Record<string, unknown>) {
 
 // 1. known routes emit the expected @type; 5. canonical == url == route
 const EXPECT: Record<string, string> = {
-  "/": "FAQPage", "/clock": "WebApplication", "/natal": "WebApplication", "/synastry": "WebApplication",
+  "/": "FAQPage", "/clock": "WebApplication", "/void-of-course-moon": "WebApplication",
+  "/horary": "WebApplication", "/profections": "WebApplication",
+  "/natal": "WebApplication", "/synastry": "WebApplication",
   "/launches": "WebApplication", "/sky": "WebApplication", "/sigil": "WebApplication", "/runes": "WebApplication",
   "/spells/love": "WebPage", "/spells/money": "WebPage", "/press": "CollectionPage", "/library": "CollectionPage",
   "/dignities": "WebPage", "/charts": "CollectionPage", "/articles": "CollectionPage",

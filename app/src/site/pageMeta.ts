@@ -27,6 +27,18 @@ export const STATIC_META = {
     title: "Planetary Hours Calculator — Live Astrological Clock",
     description: "Free planetary hours calculator: today's planetary day, hour ruler and a live Renaissance astrological clock for your location.",
   },
+  "/void-of-course-moon": {
+    title: "Void of Course Moon Today — Live Status & 2027 Calendar",
+    description: "Is the Moon void of course right now? Live traditional Void-of-Course Moon checker (Lilly's rule), 14-day local schedule, and free 30-day .ics calendar download.",
+  },
+  "/horary": {
+    title: "Free Horary Astrology Calculator — Lilly Chart & Strictures",
+    description: "Free horary astrology calculator: cast a live Regiomontanus chart for your question, check William Lilly's Strictures Before Judgement, and identify house significators.",
+  },
+  "/profections": {
+    title: "Annual Profections Calculator — Free Hellenistic Time Lord",
+    description: "Free annual profections calculator: find your active profected house, Lord of the Year (Time Lord), live transits, and complete 12-year Hellenistic timeline.",
+  },
   "/sky": {
     title: "Session Sky — Traditional Astrology Window & Hours",
     description: "Traditional sky for a time window you choose: essential dignities, planetary hours and the Moon, computed in your browser. For entertainment and study.",
@@ -40,8 +52,8 @@ export const STATIC_META = {
     description: "Free synastry chart calculator: compare two birth charts by the old rules — aspects, dignities and a straight compatibility verdict.",
   },
   "/launches": {
-    title: "Electional Astrology Calculator — Find Your Best Time",
-    description: "Free electional astrology calculator: scan ahead for the best day and hour to launch, sign or begin, judged by traditional rules.",
+    title: "Electional Astrology Calculator — Best Day to Start a Business",
+    description: "Free electional astrology calculator: scan ahead for the best day and hour to start a business, launch, or sign — judged by traditional Moon and dignity rules.",
   },
   "/sigil": {
     title: "Sigil Generator — Free Chaos Magic Sigil Engine",

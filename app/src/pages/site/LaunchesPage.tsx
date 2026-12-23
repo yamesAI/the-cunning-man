@@ -152,15 +152,15 @@ export default function LaunchesPage() {
 
       <nav aria-label="Next steps" className="border-t-2 border-line mt-8 pt-4 text-[13px]">
         <b>Next:</b>{" "}
+        <Link to="/void-of-course-moon" className="underline">Check Void of Course Moon Today</Link> ·{" "}
         <Link to="/clock" className="underline">Watch today live on the Shield Clock</Link> ·{" "}
-        <Link to="/spells/money" className="underline">Time a money move by Jupiter's hours</Link> ·{" "}
-        <Link to="/press" className="underline">From the Press Room</Link> ·{" "}
+        <Link to="/horary" className="underline">Cast a Horary Chart</Link> ·{" "}
         <a
-          href={archaicYamesUrl("launches", "readings")}
-          onClick={() => trackOutbound("cta_launches_readings", archaicYamesUrl("launches", "readings"))}
-          className="underline"
+          href={archaicYamesUrl("launches", "gate_election", "/gate/")}
+          onClick={() => trackOutbound("cta_launches_gate_97", archaicYamesUrl("launches", "gate_election", "/gate/"))}
+          className="underline font-bold"
         >
-          Personal readings — Archaic Yames
+          Personal Business Launch Election ($97) — Archaic Yames →
         </a>
       </nav>
       <RouteGuide path="/launches" />

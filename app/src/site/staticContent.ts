@@ -71,6 +71,9 @@ function labelFor(path: string): string {
 
 const TOOL_PATHS = [
   "/clock",
+  "/void-of-course-moon",
+  "/horary",
+  "/profections",
   "/sky",
   "/natal",
   "/synastry",
@@ -139,6 +142,9 @@ export const SITE_INDEX: { heading: string; paths: string[] }[] = [
 export const MAIN_NAV_PATHS = [
   "/",
   "/clock",
+  "/void-of-course-moon",
+  "/horary",
+  "/profections",
   "/sky",
   "/natal",
   "/synastry",
@@ -849,6 +855,48 @@ function extraBodyHtml(path: string): string {
         { to: "/synastry", label: "Synastry Chart Calculator — compare two birth charts" },
         { to: "/dignities", label: "Dignities and Correspondences — Lilly's essential dignity table" },
         { to: "/charts", label: "Charts — public-figure natal studies read by Lilly's rules" },
+      ]),
+    ].join("\n");
+  }
+
+  if (path === "/void-of-course-moon") {
+    return [
+      `<p>Check live whether the Moon is void of course right now in your local time zone using William Lilly's classical sign-boundary rule (Sun through Saturn, Ptolemaic aspects), view the next 14 days of void-of-course Moon windows, and download a free 30-day .ics calendar for Google Calendar, Apple Calendar, or Outlook.</p>`,
+      `<h2>How classical Void-of-Course Moon works</h2>`,
+      `<p>In William Lilly's Christian Astrology (1647), the Moon is void of course after completing her last applying Ptolemaic aspect (conjunction, sextile, square, trine, or opposition) before leaving her current zodiac sign. Traditional electional astrologers avoid launching new businesses or signing contracts during void windows, while noting Lilly's exception that the Moon performs somewhat in Taurus, Cancer, Sagittarius, and Pisces.</p>`,
+      relatedBlock([
+        { to: "/launches", label: "Electional Astrology Calculator — find the best time to start a business" },
+        { to: "/horary", label: "Free Horary Astrology Calculator — Lilly strictures & shield chart" },
+        { to: "/clock", label: "Planetary Hours Calculator — live Shield Clock" },
+      ]),
+    ].join("\n");
+  }
+
+  if (path === "/horary") {
+    return [
+      `<p>Free traditional horary astrology calculator: cast a Regiomontanus horary shield chart for the exact moment of your question, check all six of William Lilly's Strictures Before Judgement (Christian Astrology, 1647), and identify the Querent (1st house) and Quesited house significators automatically in your browser.</p>`,
+      `<h2>What this horary calculator checks</h2>`,
+      `<ul>`,
+      `<li><strong>Lilly's Strictures Before Judgement:</strong> Ascendant under 3° (too early) or over 27° (too late), Void-of-Course Moon, Moon in the Via Combusta (15° Libra–15° Scorpio), Saturn in the 1st or 7th house, and planetary hour radicality agreement.</li>`,
+      `<li><strong>House Significators:</strong> Automatic ruler lookup for 2nd (money), 4th (home), 5th (romance), 6th (health/staff), 7th (partner/lawsuit), 9th (travel/study), 10th (career/business), and 11th (hopes/profits) houses, plus applying/separating aspects.</li>`,
+      `</ul>`,
+      relatedBlock([
+        { to: "/void-of-course-moon", label: "Void of Course Moon Today — live status & 30-day .ics calendar" },
+        { to: "/launches", label: "Electional Astrology Calculator — best day to start a business" },
+        { to: "/profections", label: "Annual Profections Calculator — Hellenistic Time Lord" },
+      ]),
+    ].join("\n");
+  }
+
+  if (path === "/profections") {
+    return [
+      `<p>Free Hellenistic Annual Profections calculator (Vettius Valens, Anthology): advance your Rising Sign one whole-sign house per birthday year to find your active Profected House, Lord of the Year (Time Lord), natal dignity score, live classical sky transits to your Time Lord, and complete 12-year profection schedule.</p>`,
+      `<h2>How Annual Profections work</h2>`,
+      `<p>At ages 0, 12, 24, 36, 48, and 60 you are in a 1st-house profection year ruled by your Ascendant ruler. Each birthday moves one whole-sign house forward—(age mod 12) + 1—activating that house's life topics and elevating its traditional domicile ruler (Sun through Saturn) as Lord of the Year.</p>`,
+      relatedBlock([
+        { to: "/natal", label: "Natal Chart & Live Transits — cast your birth chart" },
+        { to: "/horary", label: "Free Horary Astrology Calculator — cast a chart for one question" },
+        { to: "/dignities", label: "Dignities and Correspondences — Lilly's essential dignity table" },
       ]),
     ].join("\n");
   }

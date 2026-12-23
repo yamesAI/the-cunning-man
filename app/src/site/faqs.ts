@@ -562,6 +562,47 @@ export const PAGE_FAQS: Record<string, FaqItem[]> = {
       a: "OpenStreetMap Nominatim when you search a city name, Google Fonts for typography, Vercel for hosting and Vercel Web Analytics, and Microsoft Clarity (clarity.ms) for anonymized interaction analytics. No personal birth chart data is ever collected.",
     },
   ],
+
+  "/void-of-course-moon": [
+    {
+      q: "What does it mean when the Moon is void of course?",
+      a: "Under William Lilly's traditional rule, the Moon is void of course after completing her last major Ptolemaic aspect to any classical planet (Sun through Saturn) before changing zodiac signs. Electional astrologers avoid starting major new ventures during void windows.",
+    },
+    {
+      q: "Are any zodiac signs less affected by a void of course Moon?",
+      a: "Yes. William Lilly notes in Christian Astrology that the Moon still performs somewhat when void in Taurus, Cancer, Sagittarius, or Pisces—the domiciles and exaltations of Venus, Jupiter, and the Moon.",
+    },
+    {
+      q: "Can I add upcoming void of course Moon times to Google Calendar or Apple Calendar?",
+      a: "Yes. Click the Download 30-Day Void Moon Calendar (.ics) button on this page to export the next month of classical void windows directly into Google Calendar, Apple Calendar, or Outlook for free.",
+    },
+  ],
+
+  "/horary": [
+    {
+      q: "What time and location should I use for a horary astrology chart?",
+      a: "A horary chart is cast for the exact moment and location where the question is clearly formed and understood—not your birth time. By default this calculator uses the current moment and your selected city.",
+    },
+    {
+      q: "What are William Lilly's Strictures Before Judgement?",
+      a: "Strictures are classical caution flags from Lilly's Christian Astrology (1647)—including an Ascendant under 3° or over 27°, a Void-of-Course Moon, Moon in the Via Combusta (15° Libra–15° Scorpio), Saturn in the 1st or 7th house, or a non-radical planetary hour.",
+    },
+    {
+      q: "Can a human traditional astrologer judge my horary question?",
+      a: "Yes. While this free tool casts the chart and checks strictures automatically, hand-written human horary readings with a personal voice note (delivered within 48 hours) are available at Archaic Yames (archaic-yames.uk).",
+    },
+  ],
+
+  "/profections": [
+    {
+      q: "How are Hellenistic annual profections calculated?",
+      a: "Your 1st whole-sign house (your Rising Sign) is activated at age 0, 12, 24, 36, 48, and 60. Each birthday advances the profection by one whole-sign house: house number equals (age mod 12) + 1, and the traditional planet ruling that sign becomes your Lord of the Year.",
+    },
+    {
+      q: "What is the Lord of the Year (Time Lord)?",
+      a: "The Lord of the Year is the classical domicile ruler (Sun through Saturn) of your profected sign. Throughout that birthday year, natal placements and live sky transits involving that planet carry heightened weight.",
+    },
+  ],
 };
 
 /** Normalize pathname and return per-page FAQ items if defined. */
@@ -577,6 +618,9 @@ export function pageFaq(pathname: string): FaqItem[] | null {
  */
 export const JSONLD_FAQ_ROUTES = new Set<string>([
   "/clock",
+  "/void-of-course-moon",
+  "/horary",
+  "/profections",
   "/natal",
   "/synastry",
   "/launches",

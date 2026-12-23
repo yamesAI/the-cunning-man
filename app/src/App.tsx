@@ -18,6 +18,9 @@ import DignitiesPage from './pages/site/DignitiesPage'
 import ChartsPage from './pages/site/ChartsPage'
 import ArticlesPage from './pages/site/ArticlesPage'
 import VedicPage from './pages/site/VedicPage'
+import VoidMoonPage from './pages/site/VoidMoonPage'
+import HoraryPage from './pages/site/HoraryPage'
+import ProfectionsPage from './pages/site/ProfectionsPage'
 import { RouteHead } from './components/RouteHead'
 import NotFoundPage from './pages/site/NotFoundPage'
 import { AboutPage, ContactPage, PricingPage, PrivacyPage } from './pages/site/InfoPages'
@@ -30,6 +33,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<SiteHome />} />
           <Route path="/clock" element={<Home />} />
+          <Route path="/void-of-course-moon" element={<VoidMoonPage />} />
+          <Route path="/horary" element={<HoraryPage />} />
+          <Route path="/profections" element={<ProfectionsPage />} />
           <Route path="/sky" element={<SessionSkyPage />} />
           <Route path="/natal" element={<NatalPage />} />
           <Route path="/synastry" element={<SynastryPage />} />
